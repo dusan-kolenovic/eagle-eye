@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI transformation eagle eye</title>
-<meta name="claude:search" content="A one-page map of the top-level areas of an AI transformation program. A sunrise with numbered rays shows the areas in three layers: Business, Tech and Behaviour. Pick a ray or a row to open an area. Below, an animated eagle's wing opens through three adoption levels, from AI-enabled to AI-native to AI leader, with one coloured feather per roadmap step. Also called an area map or transformation roadmap.">
+<meta name="claude:search" content="A one-page map of the top-level areas of an AI transformation program. At the top, an animated eagle's wing opens through three adoption levels, with one coloured feather per roadmap step. The areas sit in three layers: Business, Tech and Behaviour. Pick a row to open an area. Below, a colour-coded roadmap climbs three adoption levels, from AI-enabled to AI-native to AI leader. Also called an area map or transformation roadmap.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..700&display=swap" rel="stylesheet">
 <style>
-/* Hours Design System. Idea: the map is a sunrise. Three layers, one ray per area; each ray opens its area below. */
+/* Hours Design System. Idea: an eagle's wing opens at sunrise, one feather per roadmap step. The areas and the roadmap follow below. */
 :root {
   color-scheme: light dark;
   --coral: #F27059; --peach: #FFB088; --teal: #3DB8B0; --lavender: #9B8FD4;
@@ -40,43 +40,33 @@ h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
 .in { max-width: 1240px; margin-inline: auto; padding-inline: clamp(20px, 4vw, 40px); }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
 
-/* Sunrise */
-.sky {
-  position: relative; overflow: hidden; color: #fff;
-  background: var(--grain) 0 0 / 128px,
-    linear-gradient(180deg, #0D1018 0%, #1A2133 24%, #2D2444 48%, #4A2E4E 66%, #7A3D54 80%, #D9654F 93%, #F58D6C 100%);
+/* The wing */
+.stage { position: relative; background: #0D1018; color: #fff; }
+.stage canvas { display: block; width: 100%; aspect-ratio: 1470 / 720; }
+.stage.over canvas { cursor: pointer; }
+.title { position: absolute; inset: 0 0 auto; pointer-events: none; }
+.title .in { padding-top: clamp(28px, 4vw, 56px); }
+h1 { font-weight: 300; font-size: clamp(32px, 3.6vw, 53px); line-height: 1.05; letter-spacing: -.02em; max-width: 9em; text-wrap: balance; }
+.tip {
+  position: absolute; left: 0; top: 0; width: max-content; max-width: 290px; padding: 12px 16px 14px; border-radius: 14px; pointer-events: none;
+  background: #1E2A3A; color: #fff; font-size: 16px; line-height: 1.4; box-shadow: 0 10px 34px rgba(13,16,24,.4); opacity: 0; transition: opacity 125ms ease;
 }
-.sky .in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: end; }
-.say { align-self: center; padding-block: 72px 104px; }
-h1 { font-weight: 300; font-size: clamp(38px, 4.8vw, 60px); line-height: 1.05; letter-spacing: -.02em; text-wrap: balance; }
-.lede { font-size: 17px; line-height: 1.6; color: rgba(255,255,255,.84); max-width: 50ch; margin-top: 22px; }
-
-.sun { position: relative; aspect-ratio: 720 / 372; container-type: inline-size; }
-.sun svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.sun text { font-weight: 500; font-size: 19px; fill: #fff; text-anchor: middle; }
-.ray { stroke-width: 3; stroke-linecap: round; opacity: .55; transition: opacity 200ms ease; }
-.ray.on { opacity: 1; }
-.disc { animation: rise 900ms var(--ease) backwards; }
-.node {
-  position: absolute; width: 38px; height: 38px; margin: -19px 0 0 -19px; border-radius: 50%;
-  display: grid; place-items: center; text-decoration: none;
-  color: var(--navy); background: color-mix(in srgb, var(--hue) 38%, #fff);
-  font-weight: 600; font-size: 15px; font-variant-numeric: tabular-nums;
-  transition: transform 180ms var(--ease), background-color 180ms ease;
-  animation: arrive 420ms var(--ease) backwards; animation-delay: calc(var(--i) * 35ms + 150ms);
-}
-.node.on { background: #fff; transform: scale(1.14); }
-.node:active { transform: scale(.97); }
-.node:focus-visible { outline-color: #fff; }
-.core {
-  position: absolute; left: 50%; bottom: 5%; width: 31%; transform: translateX(-50%);
-  text-align: center; font-size: clamp(15px, 3cqi, 21px); line-height: 1.18; font-weight: 600; pointer-events: none; text-wrap: balance;
-}
-@keyframes rise { from { transform: translateY(50%); opacity: 0; } }
-@keyframes arrive { from { transform: scale(.9); opacity: 0; } }
+.over .tip { opacity: 1; }
+.tip small { display: flex; align-items: center; gap: 8px; font-size: 13px; color: rgba(255,255,255,.8); margin-bottom: 4px; }
+.tip i { width: 14px; height: 7px; border-radius: 14px 14px 0 0; background: var(--hue); }
+.deck { background: #0D1018; }
+.deck .in { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; padding-block: 16px; }
+.levels { display: flex; flex-wrap: wrap; gap: 8px; }
+.deck button { color: #fff; border-color: rgba(255,255,255,.26); padding: 0 18px; }
+.deck button[aria-pressed=true] { background: #FFF5EB; border-color: #FFF5EB; color: #1E2A3A; }
+.deck :focus-visible { outline-color: #FFB088; }
+#note { flex: 1 1 320px; font-size: 15px; line-height: 1.45; color: rgba(255,255,255,.84); text-wrap: pretty; }
+#note strong { font-weight: 600; color: #fff; margin-right: 4px; }
 
 /* Map */
-.bar { display: flex; justify-content: flex-end; padding-block: 32px 24px; }
+.bar { display: flex; justify-content: space-between; align-items: center; gap: 20px 40px; padding-block: 36px 28px; }
+.bar button { flex: none; }
+.lede { font-size: 17px; line-height: 1.55; color: var(--ink-body); max-width: 68ch; text-wrap: pretty; }
 button {
   font: 600 15px/1 Figtree, system-ui, sans-serif; color: var(--ink); background: transparent;
   border: 1px solid light-dark(rgba(30,42,58,.22), rgba(255,255,255,.28)); border-radius: 99px; min-height: 44px; padding: 0 22px; cursor: pointer;
@@ -146,40 +136,23 @@ summary:active { background: var(--wash); }
   .still .area::details-content { transition: none; }
 }
 
-/* Roadmap: an eagle's wing opens level by level; rows line up across the three levels */
-.stage { position: relative; margin-top: 88px; background: #0D1018; color: #fff; }
-.stage canvas { display: block; width: 100%; aspect-ratio: 1470 / 720; }
-.stage.over canvas { cursor: pointer; }
-.title { position: absolute; inset: 0 0 auto; pointer-events: none; }
-.title .in { padding-top: clamp(28px, 4vw, 56px); }
-.road-h { font-weight: 300; font-size: clamp(28px, 3.2vw, 46px); line-height: 1.08; letter-spacing: -.02em; max-width: 11em; text-wrap: balance; }
-.road-lede { font-size: 17px; color: var(--ink-body); text-wrap: balance; }
-.tip {
-  position: absolute; left: 0; top: 0; width: max-content; max-width: 290px; padding: 12px 16px 14px; border-radius: 14px; pointer-events: none;
-  background: #1E2A3A; color: #fff; font-size: 16px; line-height: 1.4; box-shadow: 0 10px 34px rgba(13,16,24,.4); opacity: 0; transition: opacity 125ms ease;
-}
-.over .tip { opacity: 1; }
-.tip small { display: flex; align-items: center; gap: 8px; font-size: 13px; color: rgba(255,255,255,.8); margin-bottom: 4px; }
-.tip i { width: 14px; height: 7px; border-radius: 14px 14px 0 0; background: var(--hue); }
-.deck { background: #0D1018; }
-.deck .in { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; padding-block: 16px; }
-.levels { display: flex; flex-wrap: wrap; gap: 8px; }
-.deck button { color: #fff; border-color: rgba(255,255,255,.26); padding: 0 18px; }
-.deck button[aria-pressed=true] { background: #FFF5EB; border-color: #FFF5EB; color: #1E2A3A; }
-.deck :focus-visible { outline-color: #FFB088; }
-#note { flex: 1 1 320px; font-size: 15px; line-height: 1.45; color: rgba(255,255,255,.84); text-wrap: pretty; }
-#note strong { font-weight: 600; color: #fff; margin-right: 4px; }
-.road { padding-block: 40px 96px; }
-.today { display: flex; gap: 6px 18px; align-items: baseline; margin-top: 18px; color: var(--ink-body); }
+/* Roadmap: the sun climbs one level at a time; rows line up across the three levels */
+.road { padding-block: 104px 96px; }
+.road h2 { font-weight: 300; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
+.road-lede { font-size: 17px; color: var(--ink-body); margin-top: 14px; text-wrap: balance; }
+.today { display: flex; gap: 6px 18px; align-items: baseline; margin-top: 28px; color: var(--ink-body); }
 .today strong { flex: none; font-weight: 600; font-size: 14px; padding: 5px 14px; border-radius: 99px; color: var(--ink); background: light-dark(rgba(30,42,58,.08), rgba(255,255,255,.12)); }
-.climb { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(6, auto); gap: 0 24px; margin-top: 32px; }
+.climb { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(6, auto); gap: 0 24px; margin-top: 40px; }
 .level { display: grid; grid-row: span 6; grid-template-rows: subgrid; filter: drop-shadow(0 6px 22px light-dark(rgba(30,42,58,.09), rgba(0,0,0,.25))); }
 .step {
-  border-radius: 20px 20px 0 0; color: #fff; padding: 24px 28px 26px; background: var(--grain) 0 0 / 128px, var(--dawn);
+  position: relative; overflow: hidden; align-self: end; border-radius: 20px 20px 0 0; color: #fff; padding: 24px 28px 26px;
+  display: flex; flex-direction: column; justify-content: flex-end; min-height: var(--rise); background: var(--grain) 0 0 / 128px, var(--dawn);
 }
-.level:nth-child(1) { --dawn: linear-gradient(100deg, #1A2133, #2D2444); }
-.level:nth-child(2) { --dawn: linear-gradient(100deg, #2D2444, #5E3350); }
-.level:nth-child(3) { --dawn: linear-gradient(100deg, #5E3350, #A34A4C); }
+.step::before { content: ""; position: absolute; right: 28px; top: var(--sun); width: 72px; height: 72px; border-radius: 50%; background: linear-gradient(135deg, #FFDCC8, #FFB088 45%, #F27059); }
+.level:nth-child(1) { --rise: 208px; --sun: 172px; --dawn: linear-gradient(#1A2133, #222540 50%, #2D2444); }
+.level:nth-child(2) { --rise: 268px; --sun: 104px; --dawn: linear-gradient(#1A2133, #2D2444 40%, #5E3350); }
+.level:nth-child(3) { --rise: 328px; --sun: 32px; --dawn: linear-gradient(#2D2444, #6A3852 55%, #A34A4C); }
+.step > * { position: relative; }
 .step small { font-size: 15px; font-weight: 600; }
 .step h3 { font-weight: 300; font-size: 32px; line-height: 1.15; letter-spacing: -.015em; margin-top: 2px; }
 .step p { font-size: 16px; line-height: 1.45; color: rgba(255,255,255,.88); margin-top: 8px; text-wrap: balance; }
@@ -212,14 +185,12 @@ summary:active { background: var(--wash); }
   .lane a:hover { background: color-mix(in srgb, var(--hue) 62%, transparent); }
 }
 @media (max-width: 1000px) {
-  .sky .in { grid-template-columns: minmax(0, 1fr); }
-  .sky .in { gap: 0; }
-  .say { padding-block: 48px 40px; }
-  .sun { width: 100%; max-width: 640px; margin-inline: auto; }
   .map { grid-template-columns: minmax(0, 1fr); }
-  .road { padding-block: 32px 64px; }
+  .road { padding-block: 72px 64px; }
   .climb { display: block; }
   .level { display: block; margin-top: 32px; }
+  .step { min-height: 200px; }
+  .level:nth-child(1) { --sun: 164px; } .level:nth-child(2) { --sun: 84px; } .level:nth-child(3) { --sun: 24px; }
 }
 @media (max-width: 760px) {
   .title { position: static; }
@@ -227,10 +198,7 @@ summary:active { background: var(--wash); }
   .stage canvas { aspect-ratio: 1; }
 }
 @media (max-width: 560px) {
-  .node { width: 23px; height: 23px; margin: -11.5px 0 0 -11.5px; font-size: 12px; }
-  .sun { margin-inline: -8px; width: auto; }
-  .sun text { font-size: 28px; }
-  .core { font-size: 13px; width: 34%; bottom: 4%; }
+  .bar { flex-direction: column; align-items: flex-start; }
   .layer { padding-inline: 4px; }
   .today { flex-direction: column; align-items: flex-start; }
   .lane, .goal, .step { padding-inline: 22px; }
@@ -241,46 +209,34 @@ summary:active { background: var(--wash); }
 </style>
 </head>
 <body>
-<header class="sky">
-  <div class="in">
-    <div class="say">
-      <h1>AI transformation eagle eye</h1>
-      <p class="lede">Three layers, 18 areas, 104 sub-areas. Open an area to see what each part means, the open question and the links.</p>
+<header class="stage" id="stage">
+  <div class="title"><div class="in"><h1>AI transformation eagle eye</h1></div></div>
+  <canvas id="wing" role="img" aria-label="An eagle's wing that opens in three stages, from AI-enabled to AI-native to AI leader. Each coloured feather is one roadmap step, and all steps are listed below."></canvas>
+  <div class="tip" id="tip" aria-hidden="true"></div>
+  <div class="deck"><div class="in">
+    <div class="levels" role="group" aria-label="Show a level">
+      <button type="button" data-l="0">Today</button><button type="button" data-l="1">AI-enabled</button><button type="button" data-l="2">AI-native</button><button type="button" data-l="3">AI leader</button>
     </div>
-    <nav class="sun" id="sun" aria-label="Jump to an area"></nav>
-  </div>
+    <p id="note"></p>
+    <button type="button" id="replay">Play again</button>
+  </div></div>
 </header>
 
 <div class="in">
   <div class="bar">
+    <p class="lede">Three layers, 18 areas, 104 sub-areas. Open an area to see what each part means, the open question and the links.</p>
     <button id="toggle-all" type="button">Open all areas</button>
   </div>
 
   <main class="map" id="map" aria-label="Areas of AI transformation by layer"></main>
 
-</div>
-
-<section aria-labelledby="road-h" id="roadmap">
-  <div class="stage" id="stage">
-    <div class="title"><div class="in">
-      <h2 class="road-h" id="road-h">The roadmap: three levels to climb</h2>
-    </div></div>
-    <canvas id="wing" role="img" aria-label="An eagle's wing that opens in three stages, from AI-enabled to AI-native to AI leader. Each coloured feather is one roadmap step, and all steps are listed below."></canvas>
-    <div class="tip" id="tip" aria-hidden="true"></div>
-    <div class="deck"><div class="in">
-      <div class="levels" role="group" aria-label="Show a level">
-        <button type="button" data-l="0">Today</button><button type="button" data-l="1">AI-enabled</button><button type="button" data-l="2">AI-native</button><button type="button" data-l="3">AI leader</button>
-      </div>
-      <p id="note"></p>
-      <button type="button" id="replay">Play again</button>
-    </div></div>
-  </div>
-  <div class="in road">
+  <section class="road" id="roadmap" aria-labelledby="road-h">
+    <h2 id="road-h">The roadmap: three levels to climb</h2>
     <p class="road-lede">Each level ships a small, working version of all three layers. We move up when its bar is met.</p>
     <p class="today"><strong>Today</strong> <span>Some tools are in use. There is no named owner, no clear AI policy and no agreed metric set yet.</span></p>
     <div class="climb" id="climb"></div>
-  </div>
-</section>
+  </section>
+</div>
 
 <script>
 {
@@ -623,50 +579,6 @@ $("climb").innerHTML = LEVELS.map(V => `
       <dl>${Object.entries(V.roles).map(([r, t]) => `<div><dt>${r}</dt><dd>${esc(t)}</dd></div>`).join("")}</dl></section>
     <section class="goal"><h4>Level reached when</h4><p>${esc(V.goal)}</p></section>
   </article>`).join("");
-
-/* The sunrise: rays spread evenly over the half circle, with a wider gap between layers */
-const CX = 360, CY = 372, GAP = 0.6, EDGE = 7;
-const step = (180 - 2 * EDGE) / (AREAS.length - 1 + GAP * (LAYERS.length - 1));
-const at = (deg, r) => [CX - r * Math.cos(deg * Math.PI / 180), CY - r * Math.sin(deg * Math.PI / 180)];
-const HUE = { business: "#FFDCC8", tech: "#3DB8B0", behaviour: "#B8AEE6" };
-const angle = AREAS.map((a, i) => EDGE + step * (i + GAP * LAYERS.findIndex(L => L.key === a.layer)));
-const rays = AREAS.map((a, i) => {
-  const [x1, y1] = at(angle[i], 152), [x2, y2] = at(angle[i], 262);
-  return `<line class="ray" data-n="${a.n}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${HUE[a.layer]}"/>`;
-}).join("");
-const names = LAYERS.map(L => {
-  const own = angle.filter((_, i) => AREAS[i].layer === L.key);
-  const mid = (own[0] + own[own.length - 1]) / 2;
-  return `<text><textPath href="#rim" startOffset="${mid / 1.8}%">${esc(L.name)}</textPath></text>`;
-}).join("");
-$("sun").innerHTML = `
-  <svg viewBox="0 0 720 372" aria-hidden="true">
-    <defs>
-      <linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#E9634D"/><stop offset=".55" stop-color="#C85C8E"/><stop offset="1" stop-color="#9B8FD4"/></linearGradient>
-      <path id="rim" d="M${CX - 326} ${CY}A326 326 0 0 1 ${CX + 326} ${CY}"/>
-    </defs>
-    <path class="disc" d="M${CX - 134} ${CY}a134 134 0 0 1 268 0z" fill="url(#g)"/>
-    ${rays}${names}
-  </svg>
-  ${AREAS.map((a, i) => {
-    const [x, y] = at(angle[i], 288);
-    return `<a class="node" data-layer="${a.layer}" data-n="${a.n}" href="#area-${a.n}" aria-label="${a.n}, ${esc(a.name)}" style="left:${x / 7.2}%;top:${y / 3.72}%;--i:${i}">${a.n}</a>`;
-  }).join("")}
-  <div class="core" id="core" aria-hidden="true"></div>`;
-
-/* Point at a ray or a row: the ray lights up and the sun says its name */
-const light = n => {
-  document.querySelectorAll(".ray, .node").forEach(e => e.classList.toggle("on", e.dataset.n === n));
-  const a = AREAS.find(x => String(x.n) === n);
-  $("core").textContent = a ? a.name : AREAS.length + " areas";
-};
-light();
-document.querySelectorAll(".node, .area").forEach(e => {
-  e.addEventListener("pointerenter", ev => { if (ev.pointerType === "mouse") light(e.dataset.n); });
-  e.addEventListener("pointerleave", () => light());
-  e.addEventListener("focusin", () => light(e.dataset.n));
-  e.addEventListener("focusout", () => light());
-});
 
 const all = [...document.querySelectorAll(".area")];
 const calm = matchMedia("(prefers-reduced-motion: reduce)");

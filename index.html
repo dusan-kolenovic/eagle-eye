@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI transformation eagle eye</title>
-<meta name="claude:search" content="A one-page map of the top-level areas of an AI transformation program. At the top, an animated eagle's wing opens through three adoption levels, with one coloured feather per roadmap step. The areas sit in three layers: Business, Tech and Behaviour. Pick a row to open an area. Below, a colour-coded roadmap climbs three adoption levels, from AI-enabled to AI-native to AI leader. Also called an area map or transformation roadmap.">
+<meta name="claude:search" content="A one-page map of the top-level areas of an AI transformation program. At the top, an animated eagle's wing opens through three adoption levels, with one coloured feather per roadmap step. The areas sit in three layers: Organization, Tech and Adoption. Pick a row to open an area. Below, a colour-coded roadmap climbs three adoption levels, from AI-enabled to AI-native to AI leader. Also called an area map or transformation roadmap.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..700&display=swap" rel="stylesheet">
@@ -42,46 +42,29 @@ h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
 
 /* The wing */
 .stage { position: relative; background: #0D1018; color: #fff; }
-.stage canvas { display: block; width: 100%; aspect-ratio: 1470 / 720; }
+.stage canvas { display: block; width: 100%; aspect-ratio: 1470 / 800; }
 .stage.over canvas { cursor: pointer; }
 .title { position: absolute; inset: 0 0 auto; pointer-events: none; }
 .title .in { padding-top: clamp(28px, 4vw, 56px); }
-h1 { font-weight: 300; font-size: clamp(32px, 3.6vw, 53px); line-height: 1.05; letter-spacing: -.02em; max-width: 9em; text-wrap: balance; }
-.tip {
-  position: absolute; left: 0; top: 0; width: max-content; max-width: 290px; padding: 12px 16px 14px; border-radius: 14px; pointer-events: none;
-  background: #1E2A3A; color: #fff; font-size: 16px; line-height: 1.4; box-shadow: 0 10px 34px rgba(13,16,24,.4); opacity: 0; transition: opacity 125ms ease;
-}
-.over .tip { opacity: 1; }
-.tip small { display: flex; align-items: center; gap: 8px; font-size: 13px; color: rgba(255,255,255,.8); margin-bottom: 4px; }
-.tip i { width: 14px; height: 7px; border-radius: 14px 14px 0 0; background: var(--hue); }
-.deck { background: #0D1018; }
-.deck .in { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; padding-block: 16px; }
-.levels { display: flex; flex-wrap: wrap; gap: 8px; }
-.deck button { color: #fff; border-color: rgba(255,255,255,.26); padding: 0 18px; }
-.deck button[aria-pressed=true] { background: #FFF5EB; border-color: #FFF5EB; color: #1E2A3A; }
-.deck :focus-visible { outline-color: #FFB088; }
-#note { flex: 1 1 320px; font-size: 15px; line-height: 1.45; color: rgba(255,255,255,.84); text-wrap: pretty; }
-#note strong { font-weight: 600; color: #fff; margin-right: 4px; }
+h1 { font-weight: 300; font-size: clamp(34px, 4.4vw, 65px); line-height: 1.05; letter-spacing: -.02em; }
+/* the step of the feather under the pointer, in the open sky below the wing */
+.read { position: absolute; left: 36%; bottom: 6%; width: min(39%, 600px); pointer-events: none; color: #fff; transition: color 600ms ease; }
+.read.day { color: #161F2C; }
+.read small { display: flex; align-items: center; gap: 10px; font-size: clamp(14px, 1.1vw, 16px); font-weight: 600; margin-bottom: 8px; }
+.read i { width: 28px; height: 14px; border-radius: 28px 28px 0 0; background: var(--hue); box-shadow: 0 0 0 1.5px currentColor; }
+.read p { font-size: clamp(20px, 2.1vw, 31px); font-weight: 400; line-height: 1.25; letter-spacing: -.01em; text-wrap: balance; }
+.read .hint { font-size: clamp(15px, 1.2vw, 17px); letter-spacing: 0; }
 
 /* Map */
-.bar { display: flex; justify-content: space-between; align-items: center; gap: 20px 40px; padding-block: 36px 28px; }
-.bar button { flex: none; }
-.lede { font-size: 17px; line-height: 1.55; color: var(--ink-body); max-width: 68ch; text-wrap: pretty; }
-button {
-  font: 600 15px/1 Figtree, system-ui, sans-serif; color: var(--ink); background: transparent;
-  border: 1px solid light-dark(rgba(30,42,58,.22), rgba(255,255,255,.28)); border-radius: 99px; min-height: 44px; padding: 0 22px; cursor: pointer;
-  transition: transform 140ms var(--ease), background-color 140ms ease;
-}
-button:active { transform: scale(.97); }
-.map { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: start; }
+.map { padding-top: 64px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: start; }
 .layer { background: var(--card); border-radius: 20px; box-shadow: var(--shadow); padding: 30px 12px 12px; }
-[data-layer=business] { --hue: var(--coral); }
+[data-layer=organization] { --hue: var(--coral); }
 [data-layer=tech] { --hue: var(--teal); }
-[data-layer=behaviour] { --hue: var(--lavender); }
+[data-layer=adoption] { --hue: var(--lavender); }
 .head { padding: 0 16px 20px; }
 .head i { display: block; width: 36px; height: 18px; border-radius: 36px 36px 0 0; background: var(--hue); }
 .head h2 { font-weight: 300; font-size: 32px; line-height: 1.15; letter-spacing: -.015em; margin-top: 14px; }
-.head p { color: var(--ink-muted); font-size: 15px; margin-top: 4px; }
+
 
 .area { border-top: 1px solid var(--line); scroll-margin-top: 20px; }
 summary {
@@ -117,31 +100,22 @@ summary:active { background: var(--wash); }
 .ask p { color: var(--ink); font-size: 16px; line-height: 1.5; }
 .more span { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--hue) 70%, transparent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .more a { color: var(--ink); }
-.body .more, .loop .more { gap: 0; }
+.body .more { gap: 0; }
 .body .more li { padding: 0; }
 .body .more li::before { content: none; }
 .more a { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: 11px 0; border-top: 1px solid var(--line); font-weight: 500; text-decoration: none; }
 .more li:first-child a { border-top: 0; }
 .more span { text-wrap: balance; }
 .more small { flex: none; font-size: 13px; font-weight: 400; color: var(--ink-muted); }
-.loop { margin: 8px 4px 4px; padding: 18px 18px 12px; border-radius: 14px; background: color-mix(in srgb, var(--hue) 11%, transparent); font-size: 15px; color: var(--ink-body); }
-.loop h3 { font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
-.loop ul, .loop ol { list-style: none; margin: 6px 0 0; padding: 0; }
-.loop ol { display: grid; gap: 12px; margin-top: 12px; }
-.loop ol li { display: grid; grid-template-columns: 28px 1fr; gap: 12px; text-wrap: pretty; }
-.loop ol strong { display: block; font-weight: 600; color: var(--ink); }
 @supports selector(::details-content) {
   .area::details-content { block-size: 0; opacity: 0; overflow: clip; transition: block-size 200ms var(--ease), opacity 160ms ease, content-visibility 200ms allow-discrete; }
   .area[open]::details-content { block-size: auto; opacity: 1; transition-duration: 280ms, 280ms, 280ms; }
-  .still .area::details-content { transition: none; }
 }
 
 /* Roadmap: the sun climbs one level at a time; rows line up across the three levels */
 .road { padding-block: 104px 96px; }
 .road h2 { font-weight: 300; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
 .road-lede { font-size: 17px; color: var(--ink-body); margin-top: 14px; text-wrap: balance; }
-.today { display: flex; gap: 6px 18px; align-items: baseline; margin-top: 28px; color: var(--ink-body); }
-.today strong { flex: none; font-weight: 600; font-size: 14px; padding: 5px 14px; border-radius: 99px; color: var(--ink); background: light-dark(rgba(30,42,58,.08), rgba(255,255,255,.12)); }
 .climb { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(6, auto); gap: 0 24px; margin-top: 40px; }
 .level { display: grid; grid-row: span 6; grid-template-rows: subgrid; filter: drop-shadow(0 6px 22px light-dark(rgba(30,42,58,.09), rgba(0,0,0,.25))); }
 .step {
@@ -156,21 +130,23 @@ summary:active { background: var(--wash); }
 .step small { font-size: 15px; font-weight: 600; }
 .step h3 { font-weight: 300; font-size: 32px; line-height: 1.15; letter-spacing: -.015em; margin-top: 2px; }
 .step p { font-size: 16px; line-height: 1.45; color: rgba(255,255,255,.88); margin-top: 8px; text-wrap: balance; }
-.lane { background: var(--card); padding: 22px 28px; border-bottom: 1px solid var(--line); }
-.lane h4 { margin: 0 0 12px; display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; }
-.lane h4 i { width: 24px; height: 12px; border-radius: 24px 24px 0 0; background: var(--hue); }
+.lane { position: relative; background: var(--card); padding: 22px 28px; border-bottom: 1px solid var(--line); }
+.roles h4 { margin: 0 0 12px; font-size: 15px; font-weight: 600; }
+.quiet { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .lane[data-layer] { background: linear-gradient(color-mix(in srgb, var(--hue) 9%, transparent) 0 0) var(--card); }
 .lane ul { list-style: none; display: grid; gap: 12px; }
 .lane li { display: grid; grid-template-columns: 28px 1fr; gap: 12px; font-size: 15px; line-height: 1.45; text-wrap: pretty; }
 .lane li[id] { margin: -6px -10px; padding: 6px 10px; border-radius: 12px; transition: background-color 160ms ease; }
+.prio { display: inline-block; margin-left: 6px; padding: 1px 9px; border-radius: 99px; font-size: 13px; font-weight: 600; white-space: nowrap; background: color-mix(in srgb, var(--hue) 34%, transparent); }
+.lane span a { color: var(--ink); font-weight: 500; text-decoration-color: var(--hue); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .lane li:is(.lit, .found) { background: color-mix(in srgb, var(--hue) 26%, transparent); }
-.lane a, .loop ol a {
+.lane li > a {
   position: relative; width: 28px; height: 28px; margin-top: -3px; border-radius: 50%; display: grid; place-items: center; text-decoration: none;
   color: var(--ink); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; background: color-mix(in srgb, var(--hue) 34%, transparent);
   transition: background-color 160ms ease, transform 140ms var(--ease);
 }
-.lane a::after, .loop ol a::after { content: ""; position: absolute; inset: -6px -8px; }
-.lane a:active { transform: scale(.95); }
+.lane li > a::after { content: ""; position: absolute; inset: -6px -8px; }
+.lane li > a:active { transform: scale(.95); }
 .roles dl { display: grid; gap: 10px; font-size: 15px; line-height: 1.45; }
 .roles dt { font-weight: 600; }
 .roles dd { color: var(--ink-body); }
@@ -180,9 +156,8 @@ summary:active { background: var(--wash); }
 
 @media (hover: hover) and (pointer: fine) {
   summary:hover { background: var(--wash); }
-  button:hover { background: var(--wash); }
-  .deck button:not([aria-pressed=true]):hover { background: rgba(255,255,255,.1); }
-  .lane a:hover { background: color-mix(in srgb, var(--hue) 62%, transparent); }
+
+  .lane li > a:hover { background: color-mix(in srgb, var(--hue) 62%, transparent); }
 }
 @media (max-width: 1000px) {
   .map { grid-template-columns: minmax(0, 1fr); }
@@ -198,9 +173,7 @@ summary:active { background: var(--wash); }
   .stage canvas { aspect-ratio: 1; }
 }
 @media (max-width: 560px) {
-  .bar { flex-direction: column; align-items: flex-start; }
   .layer { padding-inline: 4px; }
-  .today { flex-direction: column; align-items: flex-start; }
   .lane, .goal, .step { padding-inline: 22px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -210,30 +183,17 @@ summary:active { background: var(--wash); }
 </head>
 <body>
 <header class="stage" id="stage">
-  <div class="title"><div class="in"><h1>AI transformation eagle eye</h1></div></div>
+  <div class="title"><div class="in"><h1>AI transformation</h1></div></div>
   <canvas id="wing" role="img" aria-label="An eagle's wing that opens in three stages, from AI-enabled to AI-native to AI leader. Each coloured feather is one roadmap step, and all steps are listed below."></canvas>
-  <div class="tip" id="tip" aria-hidden="true"></div>
-  <div class="deck"><div class="in">
-    <div class="levels" role="group" aria-label="Show a level">
-      <button type="button" data-l="0">Today</button><button type="button" data-l="1">AI-enabled</button><button type="button" data-l="2">AI-native</button><button type="button" data-l="3">AI leader</button>
-    </div>
-    <p id="note"></p>
-    <button type="button" id="replay">Play again</button>
-  </div></div>
+  <div class="read"><div id="tip" aria-hidden="true"></div></div>
 </header>
 
 <div class="in">
-  <div class="bar">
-    <p class="lede">Three layers, 18 areas, 104 sub-areas. Open an area to see what each part means, the open question and the links.</p>
-    <button id="toggle-all" type="button">Open all areas</button>
-  </div>
-
   <main class="map" id="map" aria-label="Areas of AI transformation by layer"></main>
 
   <section class="road" id="roadmap" aria-labelledby="road-h">
     <h2 id="road-h">The roadmap: three levels to climb</h2>
-    <p class="road-lede">Each level ships a small, working version of all three layers. We move up when its bar is met.</p>
-    <p class="today"><strong>Today</strong> <span>Some tools are in use. There is no named owner, no clear AI policy and no agreed metric set yet.</span></p>
+    <p class="road-lede">Each increment ships outcomes in organization, tech and adoption.</p>
     <div class="climb" id="climb"></div>
   </section>
 </div>
@@ -241,10 +201,9 @@ summary:active { background: var(--wash); }
 <script>
 {
 const LAYERS = [
-  { key: "business", name: "Business", ask: "Why we do it and where" },
-  { key: "tech", name: "Tech", ask: "What people build on",
-    loop: [[7, "Priority 1", "Durable workflows run the work."], [11, "Priority 2", "Data and knowledge feed them."], [12, "Priority 3", "The observer watches the results and sends each fix back into a workflow."]] },
-  { key: "behaviour", name: "Behaviour", ask: "How people change the way they work" }
+  { key: "organization", name: "Organization" },
+  { key: "tech", name: "Tech" },
+  { key: "adoption", name: "Adoption" }
 ];
 
 /* Links used more than once */
@@ -257,7 +216,7 @@ const ACCESS = { team: "Our Claude team", invited: "Invited people", private: "P
 
 /* subs = [sub-area, one line]; links = [name, url, label] */
 const AREAS = [
-  { n: 1, layer: "business", name: "Strategy and roadmap",
+  { n: 1, layer: "organization", name: "Strategy and roadmap",
     one: "Where we are going, and in what order.",
     subs: [
       ["Destination", "An AI-native company whose products heal themselves."],
@@ -270,7 +229,7 @@ const AREAS = [
     open: "When do we move from saving cost to creating new value?",
     links: [["The AI transformation program", DECK + "#1"], ["Notion survey: AI money moves faster than learning", SURVEY + "#page=12", "outside"]] },
 
-  { n: 2, layer: "business", name: "Ownership and decisions",
+  { n: 2, layer: "organization", name: "Ownership and decisions",
     one: "Who decides, who pays and who can stop it.",
     subs: [
       ["Business owner", "Every AI effort has one name behind its result."],
@@ -282,7 +241,7 @@ const AREAS = [
     open: "Who owns the result: who funds it, who decides, and who can stop it?",
     links: [["Five checks before day one", DECK + "#24"], ["Anthropic: set a few rules, leave the rest to teams", "https://youtu.be/igO8iyca2_g?t=1344", "outside"]] },
 
-  { n: 3, layer: "business", name: "Business functions",
+  { n: 3, layer: "organization", name: "Business functions",
     one: "Where in the company AI lands.",
     subs: [
       ["Product and engineering", "The first wave: a faster way from idea to live."],
@@ -295,7 +254,7 @@ const AREAS = [
     open: "Which function comes after Product and Engineering, and does its leader want it?",
     links: [["Shopify: finance, HR and sales were the surprise heavy users", "https://youtu.be/ByOF8qByGHU?t=555", "outside"]] },
 
-  { n: 4, layer: "business", name: "Use cases and workflows",
+  { n: 4, layer: "organization", name: "Use cases and workflows",
     one: "Which work AI takes on, and how that work changes.",
     subs: [
       ["Opportunity map", "Repeated work and bottlenecks, listed per role."],
@@ -307,7 +266,7 @@ const AREAS = [
     open: "How do people imagine more than a faster version of today's work?",
     links: [["Workshop: opportunities and plan", ART + "8izkZ397qTHbTFj8RXcKqR", "team"], ["How an initiative gets to production", ART + "JJH14svHHcuFXK9VGgUanf", "team"], ["Idea to development ready", ART + "2zGbE8mjnRWmoJt1QmA6zW", "invited"], ["DoorDash: who should pick the workflow", "https://youtu.be/hyqLNX3VExQ?t=1302", "outside"]] },
 
-  { n: 5, layer: "business", name: "Value and proof",
+  { n: 5, layer: "organization", name: "Value and proof",
     one: "How we know it works, and what it is worth.",
     subs: [
       ["Baseline", "Today's time, cost and error rate, measured first."],
@@ -409,7 +368,7 @@ const AREAS = [
     open: "Who checks the observer, so that we do not add one more layer to supervise?",
     links: [["The self-healing product", HEAL], ["The Loop: how signals reach the roadmap", "https://dusan-kolenovic.github.io/product-information-pipeline/"], ["Ramp: an agent finds the cause and drafts the fix", "https://youtu.be/i4odXOmgMLw?t=965", "outside"]] },
 
-  { n: 13, layer: "behaviour", name: "Leadership",
+  { n: 13, layer: "adoption", name: "Leadership",
     one: "What leaders do first, so that others follow.",
     subs: [
       ["Go first", "Leaders use AI in their own work."],
@@ -422,7 +381,7 @@ const AREAS = [
     open: "What do leaders stop doing, so that small teams can decide?",
     links: [["Fast track for the first leaders", "https://dusankolenovic.github.io/recombo-fast-track/"], ["Shopify: one memo changed how people work", "https://youtu.be/ByOF8qByGHU?t=620", "outside"]] },
 
-  { n: 14, layer: "behaviour", name: "Adoption and frictions",
+  { n: 14, layer: "adoption", name: "Adoption and frictions",
     one: "Why people do or do not change how they work.",
     subs: [
       ["Friction map", "Trigger, severity, reach and owner of each one."],
@@ -435,7 +394,7 @@ const AREAS = [
     open: "Which friction is the strongest here? We know the list, but nobody has measured the order.",
     links: [["The seven frictions", DECK + "#7"], ["Tallinn product sessions", ART + "CMfa781tSdmS1n5Ef81Unf", "team"], ["What I heard in Tallinn", ART + "G3giAPvizKNAaTHvg42Rrn", "invited"], ["Estonia visit: engineering and AI", ART + "WHPs448Aj3T9e5jSfiTkJM", "invited"], ["Notion survey: trust on important work", SURVEY + "#page=29", "outside"]] },
 
-  { n: 15, layer: "behaviour", name: "Early adopters and ambassadors",
+  { n: 15, layer: "adoption", name: "Early adopters and ambassadors",
     one: "Who is ahead, and who brings others along.",
     subs: [
       ["Finding them", "Colleagues name them, and their work shows it."],
@@ -448,7 +407,7 @@ const AREAS = [
     open: "How do we recognise ambassadors for results and reuse, and not for heavy use?",
     links: [["From using AI to leading with it", DECK + "#17"], ["DoorDash: AI champions in every department", "https://youtu.be/hyqLNX3VExQ?t=1315", "outside"]] },
 
-  { n: 16, layer: "behaviour", name: "Education and enablement",
+  { n: 16, layer: "adoption", name: "Education and enablement",
     one: "How people learn by doing their real work.",
     subs: [
       ["Levels", "AI-enabled, AI-native, AI leader."],
@@ -461,7 +420,7 @@ const AREAS = [
     open: "How much of the program is education, and how much is changing the work itself?",
     links: [["What everyone learns and builds", DECK + "#14"], ["Product course", ART + "Dd37Zk5af7bqWp1pPcqrjM", "invited"], ["AI leadership program: Tallinn session", ART + "V2FiuTfE7EwQiY43QDoYfW", "private"], ["Product management in times of AI", ART + "L3nYvT2jg9rKDMU4kWaZWw", "private"], ["Y Combinator: 100 workbooks become one app", "https://youtu.be/eRrc1pUY5oU?t=1080", "outside"]] },
 
-  { n: 17, layer: "behaviour", name: "Community and sharing",
+  { n: 17, layer: "adoption", name: "Community and sharing",
     one: "How good practice travels from one person to everyone.",
     subs: [
       ["Demos and rituals", "Demo Day, Town Hall and peer groups."],
@@ -474,7 +433,7 @@ const AREAS = [
     open: "Sharing does not happen by itself. What gives people the push: time, credit or a rule?",
     links: [["Marketplace prototype", "https://dusan-kolenovic.github.io/marketplace/"], ["Agent catalog, version 2", "https://claude.ai/design/p/4d1612aa-f377-4803-a7ca-4cbeda03461a", "design"], ["The weekly and monthly rituals", DECK + "#18"], ["Conference lessons", "https://dusan-kolenovic.github.io/conference-summaries/"], ["Ramp: people copy what they see in chat", "https://youtu.be/i4odXOmgMLw?t=912", "outside"]] },
 
-  { n: 18, layer: "behaviour", name: "Roles and organisation",
+  { n: 18, layer: "adoption", name: "Roles and organization",
     one: "How jobs, teams and ownership change.",
     subs: [
       ["Small teams", "Three or four people who can finish the work."],
@@ -488,7 +447,7 @@ const AREAS = [
     links: [["How roles evolve", DECK + "#16"], ["Airbnb: adopt first, redesign the company later", "https://youtu.be/eURcW5_uS60?t=766", "outside"]] }
 ];
 
-/* Roadmap: do = [area number, what we do]. An area's layer sets its colour. */
+/* Roadmap: do = [area number, what we do, build priority, link]; the last two are optional. An area's layer sets its colour. */
 const LEVELS = [
   { tag: "Level 1", name: "AI-enabled", who: "R&D uses AI in daily work, and always checks the output.",
     do: [
@@ -509,11 +468,11 @@ const LEVELS = [
     do: [
       [4, "Decide step by step what is plain, what is AI and what stays human."],
       [5, "Compare error rate and cost per run with the baseline."],
-      [7, "Make the first workflow durable, with human gates."],
+      [7, "Make the first workflow durable, with human gates.", 1],
       [8, "Build the harness from work that repeated two or three times."],
       [9, "Give every workflow an evaluation set."],
       [10, "Give every agent an ID with a named owner."],
-      [11, "Start the company AI wiki that people and agents read."],
+      [11, "Start the company AI wiki that people and agents read.", 2],
       [15, "Recognise champions for people and for cases."],
       [16, "Run separate tracks for Product, Design and Engineering."],
       [17, "Open the marketplace and a monthly Demo Day."]
@@ -526,7 +485,7 @@ const LEVELS = [
       [3, "Take the same playbook to Sales, HR and Finance."],
       [8, "Hand the harness over to the delivery teams."],
       [10, "Let agents earn autonomy step by step, with an audit trail."],
-      [12, "Let the company observer find problems and start the fix."],
+      [12, "Let the company observer find problems and start the fix.", 3, ["See the self-healing product", HEAL]],
       [15, "Ambassadors run workshops for their peers."],
       [18, "Write new roles and career paths with HR."]
     ],
@@ -545,7 +504,7 @@ const more = links => `<ul class="more">${links.map(([t, u, who]) =>
 /* The list */
 $("map").innerHTML = LAYERS.map(L => `
   <section class="layer" data-layer="${L.key}">
-    <div class="head"><i></i><h2>${esc(L.name)}</h2><p>${esc(L.ask)}</p></div>
+    <div class="head"><i></i><h2>${esc(L.name)}</h2></div>
     ${AREAS.filter(a => a.layer === L.key).map(a => `
     <details class="area" id="area-${a.n}" data-n="${a.n}">
       <summary>
@@ -561,7 +520,6 @@ $("map").innerHTML = LAYERS.map(L => `
         <div><h3>Go deeper</h3>${more(a.links)}</div>
       </div>
     </details>`).join("")}
-    ${L.loop ? `<div class="loop"><h3>What we build first, as one loop</h3><ol>${L.loop.map(([n, p, t]) => `<li><a href="#area-${n}" aria-label="Area ${n}, ${esc(areaOf(n).name)}">${n}</a><span><strong>${p}</strong> ${esc(t)}</span></li>`).join("")}</ol>${more([["The self-healing product", HEAL]])}</div>` : ""}
   </section>`).join("");
 
 /* The roadmap */
@@ -571,16 +529,15 @@ $("climb").innerHTML = LEVELS.map(V => `
     <header class="step"><small>${V.tag}</small><h3>${esc(V.name)}</h3><p>${esc(V.who)}</p></header>
     ${LAYERS.map(L => `
     <section class="lane" data-layer="${L.key}">
-      <h4><i></i>${esc(L.name)}</h4>
-      <ul>${V.do.filter(([n]) => areaOf(n).layer === L.key).map(([n, t]) =>
-        `<li id="step-${nth++}"><a href="#area-${n}" aria-label="Area ${n}, ${esc(areaOf(n).name)}" title="${esc(areaOf(n).name)}">${n}</a><span>${esc(t)}</span></li>`).join("")}</ul>
+      <h4 class="quiet">${esc(L.name)}</h4>
+      <ul>${V.do.filter(([n]) => areaOf(n).layer === L.key).map(([n, t, prio, see]) =>
+        `<li id="step-${nth++}"><a href="#area-${n}" aria-label="Area ${n}, ${esc(areaOf(n).name)}" title="${esc(areaOf(n).name)}">${n}</a><span>${esc(t)}${see ? ` <a href="${see[1]}" ${OUT}>${see[0]}</a>` : ""}${prio ? ` <b class="prio">Priority ${prio}</b>` : ""}</span></li>`).join("")}</ul>
     </section>`).join("")}
     <section class="lane roles"><h4>What it looks like per role</h4>
       <dl>${Object.entries(V.roles).map(([r, t]) => `<div><dt>${r}</dt><dd>${esc(t)}</dd></div>`).join("")}</dl></section>
     <section class="goal"><h4>Level reached when</h4><p>${esc(V.goal)}</p></section>
   </article>`).join("");
 
-const all = [...document.querySelectorAll(".area")];
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 const go = (id, smooth) => {
   const d = $(id);
@@ -597,21 +554,11 @@ document.addEventListener("click", e => {
 });
 if (location.hash) go(location.hash.slice(1));
 
-const btn = $("toggle-all");
-const sync = () => { btn.textContent = all.every(d => d.open) ? "Close all areas" : "Open all areas"; };
-btn.addEventListener("click", () => {
-  const open = !all.every(d => d.open);
-  $("map").classList.add("still");
-  all.forEach(d => { d.open = open; });
-  sync();
-  requestAnimationFrame(() => requestAnimationFrame(() => $("map").classList.remove("still")));
-});
-all.forEach(d => d.addEventListener("toggle", sync));
 
 /* The wing: one flight feather per roadmap step, in roadmap order from shoulder to wing tip.
    p is the level reached, from 0 (today) to 3 (AI leader). */
 {
-  const stage = $("stage"), cv = $("wing"), c = cv.getContext("2d"), tip = $("tip"), W0 = 1470, H0 = 720;
+  const stage = $("stage"), cv = $("wing"), c = cv.getContext("2d"), tip = $("tip"), W0 = 1470, H0 = 800;
   const HUES = ["#F27059", "#3DB8B0", "#9B8FD4"], PALE = ["#FFC3AE", "#B4EBE4", "#DAD2F7"], DARK = ["#7E2F35", "#17585F", "#473D7C"];
   const RAD = Math.PI / 180;
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -645,7 +592,7 @@ all.forEach(d => d.addEventListener("toggle", sync));
   /* night to sunrise, one sky per level */
   const SKY = [["#0D1018", "#141B2B", "#211E3A", "#33274A"], ["#0F1524", "#1F2140", "#4A2E4E", "#8E4354"], ["#141A30", "#33284E", "#7A3D54", "#D9654F"], ["#1A2140", "#4A3560", "#B4545A", "#F9A273"]];
   const seeded = s => () => (s = s * 16807 % 2147483647) / 2147483647;
-  const r = seeded(7), WIND = Array.from({ length: 18 }, () => [r(), r(), r(), r()]), DOWN = Array.from({ length: 34 }, () => [r(), r(), r(), r()]);
+  const r = seeded(7), DOWN = Array.from({ length: 34 }, () => [r(), r(), r(), r()]);
 
   let p = 0, tween = null, queue = [], hover = null, visible = false, started = false, dirty = true, last = 0, stroke = 0, push = 0, hits = [], view = 0;
   const ang = Array(N).fill(null), vel = Array(N).fill(0), lift = Array(N).fill(0);
@@ -660,23 +607,19 @@ all.forEach(d => d.addEventListener("toggle", sync));
     /* sky, then the sun that rises one level at a time */
     const si = Math.min(2, Math.floor(p)), sf = p - si;
     c.fillStyle = grad(0, 0, 0, H0, [0, .4, .76, 1].map((o, n) => [o, mix(SKY[si][n], SKY[si + 1][n], sf)])); c.fillRect(view, 0, wide, H0);
-    const sx = 1215, sy = lerp(880, 560, smooth(p / 3)), heat = smooth(p / 3);
+    const sx = 1215, sy = lerp(970, 610, smooth(p / 3)), heat = smooth(p / 3);
     glow(sx, sy, 640, "#FFB088", .12 + heat * .42);
     c.fillStyle = grad(sx - 80, sy + 96, sx + 80, sy - 96, [[0, "#F27059"], [.5, "#FFB088"], [1, "#FFE9D6"]]); c.beginPath(); c.arc(sx, sy, 98, 0, 7); c.fill();
     /* thin cloud in front of the sun */
     for (let i = 0; i < 5; i++) {
-      const y = 560 + i * 36, x = 1160 + Math.sin(t * .05 + i * 2) * 60 + (i % 2 ? 90 : -60), a = (.1 + i * .035) * heat;
+      const y = 612 + i * 40, x = 1160 + Math.sin(t * .05 + i * 2) * 60 + (i % 2 ? 90 : -60), a = (.1 + i * .035) * heat;
       c.save(); c.translate(x, y); c.scale(1, .045); glow(0, 0, 420, i % 2 ? "#FFDCC8" : "#7A3D54", a * 1.7); c.restore();
     }
-    /* wind and down */
+    /* down feathers drifting up in the warm air */
     c.lineCap = "round";
-    for (const [a, b, d, e] of WIND) {
-      const s = 60 + b * 120, x = view + wide + 200 - (t * (60 + d * 90) + a * 2000) % (wide + 560), y = 30 + e * 660;
-      c.strokeStyle = `rgba(255,255,255,${.04 + b * .07})`; c.lineWidth = 1.4; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + s, y - 8, x + s * 2, y); c.stroke();
-    }
     for (const [a, b, d, e] of DOWN) {
       const q = (a + t * (.012 + b * .02)) % 1; c.globalAlpha = Math.sin(q * Math.PI) * (.15 + .45 * heat) * e;
-      c.fillStyle = "#FFE2C6"; c.beginPath(); c.arc(480 + d * 1000 + Math.sin(t * .4 + a * 9) * 26, 740 - q * 760, 1 + b * 1.8, 0, 7); c.fill();
+      c.fillStyle = "#FFE2C6"; c.beginPath(); c.arc(480 + d * 1000 + Math.sin(t * .4 + a * 9) * 26, 820 - q * 840, 1 + b * 1.8, 0, 7); c.fill();
     }
     c.globalAlpha = 1;
 
@@ -700,7 +643,7 @@ all.forEach(d => d.addEventListener("toggle", sync));
       else { const stiff = lerp(120, 58, i / N), n = Math.ceil(dt / .009), q = dt / n; for (let z = 0; z < n; z++) { vel[i] += ((goal - ang[i]) * stiff - vel[i] * 1.5 * Math.sqrt(stiff)) * q; ang[i] += vel[i] * q; } }
       const up = hover === i ? 1 : 0; lift[i] = dt ? lerp(lift[i], up, 1 - Math.exp(-dt * 18)) : up;
     }
-    const tilt = lerp(1, -8.5, smooth(p / 3)) * RAD, size = 1.06, O = [-62, lerp(470, 530, smooth(p / 3))];
+    const tilt = lerp(1, -8.5, smooth(p / 3)) * RAD, size = 1.06, O = [-62, lerp(505, 578, smooth(p / 3))];
     const world = ([x, y]) => [O[0] + size * (x * Math.cos(tilt) - y * Math.sin(tilt)), O[1] + size * (x * Math.sin(tilt) + y * Math.cos(tilt))];
     c.save(); c.translate(...O); c.rotate(tilt); c.scale(size, size);
 
@@ -739,16 +682,14 @@ all.forEach(d => d.addEventListener("toggle", sync));
     /* the sun warms everything near it */
     c.globalCompositeOperation = "soft-light"; glow(sx, sy, 900, "#FFD2A8", .55 * heat); c.globalCompositeOperation = "source-over";
 
-    /* level names climb above the wing: a fine line spans the feathers of the level, the name stands on it */
+    /* level names climb along the front edge, each one over the feathers of its level */
     LEVELS.forEach((V, l) => {
       const o = smooth((p - l - .5) / .5); if (!o) return;
       const a = STEPS.findIndex(s => s.l === l), b = a + V.do.length - 1, pts = [];
       for (let q = 0; q <= 20; q++) {
-        if (l < 2) { const u = lerp(root(a) - .01, root(b) - (l ? .02 : 0), q / 20), [x, y] = edge(u), [x2, y2] = edge(u + .01), d = Math.hypot(x2 - x, y2 - y); pts.push(world([x + (y2 - y) / d * 30, y - (x2 - x) / d * 30])); }
-        else { const [x, y] = edge(root(N - 1)), g = ang[N - 1] * RAD, d = lerp(30, LONG[N - 1] * .96, q / 20); pts.push(world([x + Math.cos(g) * d + Math.sin(g) * 34, y + Math.sin(g) * d - Math.cos(g) * 34])); }
+        if (l < 2) { const u = lerp(root(a) - .01, root(b) - (l ? .02 : 0), q / 20), [x, y] = edge(u), [x2, y2] = edge(u + .01), d = Math.hypot(x2 - x, y2 - y); pts.push(world([x + (y2 - y) / d * 16, y - (x2 - x) / d * 16])); }
+        else { const [x, y] = edge(root(N - 1)), g = ang[N - 1] * RAD, d = lerp(30, LONG[N - 1] * .96, q / 20); pts.push(world([x + Math.cos(g) * d + Math.sin(g) * 36, y + Math.sin(g) * d - Math.cos(g) * 36])); }
       }
-      c.beginPath(); pts.slice(0, Math.max(2, Math.round(o * 21))).forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y));
-      c.strokeStyle = `rgba(255,255,255,${.6 * o})`; c.lineWidth = 1.5; c.stroke();
       c.save(); c.globalAlpha = o; c.fillStyle = "#fff"; c.textAlign = "right"; c.textBaseline = "alphabetic";
       c.font = `400 ${Math.max(32, 17 / k)}px Figtree, system-ui, sans-serif`;
       const room = view + 34 + c.measureText(V.name).width, m = pts.find(([x], i) => i > 11 && x > room) ?? pts[20];   /* never cut by the left edge */
@@ -756,32 +697,26 @@ all.forEach(d => d.addEventListener("toggle", sync));
     });
   };
 
-  const buttons = [...stage.querySelectorAll("[data-l]")], note = $("note");
-  const say = () => {
-    const l = Math.round(tween ? tween.to : p);
-    buttons.forEach(b => b.setAttribute("aria-pressed", +b.dataset.l === l));
-    note.innerHTML = l ? `<strong>Reached when</strong> ${esc(LEVELS[l - 1].goal)}` : "<strong>Today</strong> No level reached yet.";
-  };
-  const to = (l, ms) => { if (calm.matches) { p = l; dirty = true; } else tween = { from: p, to: l, ms, t0: null }; say(); };
-  const play = () => { if (calm.matches) return to(3); p = 0; tween = null; queue = [[1, 2400, 500], [2, 2400, 700], [3, 2600, 700]]; queue.wait = null; say(); };
-  $("replay").addEventListener("click", play);
-  buttons.forEach(b => b.addEventListener("click", () => { queue = []; to(+b.dataset.l, 900 + 500 * Math.abs(b.dataset.l - p)); }));
+  const to = (l, ms) => { tween = { from: p, to: l, ms, t0: null }; };
+  const play = () => { p = 0; queue = [[1, 2400, 500], [2, 2400, 700], [3, 2600, 700]]; queue.wait = null; };
 
+  /* the readout: a hint, or the step of the feather under the pointer */
+  const tell = i => {
+    const s = STEPS[i];
+    tip.innerHTML = s ? `<small data-layer="${LAYERS[s.k].key}"><i></i>${LAYERS[s.k].name}, ${LEVELS[s.l].name}</small><p>${esc(s.t)}</p>` : p === 3 ? `<p class="hint">Point at a feather to see its step.</p>` : "";
+    if (!calm.matches) tip.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 220, easing: "cubic-bezier(.22,.61,.36,1)" });
+  };
   const point = i => {
     if (i === hover) return;
     if (hover != null) $("step-" + hover)?.classList.remove("lit");
     hover = i; dirty = true; stage.classList.toggle("over", i != null);
     if (i != null) $("step-" + i)?.classList.add("lit");
+    tell(i);
   };
   const find = e => {
     const b = cv.getBoundingClientRect(), q = cv.width / b.width, x = (e.clientX - b.left) * q, y = (e.clientY - b.top) * q; let f = null;
     c.save(); for (const h of hits) { c.setTransform(h.m); shape(...h.path); if (c.isPointInPath(x, y)) f = h.i; } c.restore();
     point(f);
-    if (f != null) {
-      const s = STEPS[f]; tip.dataset.layer = LAYERS[s.k].key;
-      tip.innerHTML = `<small><i></i>${LAYERS[s.k].name}, ${LEVELS[s.l].name}</small>${esc(s.t)}`;
-      tip.style.transform = `translate(${clamp(e.clientX - b.left + 18, 12, b.width - tip.offsetWidth - 12)}px, ${clamp(e.clientY - b.top - tip.offsetHeight - 14, 12, b.height)}px)`;
-    }
   };
   cv.addEventListener("pointermove", find);
   cv.addEventListener("pointerleave", () => point(null));
@@ -797,14 +732,13 @@ all.forEach(d => d.addEventListener("toggle", sync));
     if (tween) {
       tween.t0 ??= now; const q = clamp((now - tween.t0) / tween.ms); p = lerp(tween.from, tween.to, inOut(q));
       if (q > .8 && !tween.hit && tween.to > tween.from) { tween.hit = true; push = 5.5; }
-      if (q === 1) { p = tween.to; tween = null; }
+      if (q === 1) { p = tween.to; tween = null; if (p === 3 && hover == null) tell(); }
     } else if (queue.length) { queue.wait ??= now; if (now - queue.wait > queue[0][2]) { const [l, ms] = queue.shift(); queue.wait = null; to(l, ms); } }
     push += (-stroke * 26 - push * 6) * dt; stroke += push * dt;
     if (calm.matches) { if (dirty) draw(2, 0); } else draw(now / 1000, dt);
-    dirty = false;
+    dirty = false; tip.parentElement.classList.toggle("day", p > 2.4);
   };
-  if (calm.matches) p = 3;
-  say();
+  if (calm.matches) { p = 3; tell(); }
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; dirty = true; if (e.intersectionRatio > .5 && !started) { started = true; if (!calm.matches) play(); } }, { threshold: [0, .55] }).observe(cv);
   new ResizeObserver(() => { dirty = true; }).observe(cv);
   document.fonts?.ready.then(() => { dirty = true; });

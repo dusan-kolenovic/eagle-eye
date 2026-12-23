@@ -130,20 +130,23 @@ html:has(.panel[open]) { overflow: hidden; }
 .panel[open] { opacity: 1; transform: none; transition-duration: 300ms; }
 .panel[open]::backdrop { opacity: 1; transition-duration: 250ms; }
 @starting-style { .panel[open] { opacity: 0; transform: translateY(10px) scale(.985); } .panel[open]::backdrop { opacity: 0; } }
-.sheet { padding: clamp(24px, 3.5vw, 48px); }
+.sheet { padding: clamp(24px, 3vw, 44px); }
 .panel header { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
 .panel h2 { font-weight: 300; font-size: clamp(28px, 3vw, 42px); line-height: 1.12; letter-spacing: -.02em; text-wrap: balance; }
 .panel header p { margin-top: 10px; font-size: 18px; color: rgba(255,255,255,.8); }
 .shut { flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer; background: rgba(255,255,255,.1); transition: background-color 160ms ease, transform 140ms var(--ease); }
 .shut svg { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 1.75; stroke-linecap: round; }
 .panel :focus-visible { outline-color: #FFB088; }
-.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; }
-.pair section { background: #394253; border-radius: 20px; padding: 24px 28px 26px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 26px; }
+.pair section, .cards section { background: #394253; border-radius: 20px; padding: 22px 28px 24px; }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
+.cards section { padding-block: 26px 30px; }
+.cards p { margin-top: 8px; font-size: 17px; line-height: 1.45; color: rgba(255,255,255,.88); text-wrap: pretty; }
 .panel h3 { font-size: 18px; font-weight: 600; line-height: 1.35; }
-.pair ul { list-style: none; display: grid; gap: 11px; margin-top: 16px; font-size: 17px; line-height: 1.4; color: rgba(255,255,255,.88); }
+.pair ul { list-style: none; display: grid; gap: 9px; margin-top: 14px; font-size: 16px; line-height: 1.4; color: rgba(255,255,255,.88); }
 .pair li { position: relative; padding-left: 24px; }
 .pair li::before { content: ""; position: absolute; left: 0; top: .5em; width: 12px; height: 6px; border-radius: 12px 12px 0 0; background: var(--hue); }
-.notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 32px; margin-top: 30px; padding-inline: 28px; }
+.notes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 72px; margin-top: 24px; padding-inline: 28px; }
 .notes p { margin-top: 6px; font-size: 16px; line-height: 1.5; color: rgba(255,255,255,.8); }
 .panel table { width: 100%; margin-top: 28px; border-collapse: collapse; text-align: left; font-size: 17px; line-height: 1.4; }
 .panel :is(th, td) { padding: 19px 28px 19px 0; vertical-align: baseline; border-top: 1px solid rgba(255,255,255,.14); }
@@ -171,11 +174,11 @@ html:has(.panel[open]) { overflow: hidden; }
 .step small { font-size: 15px; font-weight: 600; }
 .step h3 { font-weight: 300; font-size: 32px; line-height: 1.15; letter-spacing: -.015em; margin-top: 2px; }
 .step p { font-size: 16px; line-height: 1.45; color: rgba(255,255,255,.88); margin-top: 8px; text-wrap: balance; }
-.lane { position: relative; background: var(--card); padding: 22px 28px; border-bottom: 1px solid var(--line); }
+.lane { position: relative; background: var(--card); padding: 28px; border-bottom: 1px solid var(--line); }
 .roles h4 { margin: 0 0 12px; font-size: 15px; font-weight: 600; }
 .quiet { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .lane[data-layer] { background: linear-gradient(color-mix(in srgb, var(--hue) 9%, transparent) 0 0) var(--card); }
-.lane ul { list-style: none; display: grid; gap: 12px; }
+.lane ul { list-style: none; display: grid; gap: 22px; }
 .lane li { display: grid; grid-template-columns: 28px 1fr; gap: 12px; font-size: 15px; line-height: 1.45; text-wrap: pretty; }
 .lane li[id] { margin: -6px -10px; padding: 6px 10px; border-radius: 12px; transition: background-color 160ms ease; }
 .lane span a { color: var(--ink); font-weight: 500; text-decoration-color: var(--hue); text-decoration-thickness: 2px; text-underline-offset: 3px; }
@@ -216,7 +219,7 @@ html:has(.panel[open]) { overflow: hidden; }
   .title .in { padding-block: 40px 8px; }
   .stage canvas { height: auto; aspect-ratio: 1; }
   .panel { width: calc(100% - 24px); max-height: calc(100dvh - 24px); }
-  .pair, .notes { grid-template-columns: minmax(0, 1fr); }
+  .pair, .notes, .cards { grid-template-columns: minmax(0, 1fr); }
   .notes { padding-inline: 0; }
   .panel thead { position: absolute; clip-path: inset(50%); }
   .panel tr { display: block; padding-block: 16px; border-top: 1px solid rgba(255,255,255,.14); }
@@ -343,7 +346,7 @@ const AREAS = [
       ["Spend", "Seen per team and per workflow from day one."]
     ],
     open: "One approved set of tools for everyone, or a short list that teams choose from?",
-    links: [["Before day one: access and licences", DECK + "#24"], ["AI guide: Rovo and Copilot Chat", ART + "Hb1anQdYupD2iBY53Wd9oc", "invited"], ["Airbnb: why it dropped its own agent system", "https://youtu.be/o6oYc9-X9Iw?t=1593", "outside"]] },
+    links: [["Before day one: access and licences", DECK + "#24"], ["AI guide: Rovo and Copilot Chat", ART + "Hb1anQdYupD2iBY53Wd9oc", "invited"], ["Shopify: 1,500 licences ran out in the first week", "https://youtu.be/ByOF8qByGHU?t=555", "outside"], ["Airbnb: why it dropped its own agent system", "https://youtu.be/o6oYc9-X9Iw?t=1593", "outside"]] },
 
   { n: 7, layer: "tech", name: "Durable workflows",
     one: "Repeatable work that runs by itself and does not break.",
@@ -387,9 +390,10 @@ const AREAS = [
     one: "The control tower: what is allowed, who may do it, and how we show it.",
     subs: [
       ["Policies", "Go and no-go zones, built into the tools and not only written down.", "governance"],
+      ["Decision ledger", "Outside the core business, compliance and risk decide each case fast, and the ledger keeps it."],
       ["Compliance and privacy", "Candidate data and the law, built into the design."],
       ["Access control", "People and agents see only what they need."],
-      ["Safe sandboxes", "Bold ideas run on synthetic data, where a mistake reaches nobody."],
+      ["Safe sandboxes", "Bold ideas run in a safe sandbox environment dedicated to experimentation."],
       ["Autonomy levels", "Inform, investigate, mitigate, recover."],
       ["Agent ID", "Goal, owner, permissions and cost of each agent."],
       ["Telemetry and audit trail", "Every run leaves a record."]
@@ -401,7 +405,7 @@ const AREAS = [
     one: "What the company knows, in a form people and agents can use.",
     subs: [
       ["Sources", "Slack, Teams, Jira, email and documents."],
-      ["Data cleanup", "Stale, duplicate and wrong records fixed before agents read them."],
+      ["Data cleanup", "Baseline work before any initiative: stale, duplicate and wrong records get fixed."],
       ["Trusted record", "One verified place and one owner for each fact."],
       ["Shared concepts", "Each business word means one thing everywhere."],
       ["Map for agents", "Where the truth lives, and how it connects."],
@@ -439,7 +443,7 @@ const AREAS = [
   { n: 14, layer: "adoption", name: "Adoption and frictions",
     one: "Why people do or do not change how they work.",
     subs: [
-      ["Friction map", "Trigger, severity, reach and owner of each one."],
+      ["Friction map", "Trigger, severity, reach and owner of each one.", "frictions"],
       ["Fear and identity", "My job, my expertise, my status."],
       ["Trust in output", "Too little stops use. Too much hides mistakes."],
       ["Old habits", "Routines and one-line prompts pull people back."],
@@ -447,7 +451,7 @@ const AREAS = [
       ["Imagination", "People cannot ask for what they cannot picture.", "moves"]
     ],
     open: "Which friction is the strongest here? We know the list, but nobody has measured the order.",
-    links: [["The seven frictions", DECK + "#7"], ["Tallinn product sessions", ART + "CMfa781tSdmS1n5Ef81Unf", "team"], ["What I heard in Tallinn", ART + "G3giAPvizKNAaTHvg42Rrn", "invited"], ["Estonia visit: engineering and AI", ART + "WHPs448Aj3T9e5jSfiTkJM", "invited"], ["Notion survey: trust on important work", SURVEY + "#page=29", "outside"]] },
+    links: [["Adoption frictions in the program", DECK + "#7"], ["Tallinn product sessions", ART + "CMfa781tSdmS1n5Ef81Unf", "team"], ["What I heard in Tallinn", ART + "G3giAPvizKNAaTHvg42Rrn", "invited"], ["Estonia visit: engineering and AI", ART + "WHPs448Aj3T9e5jSfiTkJM", "invited"], ["Notion survey: trust on important work", SURVEY + "#page=29", "outside"]] },
 
   { n: 15, layer: "adoption", name: "Early adopters and ambassadors",
     one: "Who is ahead, and who brings others along.",
@@ -469,7 +473,7 @@ const AREAS = [
       ["Tracks per role", "Product, Design and Engineering first."],
       ["Learning by doing", "A small first build, then real work."],
       ["Core skills", "Brief it well, judge the result, own the outcome."],
-      ["Data protection", "Everyone learns to keep employee and candidate data out of prompts."],
+      ["Data protection", "Everyone learns to keep candidate data out of prompts and to test with synthetic data."],
       ["Coaching", "People from the last wave help the next one."],
       ["Continuous learning", "Tools keep changing, so learning does not end."]
     ],
@@ -484,7 +488,7 @@ const AREAS = [
       ["Good practice mark", "Each item has an owner, a test and a review date."],
       ["Credit", "The author's name stays on the work."],
       ["Open failures", "What did not work gets shared too."],
-      ["Side projects", "Tracked in one list, shown at Demo Day, and encouraged."],
+      ["Side projects", "Tracked in one list, shown at Demo Day and Town Hall, and encouraged."],
       ["Team exchange", "Several teams, one room, their own real work."]
     ],
     open: "Sharing does not happen by itself. What gives people the push: time, credit or a rule?",
@@ -494,8 +498,8 @@ const AREAS = [
     one: "How jobs, teams and ownership change.",
     subs: [
       ["Core team", "Small and senior: a spine, not a body. Owner first, enabler later."],
-      ["Two jobs", "The shared layer, and how people work. One team does both."],
-      ["Work groups", "Three or four engineers and subject experts per workflow."],
+      ["Two jobs", "It builds the approved path and coaches people to use it."],
+      ["Work groups", "Three or four engineers and subject experts per initiative."],
       ["Changing roles", "From making the work to directing it."],
       ["Managers", "From passing work along to coaching."],
       ["New roles", "Data scientist, AI quality tester, core team."],
@@ -515,7 +519,8 @@ const LEVELS = [
       [5, "Measure how people do them today, error rate included."],
       [6, "Make licences and access work on the first try."],
       [10, "Publish one clear AI policy with go and no-go zones."],
-      [11, "Clean up the data the first workflows read, and name one owner per record."],
+      [10, "Open a decision ledger with compliance and risk, with a time limit for answers."],
+      [11, "Clean up the data before any initiative starts. It is baseline work."],
       [13, "Leaders use AI in their own work first."],
       [14, "Interview people per role and map what holds them back."],
       [15, "Name the first ambassadors."],
@@ -531,6 +536,7 @@ const LEVELS = [
       [8, "Build the harness from work that repeated two or three times."],
       [9, "Give every workflow an evaluation set."],
       [10, "Give every agent an ID with a named owner."],
+      [10, "Turn repeated ledger decisions into written guidelines."],
       [11, "Start the company AI wiki that people and agents read."],
       [15, "Recognise champions for people and for cases."],
       [16, "Run separate tracks for Product, Design and Engineering."],
@@ -557,13 +563,28 @@ const PANELS = {
   governance: { layer: "tech", label: "What to set first", title: "Cases or governance first? Both, split by speed.",
     lede: "Slow rules come before the first real case. Fast rules come out of the cases.",
     lists: [
-      ["Set before the first real case", ["Data classes, data residency and tool access", "IP and ethics boundaries", "Audit trail and controls infrastructure", "Go and no-go zones", "A rubric that ties autonomy to risk"]],
-      ["Let the cases teach you", ["Workflow patterns", "Validation methods", "Monitoring approaches", "Escalation paths", "Model choice and integration patterns"]]
+      ["Set before the first real case", ["Data classes, data residency and tool access", "IP and ethics boundaries", "Audit trail and controls infrastructure", "Go and no-go zones", "A rubric that ties autonomy to risk",
+        "Candidate and client data stays inside approved tools", "A person signs every decision that affects a candidate", "Compliance approves each AI use before it goes live", "People outside the company know when AI contacts them", "Where transcripts and decision traces live, and how long", "Accuracy is documented against the measured human error rate"]],
+      ["Let the cases teach you", ["Workflow patterns", "Validation methods", "Monitoring approaches", "Escalation paths", "Model choice and integration patterns",
+        "Which steps are plain automation, and which are AI", "When a failed call or email goes to a person", "The fewest data fields each workflow needs", "Test sets grown from reviewers' corrections", "Which vendor fits the data rules"]]
     ],
     notes: [
-      ["How to place a new rule", "Set it first when it changes slowly and a mistake would reach a candidate or a client. Let the cases teach it when the practice changes every few months and a mistake stays inside the team."],
       ["Build the rules in", "In Notion's survey, mature organisations lead on governance that is built into the tools (42% against 26%). They lead far less on written policies. A policy document alone changes little."],
-      ["Bold ideas get a sandbox", "They run on synthetic data, where a mistake reaches nobody."]
+      ["Bold ideas get a sandbox", "They run in a safe sandbox environment dedicated to experimentation, where a mistake reaches nobody."]
+    ] },
+  /* same words as slide 7 of the program deck: change both together */
+  frictions: { layer: "adoption", label: "The nine frictions", title: "Nine known adoption frictions",
+    lede: "What holds people back, and how it shows.",
+    cards: [
+      ["Status quo bias", "Fear of replacement is loud. The risk of inertia is quiet, and bigger."],
+      ["Identity threat", "Experts protect hard-won identity. Shallow AI use is the symptom."],
+      ["Automation bias", "In a regulated space, trusting the model too much is its own risk."],
+      ["Accountability gaps", "Who owns a decision a non-deterministic system helped make?"],
+      ["\"I'm already busy\"", "If it feels like extra work on top of the job, the program dies quietly."],
+      ["Data privacy and security", "A regulated context needs extra care and cannot be left to guesswork."],
+      ["\"It got it wrong once\"", "AI makes one visible mistake and is labelled unreliable."],
+      ["The blank canvas", "People get access and do not know what to ask."],
+      ["Over-engineering the harness", "Building the factory replaces changing the work."]
     ] },
   moves: { layer: "adoption", label: "Five moves that widen it", title: "Five moves that widen imagination",
     lede: "People freeze in front of an empty prompt box. Ideas arrive through making, not before it.",
@@ -627,6 +648,7 @@ const panel = $("panel");
 const fill = P => `<header><div><h2 id="panel-h">${esc(P.title)}</h2><p>${esc(P.lede)}</p></div><button type="button" class="shut" aria-label="Close"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg></button></header>` +
   (P.lists ? `<div class="pair">${P.lists.map(([h, l]) => `<section><h3>${esc(h)}</h3><ul>${l.map(t => `<li>${esc(t)}</li>`).join("")}</ul></section>`).join("")}</div>
     <div class="notes">${P.notes.map(([h, t]) => `<section><h3>${esc(h)}</h3><p>${esc(t)}</p></section>`).join("")}</div>` : "") +
+  (P.cards ? `<div class="cards">${P.cards.map(([h, t]) => `<section><h3>${esc(h)}</h3><p>${esc(t)}</p></section>`).join("")}</div>` : "") +
   (P.rows ? `<table><thead><tr>${P.head.map(h => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${P.rows.map(([a, b, d]) => `<tr><th scope="row">${esc(a)}</th><td>${esc(b)}</td><td>${esc(d)}</td></tr>`).join("")}</tbody></table>` : "");
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-panel]");

@@ -118,8 +118,19 @@ summary:active { background: var(--wash); }
 .body li::before { content: ""; position: absolute; left: 0; top: .52em; width: 8px; height: 4px; border-radius: 8px 8px 0 0; background: var(--hue); }
 .ask { background: var(--cream); border-radius: 14px; padding: 16px 18px; }
 .ask p { color: var(--ink); font-size: 16px; line-height: 1.5; }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.chips span { font-size: 13px; font-weight: 500; padding: 3px 11px; border-radius: 99px; background: light-dark(rgba(30,42,58,.06), rgba(255,255,255,.1)); }
+.src { color: var(--ink-muted); }
+.src a, .more span { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--hue) 70%, transparent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.src a, .more a { color: var(--ink); }
+.body .more, .loop .more { gap: 0; }
+.body .more li { padding: 0; }
+.body .more li::before { content: none; }
+.more a { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: 11px 0; border-top: 1px solid var(--line); font-weight: 500; text-decoration: none; }
+.more li:first-child a { border-top: 0; }
+.more span { text-wrap: balance; }
+.more small { flex: none; font-size: 13px; font-weight: 400; color: var(--ink-muted); }
+.loop { margin: 8px 4px 4px; padding: 18px 18px 12px; border-radius: 14px; background: color-mix(in srgb, var(--hue) 11%, transparent); font-size: 15px; color: var(--ink-body); }
+.loop h3 { font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+.loop ul { list-style: none; margin: 6px 0 0; padding: 0; }
 @supports selector(::details-content) {
   .area::details-content { block-size: 0; opacity: 0; overflow: clip; transition: block-size 200ms var(--ease), opacity 160ms ease, content-visibility 200ms allow-discrete; }
   .area[open]::details-content { block-size: auto; opacity: 1; transition-duration: 280ms, 280ms, 280ms; }
@@ -202,7 +213,7 @@ summary:active { background: var(--wash); }
   <div class="in">
     <div class="say">
       <h1>AI transformation eagle eye</h1>
-      <p class="lede">Twelve areas in three layers: Business, Tech and Behaviour. Open one for its scope, open question and sources.</p>
+      <p class="lede">Twelve areas in three layers: Business, Tech and Behaviour. Open one for its scope, open question, proof and links.</p>
     </div>
     <nav class="sun" id="sun" aria-label="Jump to an area"></nav>
   </div>
@@ -227,154 +238,189 @@ summary:active { background: var(--wash); }
 {
 const LAYERS = [
   { key: "business", name: "Business", ask: "Why we do it and where" },
-  { key: "tech", name: "Tech", ask: "What people build on" },
+  { key: "tech", name: "Tech", ask: "What people build on",
+    loop: "Sense, synthesise, ship, validate. One loop runs through all four areas, every result feeds the next round, and people hold the gates." },
   { key: "behaviour", name: "Behaviour", ask: "How people change the way they work" }
 ];
 
+/* Links used more than once */
+const DECK = "https://dusankolenovic.github.io/branding/ai-transformation/";
+const HEAL = "https://dusankolenovic.github.io/self-healing/";
+const ART = "https://claude.ai/artifact/";
+const SURVEY = "https://downloads.ctfassets.net/spoqsaf9291f/4C7Y2LaCO2rMJJEYzfPXPy/326d6f24c26302c66cd326579d04e77a/GloablAITransformation_ResearchReport.pdf";
+/* Who can open a link. Public links carry no label. */
+const ACCESS = { team: "Our Claude team", invited: "Invited people", private: "Private" };
+
+/* from = [source name, url]; links = [name, url, who can open it] */
 const AREAS = [
   { n: 1, layer: "business", name: "Strategy and roadmap",
-    one: "Where we are going and what comes next.",
+    one: "Where we are going and why it pays off.",
     covers: [
-      "North star: Dejan's \"no human touch\" for software delivery, and later a self-healing product and organisation (sense, synthesise, ship, validate).",
-      "Principles: business before technology, value before governance.",
-      "AI adoption roadmap: where we stand on the maturity scale, and the next step.",
-      "Operating loop of the program: Learn, Align, Deploy, Run.",
-      "Rollout order: R&D first, then Product, then Sales, HR and Finance. Belgrade, Tallinn, UK, US."
+      "The destination is an AI-native company. Its products heal themselves, and its people do the work that needs judgment.",
+      "The limit is not AI. It is how fast the company can digest it.",
+      "The program runs as a loop: Learn, Align, Deploy, Run.",
+      "One group proves it first. Then the same playbook goes to Sales, HR and Finance.",
+      "Efficiency pays for the first phase. New value is the goal, because it has no ceiling."
     ],
-    open: "Does AI transformation get a named owner and a crew? You and Dejan are still discussing it.",
-    seen: ["Granola", "Notion", "Slack notes", "Dejan's deck", "Program deck"] },
+    open: "Who owns the result: who funds it, who decides, and who can stop it?",
+    proof: "In Notion's global survey, 55% of decision makers say their company invests in AI faster than its people can learn it.",
+    from: [["Notion survey", SURVEY + "#page=12"]],
+    links: [["The AI transformation program", DECK + "#1", "public"], ["The self-healing product", HEAL, "public"]] },
 
   { n: 2, layer: "business", name: "Use cases and workflows",
     one: "Which work AI takes on, and how that work is redesigned.",
     covers: [
-      "Triage per workflow: plain durable workflow first, then AI steps, then agentic. Automated, augmented or agentic.",
-      "Prioritisation: time to value, OPEX or revenue, ease of adoption, reuse across the org.",
-      "A business case and a named business owner for every initiative.",
-      "Workflows per function: pre-delivery Jira flow, requirements audit, PM agents.",
-      "Lifecycle: candidate, build, drift alarm, sunset review."
+      "Redesign the work. A tool on top of an old process changes little.",
+      "Each step gets its own answer: plain automation, AI with a person, or an agent.",
+      "Good first cases repeat often, matter to the business and are easy to check.",
+      "Look at the whole chain. When building gets fast, the queue moves to requirements and review.",
+      "Look past cost. Sales and customer success belong on the list too."
     ],
-    open: "Where does the human stay? \"No human touch\" sits against the human-in-the-loop defaults in today's skills.",
-    seen: ["Granola", "Notion", "Slack notes", "Dejan's deck", "Program deck"] },
+    open: "How do people imagine more than a faster version of today's work? A first answer: they make something small before we ask them for ideas.",
+    proof: "Shopify's leaders set the expectation that everyone uses AI. DoorDash warns that a workflow picked from the top can easily be the wrong one.",
+    from: [["Shopify talk", "https://youtu.be/ByOF8qByGHU?t=620"], ["DoorDash talk", "https://youtu.be/hyqLNX3VExQ?t=1302"]],
+    links: [["Workshop: opportunities and plan", ART + "8izkZ397qTHbTFj8RXcKqR", "team"], ["How an initiative gets to production", ART + "JJH14svHHcuFXK9VGgUanf", "team"], ["Idea to development ready", ART + "2zGbE8mjnRWmoJt1QmA6zW", "invited"]] },
 
-  { n: 3, layer: "business", name: "Value and measurement",
-    one: "Proof that it pays off, and what it costs.",
+  { n: 3, layer: "business", name: "Value and proof",
+    one: "How we know it works, and what it is worth.",
     covers: [
-      "A baseline before anything is automated, including the human error rate.",
-      "Three layers of measurement: behaviour, data, business outcome.",
-      "Usage tied to value: spend per department, tags per AI call, projected token exhaust date.",
-      "Cost per run and cost per decision, so an agent that gives no value is switched off.",
-      "The 90-day survival bar: a workflow still runs without the program team."
+      "Measure today first, including how often people get it wrong. AI has to beat that, not be perfect.",
+      "Three fronts: behaviour every week, data per workflow, business outcome every quarter.",
+      "The real bar: a workflow still runs after 90 days without the program team.",
+      "Count the cost of a decision, not the number of licences.",
+      "One test for every number: could it go up while the work stayed the same?"
     ],
-    open: "No metric set is agreed yet. Dejan asks for measured outcomes, and the harness metrics are still undefined.",
-    seen: ["Granola", "Notion", "Slack notes", "Dejan's deck", "Program deck"] },
+    open: "Which few numbers do we agree on before anything scales?",
+    proof: "TELUS reports more than 13,000 AI solutions, but credits its $90M+ in benefits to 47 large ones.",
+    from: [["TELUS case", "https://claude.com/customers/telus"]],
+    links: [["How success is measured", DECK + "#20", "public"], ["Conference lessons: adoption is not impact", "https://dusan-kolenovic.github.io/conference-summaries/", "public"]] },
 
   { n: 4, layer: "tech", name: "Tools and licences",
-    one: "What people get to work with.",
+    one: "What people work with, and how easily we can change it.",
     covers: [
-      "Claude licences: Team plan today, Enterprise proposed for Engineering, EDM, Product and QA.",
-      "Seats on request, so the request itself is the first signal of intent.",
-      "Connectors and access: Atlassian, Microsoft 365, Okta.",
-      "Other tools next to Claude: Copilot, Rovo, Cursor. Company proxy and fallback models.",
-      "A setup that works on the first try, and the relationship with Anthropic."
+      "Rent the models. Own the knowledge and the way of working.",
+      "Choose tools we can swap, because the best model changes faster than a contract.",
+      "Ask first where the data may go. That decides which tools are possible.",
+      "Access works on the first try, and a request for a seat is the first sign of interest.",
+      "Make the approved way the fastest way, or people use tools that nobody sees."
     ],
-    open: "When does Enterprise happen? Dejan expects nothing before year end, and \"2027 with 170 more licences\" is an idea.",
-    seen: ["Granola", "Notion", "Slack notes", "Dejan's deck"] },
+    open: "One approved set of tools for everyone, or a short list that teams choose from?",
+    proof: "Airbnb's small AI team built its own agent system and saw the market move ahead of it. It switched to outside tools and connected them to company knowledge.",
+    from: [["Airbnb talk", "https://youtu.be/o6oYc9-X9Iw?t=1593"]],
+    links: [["Before day one: access and licences", DECK + "#24", "public"], ["AI guide: Rovo and Copilot Chat", ART + "Hb1anQdYupD2iBY53Wd9oc", "invited"]] },
 
   { n: 5, layer: "tech", name: "Guardrails and governance",
-    one: "What is allowed, and how we show it.",
+    one: "What is allowed, who decides, and how we show it.",
     covers: [
-      "Company AI policy: go and no-go zones, data classification, risk against autonomy.",
-      "Compliance and security: FCRA, InfoSec review, ISO 42001 certification.",
-      "Control Tower: telemetry, access control, audit trail, spend.",
-      "Agent ID card: owner, permissions, eval set, cost, kill switch.",
-      "A compliance-cleared prompt library, and a classifier that watches policy adherence."
+      "Proposed order: a few hard rules, then one real case, then the other rules from what we learn.",
+      "No case touches candidate data before its rules are in place.",
+      "The system enforces the rules. A policy document alone does not.",
+      "AI earns freedom in four steps: inform, investigate, mitigate, recover.",
+      "Every AI decision has a named owner, an audit trail and an off switch."
     ],
-    open: "No AI policy has been communicated. Some people in Tallinn believe AI is prohibited.",
-    seen: ["Granola", "Notion", "Slack notes", "Dejan's deck", "Program deck"] },
+    open: "Cases first or governance first? The proposed order takes something from both, and leadership has not agreed to it yet.",
+    proof: "Stripe relies on hard barriers inside its systems, because a well-behaved model is still not a guarantee.",
+    from: [["Stripe interview", "https://youtu.be/S_lzYIvtEaQ?t=265"]],
+    links: [["The four steps of autonomy", DECK + "#25", "public"], ["Human gates in the harness map", ART + "Kd2gV8BTPV3y42EPf532cK", "team"]] },
 
   { n: 6, layer: "tech", name: "Company harness",
-    one: "Shared skills, context and checks that everyone builds on.",
+    one: "The shared way of working that every team builds on.",
     covers: [
-      "Skills, context files and eval gates, taken only from work that repeated two or three times.",
-      "Agentic delivery flow: spec, plan, code, test, pull request, with a judge at each step.",
-      "A golden standard per repo, so the judge has a quality baseline.",
-      "Shared sessions and a sandbox per session.",
-      "A product side of the harness, informed by the Tallinn PMs."
+      "Two tiers: a common base that every team gets, and workflows that each team owns.",
+      "It grows out of work that repeated two or three times. It is never built ahead.",
+      "Checking is the new bottleneck, so we make checking cheap first.",
+      "A small platform team supplies it. Over time, the delivery teams take it over.",
+      "It works with whichever AI tool a team uses."
     ],
-    open: "Local-first or cloud-first? And do skills live in Git or in Confluence?",
-    seen: ["Granola", "Notion", "Slack notes", "Dejan's deck", "Program deck"] },
+    open: "Who runs the platform team, and how does it stay a supplier and not become a gate?",
+    proof: "Spotify says a second AI that checked the work raised the success of automated code changes from about a quarter to about 80%.",
+    from: [["Spotify interview", "https://youtu.be/9DHZLw5653E?t=608"]],
+    links: [["Two-tier harness map", ART + "Kd2gV8BTPV3y42EPf532cK", "team"], ["R&D harness plan", ART + "1486rVoD285YnQrbi5Q1tp", "team"], ["Full stack agentic development playbook", "https://dejan-kh.github.io/fsad_playbook_live/fsad-playbook.html", "public"]] },
 
   { n: 7, layer: "tech", name: "AI knowledge",
-    one: "Company knowledge in a form people and agents can use.",
+    one: "What the company knows, in a form people and agents can use.",
     covers: [
-      "A company AI wiki that is kept alive by ingest, query and lint.",
-      "Tribal knowledge captured from people, old code and recorded interviews.",
-      "\"HireRight brain\": Slack, Teams, Jira and email organised into concepts. Dejan's second priority.",
-      "Specs and decisions as the source of truth that agents read.",
-      "Golden sets that grow from real cases."
+      "One trusted record comes first. AI on scattered data spreads the confusion faster.",
+      "A semantic layer, so that each business word means the same thing everywhere.",
+      "What lives in people's heads and in old code gets written down.",
+      "Agents get a map to where the truth lives, not one more copy of it.",
+      "Every fact has an owner. A wiki that nobody tends goes stale."
     ],
-    open: "Your note says \"one of them could be AI Knowledge\". Is it its own area, or the context part of the harness?",
-    seen: ["Granola", "Notion", "Dejan's deck", "Program deck"] },
+    open: "Where do we start: with one trusted record, or with one question such as \"where have we solved this before?\"",
+    proof: "Rippling put employee data at the centre of its products years ago. It says that is why AI on top of it felt like magic.",
+    from: [["Rippling talk", "https://youtu.be/3lb_4OEOykc?t=155"]],
+    links: [["AI-Knowledge library", "https://github.com/dusankolenovic/AI-Knowledge", "private"], ["The Loop: how signals reach the roadmap", "https://dusan-kolenovic.github.io/product-information-pipeline/", "public"]] },
 
   { n: 8, layer: "behaviour", name: "Adoption and frictions",
     one: "Why people do or do not change how they work.",
     covers: [
-      "The friction map: identity threat, verification tax, no time, fear of compliance, and more.",
-      "The listening tour, surveys and the Tallinn PM findings.",
-      "Rollout treated as a product launch: segments, a happy path, healthy activity.",
-      "Incentives and protected time, 10 to 15 percent.",
-      "The pre-mortem: workflows that do not connect end to end, do not last, or are not adopted."
+      "Seven known frictions, from a threat to one's expertise to \"I'm already busy\".",
+      "Trust decides. People hold back when a mistake would matter.",
+      "Protected time. Without it, AI is extra work on top of the job.",
+      "Leaders set the expectation and go first. Teams choose the method.",
+      "People change by doing their own work differently, not by being told."
     ],
-    open: "Top-down or bottom-up? And what happens with the roughly 15 percent who resist?",
-    seen: ["Granola", "Notion", "Program deck"] },
+    open: "Which friction is the strongest here? We know the list, but nobody has measured the order.",
+    proof: "In Notion's global survey, 71% of users say they would use AI more if they trusted it on important work.",
+    from: [["Notion survey", SURVEY + "#page=29"]],
+    links: [["The seven frictions", DECK + "#7", "public"], ["Tallinn product sessions", ART + "CMfa781tSdmS1n5Ef81Unf", "team"], ["What I heard in Tallinn", ART + "G3giAPvizKNAaTHvg42Rrn", "invited"], ["Estonia visit: engineering and AI", ART + "WHPs448Aj3T9e5jSfiTkJM", "invited"]] },
 
   { n: 9, layer: "behaviour", name: "Early adopters and ambassadors",
-    one: "Who is ahead, and who carries it to others.",
+    one: "Who is ahead, and who brings others along.",
     covers: [
-      "Early adopter interviews: Nikola's harness, Branimir's Playwright pipeline, Dimitrije's spec-driven framework.",
-      "Ambassador ID: about 25 ambassadors, one for every eight people.",
-      "Champion recognition, for people and for cases, as part of the program.",
-      "Heavy token users seen as possible champions whose work gets scaled.",
-      "Opinion leaders: whose view people check before they try a tool."
+      "Two different roles: early adopters build for themselves, and ambassadors are trusted by others.",
+      "Colleagues point to the ambassadors. We fill the gaps, so that every key area has one.",
+      "Look beyond engineering, at operations, finance and support.",
+      "A habit early adopters share: small steps, a second check, and a person who decides.",
+      "A senior sponsor clears the way, because ambassadors cannot move approvals alone."
     ],
-    open: "How do we recognise an AI champion? The criteria are not written, and Oleg's interview is still empty.",
-    seen: ["Granola", "Notion", "Slack notes"] },
+    open: "How do we recognise ambassadors for results and reuse, and not for heavy use?",
+    proof: "At Shopify, 1,500 licences for a coding tool ran out in a week. The surprise heavy users were in finance, HR, sales and marketing.",
+    from: [["Shopify talk", "https://youtu.be/ByOF8qByGHU?t=555"]],
+    links: [["From using AI to leading with it", DECK + "#17", "public"]] },
 
   { n: 10, layer: "behaviour", name: "Education and enablement",
-    one: "How people learn to work with AI.",
+    one: "How people learn by doing their real work.",
     covers: [
-      "Order: R&D education first, then company-wide.",
-      "Tracks per discipline: Product, Design, Engineering.",
-      "Levels: L1 AI-enabled, L2 AI-native, L3 AI leader.",
-      "Formats: product course, workshops, hackathon, one-on-ones, learning inside real work.",
-      "Certification, an LMS and a learning plan."
+      "A real result comes first, and training follows it. Every session ends with something built.",
+      "Three levels: L1 AI-enabled, L2 AI-native, L3 AI leader.",
+      "One program in three dialects: Product, Design and Engineering.",
+      "Leaders and senior experts start one on one, because they have the most at stake.",
+      "Learning does not end. Each new model changes what people can do."
     ],
-    open: "How much weight does education get? In October Dejan called it a small fragment, and for Ryan it is central.",
-    seen: ["Granola", "Notion", "Slack notes", "Dejan's deck", "Program deck"] },
+    open: "How much of the program is education, and how much is changing the work itself?",
+    proof: "At Y Combinator, a finance colleague who is not a programmer turned about 100 Excel workbooks into one app.",
+    from: [["Y Combinator talk", "https://youtu.be/eRrc1pUY5oU?t=1080"]],
+    links: [["What everyone learns and builds", DECK + "#14", "public"], ["Product course", ART + "Dd37Zk5af7bqWp1pPcqrjM", "invited"], ["AI leadership program: Tallinn session", ART + "V2FiuTfE7EwQiY43QDoYfW", "private"], ["Product management in times of AI", ART + "L3nYvT2jg9rKDMU4kWaZWw", "private"]] },
 
-  { n: 11, layer: "behaviour", name: "Community and marketplace",
-    one: "How good work gets shared and reused.",
+  { n: 11, layer: "behaviour", name: "Community and sharing",
+    one: "How good practice travels from one person to everyone.",
     covers: [
-      "Marketplace of agents, automations and skills: people search before they build.",
-      "The sharing deal: the builder gets maintained connections, a home, test sets, credit and a data rule.",
-      "The builder gives one named owner, a test set and a copy others can change.",
-      "Repeated usage is the bar for the public marketplace, and unused items get cleaned out.",
-      "Rituals: Demo Day, Town Hall, peer workshops, the newsletter, #agentic-engineering."
+      "Community: people see each other's real work at Demo Day, at Town Hall and in peer groups.",
+      "Marketplace: one shelf to search before you build. Take a copy and adapt it.",
+      "A fair deal: the author keeps the credit, and every item has an owner, a test and a review date.",
+      "The safe way is the easy way: approved connections and clear data rules come built in.",
+      "Failures get shared too, and unused items leave the shelf.",
+      "Sharing counts when a second person uses it again, not when it is published."
     ],
-    open: "Do entry standards add friction for builders? Your own note on Company OS asks this.",
-    seen: ["Granola", "Notion", "Slack notes", "Dejan's deck", "Program deck"] },
+    open: "Sharing does not happen by itself. What gives people the push: time, credit or a rule?",
+    proof: "At Ramp, adoption spread mainly because people watched colleagues use AI in open chat threads.",
+    from: [["Ramp talk", "https://youtu.be/i4odXOmgMLw?t=912"]],
+    links: [["Marketplace prototype", "https://dusan-kolenovic.github.io/marketplace/", "public"], ["The weekly and monthly rituals", DECK + "#18", "public"], ["Conference lessons", "https://dusan-kolenovic.github.io/conference-summaries/", "public"]] },
 
-  { n: 12, layer: "behaviour", name: "Roles and organisation", thin: true,
-    one: "How jobs, ownership and teams change.",
+  { n: 12, layer: "behaviour", name: "Roles and organisation",
+    one: "How jobs, teams and ownership change.",
     covers: [
-      "Roles that fade and roles that emerge, such as Harness Engineer and AI Product Manager.",
-      "Competency model and career paths, built with HR.",
-      "Higher expectations of product people: own research, prototypes, fewer handovers.",
-      "Ownership: a named owner per automation and per skill.",
-      "Recombo inside HireRight: today it is often treated as a vendor."
+      "The order: adopt, watch how the work changes, then redesign.",
+      "A thin centre and strong teams. The centre begins as the owner and becomes the enabler.",
+      "Small teams of three or four people who are trusted to decide.",
+      "Managers move from passing work along to coaching people and quality.",
+      "Roles evolve and do not disappear. HR turns that into career paths."
     ],
-    open: "Who owns this with HR? The evidence is thin so far and comes mostly from the program deck.",
-    seen: ["Granola", "Notion", "Dejan's deck", "Program deck"] }
+    open: "Which new role comes first: a data scientist, or someone who tests AI quality?",
+    proof: "Airbnb's CEO wants everyone to adopt the tools first, then to see how each job changes, and only then to redesign the company.",
+    from: [["Airbnb interview", "https://youtu.be/eURcW5_uS60?t=766"]],
+    links: [["How roles evolve", DECK + "#16", "public"]] }
 ];
 
 /* Roadmap: do = [area number, what we do]. An area's layer sets its colour. */
@@ -421,6 +467,10 @@ const LEVELS = [
 const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const $ = id => document.getElementById(id);
 
+const OUT = 'target="_blank" rel="noopener"';
+const more = links => `<ul class="more">${links.map(([t, u, who]) =>
+  `<li><a href="${esc(u)}" ${OUT}><span>${esc(t)}</span>${ACCESS[who] ? `<small>${ACCESS[who]}</small>` : ""}</a></li>`).join("")}</ul>`;
+
 /* The list */
 $("map").innerHTML = LAYERS.map(L => `
   <section class="layer" data-layer="${L.key}">
@@ -436,9 +486,11 @@ $("map").innerHTML = LAYERS.map(L => `
       <div class="body">
         <div><h3>What it covers</h3><ul>${a.covers.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>
         <div class="ask"><h3>Open question</h3><p>${esc(a.open)}</p></div>
-        <div><h3>Seen in</h3><div class="chips">${a.seen.map(t => `<span>${esc(t)}</span>`).join("")}</div></div>
+        <div><h3>What others found</h3><p>${esc(a.proof)} <span class="src">${a.from.map(([t, u]) => `<a href="${esc(u)}" ${OUT}>${esc(t)}</a>`).join(", ")}</span></p></div>
+        <div><h3>Go deeper</h3>${more(a.links)}</div>
       </div>
     </details>`).join("")}
+    ${L.loop ? `<div class="loop"><h3>The loop that connects them</h3><p>${esc(L.loop)}</p>${more([["The self-healing product", HEAL, "public"]])}</div>` : ""}
   </section>`).join("");
 
 /* The roadmap */

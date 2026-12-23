@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI transformation eagle eye</title>
-<meta name="claude:search" content="A one-page map of the top-level areas of an AI transformation program. A sunrise with twelve numbered rays shows the areas in three layers: Business, Tech and Behaviour. Pick a ray or a row to open an area and see what it covers, one open question and the sources it was seen in. Also called an ontology overview or area map.">
+<meta name="claude:search" content="A one-page map of the top-level areas of an AI transformation program. A sunrise with twelve numbered rays shows the areas in three layers: Business, Tech and Behaviour. Pick a ray or a row to open an area. Below, a colour-coded roadmap climbs three adoption levels, from AI-enabled to AI-native to AI leader. Also called an area map or transformation roadmap.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..700&display=swap" rel="stylesheet">
@@ -48,12 +48,8 @@ h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
 }
 .sky .in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: end; }
 .say { align-self: center; padding-block: 72px 104px; }
-.eyebrow { text-wrap: balance; font-size: 13px; font-weight: 500; color: rgba(255,255,255,.72); }
-h1 { font-weight: 300; font-size: clamp(38px, 4.8vw, 60px); line-height: 1.05; letter-spacing: -.02em; margin-top: 20px; text-wrap: balance; }
+h1 { font-weight: 300; font-size: clamp(38px, 4.8vw, 60px); line-height: 1.05; letter-spacing: -.02em; text-wrap: balance; }
 .lede { font-size: 17px; line-height: 1.6; color: rgba(255,255,255,.84); max-width: 50ch; margin-top: 22px; }
-.principles { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 30px; }
-.principles li { padding: 7px 15px; border-radius: 99px; font-size: 14px; font-weight: 500; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2); }
-.principles .label { flex-basis: 100%; padding: 0; border: 0; background: none; font-weight: 400; color: rgba(255,255,255,.72); }
 
 .sun { position: relative; aspect-ratio: 720 / 372; container-type: inline-size; }
 .sun svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
@@ -80,8 +76,7 @@ h1 { font-weight: 300; font-size: clamp(38px, 4.8vw, 60px); line-height: 1.05; l
 @keyframes arrive { from { transform: scale(.9); opacity: 0; } }
 
 /* Map */
-.bar { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; padding-block: 40px 28px; }
-.bar p { color: var(--ink-muted); font-size: 15px; }
+.bar { display: flex; justify-content: flex-end; padding-block: 32px 24px; }
 button {
   font: 600 15px/1 Figtree, system-ui, sans-serif; color: var(--ink); background: transparent;
   border: 1px solid light-dark(rgba(30,42,58,.22), rgba(255,255,255,.28)); border-radius: 99px; min-height: 44px; padding: 0 22px; cursor: pointer;
@@ -131,27 +126,62 @@ summary:active { background: var(--wash); }
   .still .area::details-content { transition: none; }
 }
 
-/* Edges and sources */
-.band { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px clamp(32px, 6vw, 88px); padding-block: 88px 56px; }
-.band h2 { font-weight: 300; font-size: 28px; line-height: 1.2; letter-spacing: -.01em; margin-bottom: 20px; text-wrap: balance; }
-.band ul { list-style: none; border-top: 1px solid var(--line); }
-.band li { padding-block: 16px; border-bottom: 1px solid var(--line); color: var(--ink-body); }
-.band strong { font-weight: 600; color: var(--ink); }
-.band .muted { color: var(--ink-muted); font-size: 15px; margin-top: 16px; }
-.src li { display: grid; grid-template-columns: 96px 1fr; gap: 16px; }
-footer { color: var(--ink-muted); font-size: 14px; padding-bottom: 48px; }
+/* Roadmap: the sun climbs one level at a time; rows line up across the three levels */
+.road { padding-block: 104px 96px; }
+.road h2 { font-weight: 300; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
+.road-lede { font-size: 17px; color: var(--ink-body); margin-top: 14px; text-wrap: balance; }
+.today { display: flex; gap: 6px 18px; align-items: baseline; margin-top: 28px; color: var(--ink-body); }
+.today strong { flex: none; font-weight: 600; font-size: 14px; padding: 5px 14px; border-radius: 99px; color: var(--ink); background: light-dark(rgba(30,42,58,.08), rgba(255,255,255,.12)); }
+.climb { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(6, auto); gap: 0 24px; margin-top: 40px; }
+.level { display: grid; grid-row: span 6; grid-template-rows: subgrid; filter: drop-shadow(0 6px 22px light-dark(rgba(30,42,58,.09), rgba(0,0,0,.25))); }
+.step {
+  position: relative; overflow: hidden; align-self: end; border-radius: 20px 20px 0 0; color: #fff; padding: 24px 28px 26px;
+  display: flex; flex-direction: column; justify-content: flex-end; min-height: var(--rise); background: var(--grain) 0 0 / 128px, var(--dawn);
+}
+.step::before { content: ""; position: absolute; right: 28px; top: var(--sun); width: 72px; height: 72px; border-radius: 50%; background: linear-gradient(135deg, #FFDCC8, #FFB088 45%, #F27059); }
+.level:nth-child(1) { --rise: 208px; --sun: 172px; --dawn: linear-gradient(#1A2133, #222540 50%, #2D2444); }
+.level:nth-child(2) { --rise: 268px; --sun: 104px; --dawn: linear-gradient(#1A2133, #2D2444 40%, #5E3350); }
+.level:nth-child(3) { --rise: 328px; --sun: 32px; --dawn: linear-gradient(#2D2444, #6A3852 55%, #A34A4C); }
+.step > * { position: relative; }
+.step small { font-size: 15px; font-weight: 600; }
+.step h3 { font-weight: 300; font-size: 32px; line-height: 1.15; letter-spacing: -.015em; margin-top: 2px; }
+.step p { font-size: 16px; line-height: 1.45; color: rgba(255,255,255,.88); margin-top: 8px; text-wrap: balance; }
+.lane { background: var(--card); padding: 22px 28px; border-bottom: 1px solid var(--line); }
+.lane h4 { margin: 0 0 12px; display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; }
+.lane h4 i { width: 24px; height: 12px; border-radius: 24px 24px 0 0; background: var(--hue); }
+.lane[data-layer] { background: linear-gradient(color-mix(in srgb, var(--hue) 9%, transparent) 0 0) var(--card); }
+.lane ul { list-style: none; display: grid; gap: 12px; }
+.lane li { display: grid; grid-template-columns: 28px 1fr; gap: 12px; font-size: 15px; line-height: 1.45; text-wrap: pretty; }
+.lane a {
+  position: relative; width: 28px; height: 28px; margin-top: -3px; border-radius: 50%; display: grid; place-items: center; text-decoration: none;
+  color: var(--ink); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; background: color-mix(in srgb, var(--hue) 34%, transparent);
+  transition: background-color 160ms ease, transform 140ms var(--ease);
+}
+.lane a::after { content: ""; position: absolute; inset: -6px -8px; }
+.lane a:active { transform: scale(.95); }
+.roles dl { display: grid; gap: 10px; font-size: 15px; line-height: 1.45; }
+.roles dt { font-weight: 600; }
+.roles dd { color: var(--ink-body); }
+.goal { background: var(--cream); border-radius: 0 0 20px 20px; padding: 22px 28px 26px; }
+.goal h4 { margin: 0 0 6px; font-size: 14px; font-weight: 600; color: var(--ink-muted); }
+.goal p { font-size: 18px; line-height: 1.4; font-weight: 500; text-wrap: pretty; }
 
 @media (hover: hover) and (pointer: fine) {
   summary:hover { background: var(--wash); }
   button:hover { background: var(--wash); }
+  .lane a:hover { background: color-mix(in srgb, var(--hue) 62%, transparent); }
 }
 @media (max-width: 1000px) {
-  .sky .in, .band { grid-template-columns: minmax(0, 1fr); }
+  .sky .in { grid-template-columns: minmax(0, 1fr); }
   .sky .in { gap: 0; }
   .say { padding-block: 48px 40px; }
   .sun { width: 100%; max-width: 640px; margin-inline: auto; }
   .map { grid-template-columns: minmax(0, 1fr); }
-  .band { padding-top: 64px; row-gap: 56px; }
+  .road { padding-block: 72px 64px; }
+  .climb { display: block; }
+  .level { display: block; margin-top: 32px; }
+  .step { min-height: 200px; }
+  .level:nth-child(1) { --sun: 164px; } .level:nth-child(2) { --sun: 84px; } .level:nth-child(3) { --sun: 24px; }
 }
 @media (max-width: 560px) {
   .node { width: 28px; height: 28px; margin: -14px 0 0 -14px; font-size: 14px; }
@@ -159,7 +189,8 @@ footer { color: var(--ink-muted); font-size: 14px; padding-bottom: 48px; }
   .sun text { font-size: 28px; }
   .core { font-size: 13px; width: 34%; bottom: 4%; }
   .layer { padding-inline: 4px; }
-  .src li { grid-template-columns: 1fr; gap: 2px; }
+  .today { flex-direction: column; align-items: flex-start; }
+  .lane, .goal, .step { padding-inline: 22px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, .area::details-content { animation: none !important; transition: none !important; }
@@ -170,14 +201,8 @@ footer { color: var(--ink-muted); font-size: 14px; padding-bottom: 48px; }
 <header class="sky">
   <div class="in">
     <div class="say">
-      <div class="eyebrow">HireRight and Recombo · Step 1 of the ontology · 22 Dec 2026</div>
       <h1>AI transformation eagle eye</h1>
-      <p class="lede">The transformation has 12 top-level areas. They sit in the three layers Company OS already uses: Business, Tech and Behaviour. Open an area to see what it covers, its one open question and where it was seen.</p>
-      <ul class="principles" aria-label="Principles from Company OS">
-        <li class="label">Principles from Company OS:</li>
-        <li>Business before technology</li>
-        <li>Value before governance</li>
-      </ul>
+      <p class="lede">Twelve areas in three layers: Business, Tech and Behaviour. Open one for its scope, open question and sources.</p>
     </div>
     <nav class="sun" id="sun" aria-label="Jump to an area"></nav>
   </div>
@@ -185,34 +210,17 @@ footer { color: var(--ink-muted); font-size: 14px; padding-bottom: 48px; }
 
 <div class="in">
   <div class="bar">
-    <p>Numbers are only handles, so an area can be named quickly in chat. They do not rank the areas.</p>
     <button id="toggle-all" type="button">Open all areas</button>
   </div>
 
   <main class="map" id="map" aria-label="Areas of AI transformation by layer"></main>
 
-  <section class="band" aria-label="Edges and sources">
-    <div>
-      <h2>Next to this map, not inside it</h2>
-      <ul>
-        <li><strong>AI in the products.</strong> Cash App, AI Calling, Invoice ingestion, 360+ and Control Tower as a product. Dejan lists this as a separate stream of your role.</li>
-        <li><strong>Product strategy with Ryan.</strong> Pricing, new business lines and value for customers.</li>
-      </ul>
-      <p class="muted">Both feed the map with use cases and proof, and neither is an area of the internal transformation.</p>
-    </div>
-    <div>
-      <h2>What this map was built from</h2>
-      <ul class="src">
-        <li><strong>Granola:</strong> <span>about 20 meetings. Dejan speaks at length in one of them, Harness #2.</span></li>
-        <li><strong>Notion:</strong> <span>the AI Transformation and Updates sections with every child page, plus Company OS, AI early adopters, Program and Anthropic context.</span></li>
-        <li><strong>Slack:</strong> <span>the notes canvas, Dejan's deck on applying intelligence and the Claude licence thread.</span></li>
-        <li><strong>Sites:</strong> <span>the AI Leadership Program deck, the self-healing page and the marketplace page.</span></li>
-      </ul>
-      <p class="muted">Not readable: one untitled database inside Company OS, and the video on the self-healing page (only its title and description).</p>
-    </div>
+  <section class="road" id="roadmap" aria-labelledby="road-h">
+    <h2 id="road-h">The roadmap: three levels to climb</h2>
+    <p class="road-lede">Each level ships a small, working version of all three layers. We move up when its bar is met.</p>
+    <p class="today"><strong>Today</strong> <span>Some tools are in use. There is no named owner, no communicated AI policy and no agreed metric set yet.</span></p>
+    <div class="climb" id="climb"></div>
   </section>
-
-  <footer>Private working map. Each area will get its next layer in later steps.</footer>
 </div>
 
 <script>
@@ -369,6 +377,47 @@ const AREAS = [
     seen: ["Granola", "Notion", "Dejan's deck", "Program deck"] }
 ];
 
+/* Roadmap: do = [area number, what we do]. An area's layer sets its colour. */
+const LEVELS = [
+  { tag: "Level 1", name: "AI-enabled", who: "R&D uses AI in daily work, and always checks the output.",
+    do: [
+      [1, "Name an owner and a crew for the program."],
+      [2, "Pick a few repeated workflows, each with a business case."],
+      [3, "Measure how people do them today, error rate included."],
+      [4, "Make licences and access work on the first try."],
+      [5, "Publish one clear AI policy with go and no-go zones."],
+      [8, "Interview people per role and map what holds them back."],
+      [9, "Name the first ambassadors."],
+      [10, "Teach the basics inside protected time."]
+    ],
+    roles: { Product: "Synthesise user research with AI.", Design: "Prototype standard AI features.", Engineering: "Explore, plan, code and commit with Claude Code." },
+    goal: "People use AI daily on real tasks, and the first workflows have a human baseline to beat." },
+  { tag: "Level 2", name: "AI-native", who: "R&D and Product redesign the workflow around AI.",
+    do: [
+      [2, "Decide step by step what is plain, what is AI and what stays human."],
+      [3, "Compare error rate and cost per run with the baseline."],
+      [5, "Give every automation a named owner and an eval set."],
+      [6, "Build the harness from work that repeated two or three times."],
+      [7, "Start the company AI wiki that people and agents read."],
+      [9, "Recognise champions for people and for cases."],
+      [10, "Run separate tracks for Product, Design and Engineering."],
+      [11, "Open the marketplace and a monthly Demo Day."]
+    ],
+    roles: { Product: "Ship the smallest production-ready slice in days.", Design: "Go from idea to clickable prototype alone.", Engineering: "Direct several agents and own the outcome." },
+    goal: "Redesigned workflows beat the human baseline, and teams co-own the shared skills." },
+  { tag: "Level 3", name: "AI leader", who: "People lead AI work beyond their own domain. Sales, HR and Finance join.",
+    do: [
+      [1, "Take the same playbook to Sales, HR and Finance."],
+      [3, "Review every workflow each quarter: alive or dead."],
+      [5, "Let agents earn autonomy step by step, with an audit trail."],
+      [6, "Hand the harness over to the delivery teams."],
+      [9, "Ambassadors run workshops for their peers."],
+      [12, "Write new roles and career paths with HR."]
+    ],
+    roles: { Product: "Design systems that correct their own drift.", Design: "Shape agents and adaptive flows.", Engineering: "Release on evidence, with automatic rollback." },
+    goal: "Workflows still run after 90 days without the program team." }
+];
+
 const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const $ = id => document.getElementById(id);
 
@@ -391,6 +440,22 @@ $("map").innerHTML = LAYERS.map(L => `
       </div>
     </details>`).join("")}
   </section>`).join("");
+
+/* The roadmap */
+const areaOf = n => AREAS.find(a => a.n === n);
+$("climb").innerHTML = LEVELS.map(V => `
+  <article class="level">
+    <header class="step"><small>${V.tag}</small><h3>${esc(V.name)}</h3><p>${esc(V.who)}</p></header>
+    ${LAYERS.map(L => `
+    <section class="lane" data-layer="${L.key}">
+      <h4><i></i>${esc(L.name)}</h4>
+      <ul>${V.do.filter(([n]) => areaOf(n).layer === L.key).map(([n, t]) =>
+        `<li><a href="#area-${n}" aria-label="Area ${n}, ${esc(areaOf(n).name)}" title="${esc(areaOf(n).name)}">${n}</a><span>${esc(t)}</span></li>`).join("")}</ul>
+    </section>`).join("")}
+    <section class="lane roles"><h4>What it looks like per role</h4>
+      <dl>${Object.entries(V.roles).map(([r, t]) => `<div><dt>${r}</dt><dd>${esc(t)}</dd></div>`).join("")}</dl></section>
+    <section class="goal"><h4>Level reached when</h4><p>${esc(V.goal)}</p></section>
+  </article>`).join("");
 
 /* The sunrise: rays spread evenly over the half circle, with a wider gap between layers */
 const CX = 360, CY = 372, GAP = 0.6, EDGE = 7;
@@ -445,11 +510,11 @@ const go = (id, smooth) => {
   d.scrollIntoView({ behavior: smooth && !calm.matches ? "smooth" : "auto", block: "start" });
   d.querySelector("summary").focus({ preventScroll: true });
 };
-$("sun").addEventListener("click", e => {
-  const n = e.target.closest(".node");
-  if (!n) return;
+document.addEventListener("click", e => {
+  const link = e.target.closest('a[href^="#area-"]');
+  if (!link) return;
   e.preventDefault();
-  go("area-" + n.dataset.n, e.detail > 0);
+  go(link.hash.slice(1), e.detail > 0);
 });
 if (location.hash) go(location.hash.slice(1));
 

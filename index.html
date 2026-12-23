@@ -70,7 +70,7 @@ h1 { font-weight: 300; font-size: clamp(34px, 5.5vw, 84px); line-height: 1.05; l
 .area { border-top: 1px solid var(--line); scroll-margin-top: 20px; }
 summary {
   list-style: none; cursor: pointer; display: grid; grid-template-columns: 32px 1fr 18px; gap: 3px 14px;
-  padding: 16px; border-radius: 14px; transition: background-color 160ms ease;
+  padding: 18px 16px; border-radius: 14px; transition: background-color 160ms ease;
 }
 summary::-webkit-details-marker { display: none; }
 summary:active { background: var(--wash); }
@@ -80,13 +80,7 @@ summary:active { background: var(--wash); }
   background: color-mix(in srgb, var(--hue) 24%, transparent); transition: background-color 180ms ease;
 }
 .name { font-weight: 600; font-size: 17px; line-height: 1.3; }
-.one { grid-column: 2; text-wrap: balance; color: var(--ink-muted); font-size: 15px; line-height: 1.45; }
-.parts { grid-column: 2 / 4; display: flex; flex-wrap: wrap; gap: 3px 14px; margin-top: 3px; color: var(--ink-body); font-size: 14px; line-height: 1.45; }
-.parts > span { position: relative; padding-left: 12px; }
-.parts > span::before { content: ""; position: absolute; left: 0; top: .56em; width: 7px; height: 3.5px; border-radius: 7px 7px 0 0; background: var(--hue); }
-.one { display: none; }
-[open] > summary .one { display: block; }
-[open] > summary .parts { display: none; }
+.one { grid-column: 2 / 4; text-wrap: balance; color: var(--ink-muted); font-size: 15px; line-height: 1.45; }
 .chev { grid-column: 3; grid-row: 1; margin-top: 3px; width: 18px; height: 18px; fill: none; stroke: var(--ink-muted); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; transition: transform 200ms var(--ease); }
 [open] > summary .chev { transform: rotate(180deg); }
 [open] > summary .num { background: color-mix(in srgb, var(--hue) 55%, transparent); }
@@ -156,17 +150,18 @@ html:has(.panel[open]) { overflow: hidden; }
 .panel td { color: rgba(255,255,255,.88); }
 .panel td:last-child { width: 27%; color: rgba(255,255,255,.72); }
 
-/* Roadmap: the sun climbs one level at a time; rows line up across the three levels */
+/* Roadmap spacing: 4 inside a pair, 24 between steps, 36 around a group.
+   The sun climbs one level at a time; rows line up across the three levels */
 .road { padding-block: 104px 96px; }
 .road h2 { font-weight: 300; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
-.road-lede { font-size: 17px; color: var(--ink-body); margin-top: 14px; text-wrap: balance; }
-.climb { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(6, auto); gap: 0 24px; margin-top: 40px; }
+.road-lede { font-size: 17px; color: var(--ink-body); margin-top: 16px; text-wrap: balance; }
+.climb { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(6, auto); gap: 0 24px; margin-top: 56px; }
 .level { display: grid; grid-row: span 6; grid-template-rows: subgrid; filter: drop-shadow(0 6px 22px light-dark(rgba(30,42,58,.09), rgba(0,0,0,.25))); }
 .step {
-  position: relative; overflow: hidden; align-self: end; border-radius: 20px 20px 0 0; color: #fff; padding: 24px 28px 26px;
+  position: relative; overflow: hidden; align-self: end; border-radius: 20px 20px 0 0; color: #fff; padding: 32px 32px 34px;
   display: flex; flex-direction: column; justify-content: flex-end; min-height: var(--rise); background: var(--grain) 0 0 / 128px, var(--dawn);
 }
-.step::before { content: ""; position: absolute; right: 28px; top: var(--sun); width: 72px; height: 72px; border-radius: 50%; background: linear-gradient(135deg, #FFDCC8, #FFB088 45%, #F27059); }
+.step::before { content: ""; position: absolute; right: 32px; top: var(--sun); width: 72px; height: 72px; border-radius: 50%; background: linear-gradient(135deg, #FFDCC8, #FFB088 45%, #F27059); }
 .level:nth-child(1) { --rise: 208px; --sun: 172px; --dawn: linear-gradient(#1A2133, #222540 50%, #2D2444); }
 .level:nth-child(2) { --rise: 268px; --sun: 104px; --dawn: linear-gradient(#1A2133, #2D2444 40%, #5E3350); }
 .level:nth-child(3) { --rise: 328px; --sun: 32px; --dawn: linear-gradient(#2D2444, #6A3852 55%, #A34A4C); }
@@ -174,28 +169,28 @@ html:has(.panel[open]) { overflow: hidden; }
 .step small { font-size: 15px; font-weight: 600; }
 .step h3 { font-weight: 300; font-size: 32px; line-height: 1.15; letter-spacing: -.015em; margin-top: 2px; }
 .step p { font-size: 16px; line-height: 1.45; color: rgba(255,255,255,.88); margin-top: 8px; text-wrap: balance; }
-.lane { position: relative; background: var(--card); padding: 28px; border-bottom: 1px solid var(--line); }
-.roles h4 { margin: 0 0 12px; font-size: 15px; font-weight: 600; }
+.lane { position: relative; background: var(--card); padding: 36px 32px; border-bottom: 1px solid var(--line); }
+.roles h4 { margin: 0 0 20px; font-size: 15px; font-weight: 600; }
 .quiet { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .lane[data-layer] { background: linear-gradient(color-mix(in srgb, var(--hue) 9%, transparent) 0 0) var(--card); }
-.lane ul { list-style: none; display: grid; gap: 22px; }
-.lane li { display: grid; grid-template-columns: 28px 1fr; gap: 12px; font-size: 15px; line-height: 1.45; text-wrap: pretty; }
-.lane li[id] { margin: -6px -10px; padding: 6px 10px; border-radius: 12px; transition: background-color 160ms ease; }
+.lane ul { list-style: none; display: grid; gap: 24px; }
+.lane li { display: grid; grid-template-columns: 28px 1fr; gap: 16px; font-size: 16px; line-height: 1.5; text-wrap: pretty; }
+.lane li[id] { margin: -8px -12px; padding: 8px 12px; border-radius: 12px; transition: background-color 160ms ease; }
 .lane span a { color: var(--ink); font-weight: 500; text-decoration-color: var(--hue); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .lane li:is(.lit, .found) { background: color-mix(in srgb, var(--hue) 26%, transparent); }
 .lane li > a {
-  position: relative; width: 28px; height: 28px; margin-top: -3px; border-radius: 50%; display: grid; place-items: center; text-decoration: none;
+  position: relative; width: 28px; height: 28px; margin-top: -2px; border-radius: 50%; display: grid; place-items: center; text-decoration: none;
   color: var(--ink); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; background: color-mix(in srgb, var(--hue) 34%, transparent);
   transition: background-color 160ms ease, transform 140ms var(--ease);
 }
 .lane li > a::after { content: ""; position: absolute; inset: -6px -8px; }
 .lane li > a:active { transform: scale(.95); }
-.roles dl { display: grid; gap: 10px; font-size: 15px; line-height: 1.45; }
+.roles dl { display: grid; gap: 20px; font-size: 16px; line-height: 1.5; }
 .roles dt { font-weight: 600; }
-.roles dd { color: var(--ink-body); }
-.goal { background: var(--cream); border-radius: 0 0 20px 20px; padding: 22px 28px 26px; }
-.goal h4 { margin: 0 0 6px; font-size: 14px; font-weight: 600; color: var(--ink-muted); }
-.goal p { font-size: 18px; line-height: 1.4; font-weight: 500; text-wrap: pretty; }
+.roles dd { margin-top: 4px; color: var(--ink-body); }
+.goal { background: var(--cream); border-radius: 0 0 20px 20px; padding: 32px 32px 38px; }
+.goal h4 { margin: 0 0 8px; font-size: 15px; font-weight: 600; color: var(--ink-muted); }
+.goal p { font-size: 19px; line-height: 1.45; font-weight: 500; text-wrap: pretty; }
 
 @media (hover: hover) and (pointer: fine) {
   summary:hover { background: var(--wash); }
@@ -262,7 +257,7 @@ const LAYERS = [
 ];
 
 /* Links used more than once */
-const DECK = "https://dusankolenovic.github.io/branding/ai-transformation/";
+const DECK = "https://dusan-kolenovic.github.io/ai-transformation/ai-transformation/";
 const HEAL = "https://dusankolenovic.github.io/self-healing/";
 const ART = "https://claude.ai/artifact/";
 const SURVEY = "https://downloads.ctfassets.net/spoqsaf9291f/4C7Y2LaCO2rMJJEYzfPXPy/326d6f24c26302c66cd326579d04e77a/GloablAITransformation_ResearchReport.pdf";
@@ -276,13 +271,13 @@ const AREAS = [
     subs: [
       ["Destination", "An AI-native company whose products heal themselves."],
       ["Case for change", "Efficiency pays for the start. New value is the goal."],
-      ["Operating model", "A new way to run the company, not AI bolted on."],
+      ["Operating model", "A new way to run the company, not AI bolted on.", "operating"],
       ["Program loop", "Learn, Align, Deploy, Run."],
       ["Waves", "One group proves it, then helps the next one."],
       ["Pace", "As fast as people can absorb it."]
     ],
     open: "When do we move from saving cost to creating new value?",
-    links: [["The AI transformation program", DECK + "#1"], ["Notion survey: AI money moves faster than learning", SURVEY + "#page=12", "outside"]] },
+    links: [["The AI transformation program", DECK + "#1"], ["Anthropic: planning shrank from six months to one, then long roadmaps stopped", "https://borischerny.com/ai/2026/12/21/software-singularity.html", "outside"], ["Anthropic: product management on the AI exponential", "https://claude.com/blog/product-management-on-the-ai-exponential", "outside"], ["Notion survey: AI money moves faster than learning", SURVEY + "#page=12", "outside"]] },
 
   { n: 2, layer: "organization", name: "Ownership and decisions",
     one: "Who decides, who pays and who can stop it.",
@@ -330,7 +325,7 @@ const AREAS = [
       ["Workflow results", "Quality and speed of each workflow."],
       ["Business outcome", "Cost, revenue and risk, every quarter."],
       ["Unit cost", "The price of one finished decision."],
-      ["Survival", "Still running after 90 days without the program team."]
+      ["Survival", "Still running after 90 days without the Transformation core."]
     ],
     open: "Which few numbers do we agree on before anything scales?",
     links: [["How success is measured", DECK + "#20"], ["Conference lessons: adoption is not impact", "https://dusan-kolenovic.github.io/conference-summaries/"], ["TELUS: 13,000 AI solutions, 47 that carry the value", "https://claude.com/customers/telus", "outside"]] },
@@ -390,7 +385,7 @@ const AREAS = [
     one: "The control tower: what is allowed, who may do it, and how we show it.",
     subs: [
       ["Policies", "Go and no-go zones, built into the tools and not only written down.", "governance"],
-      ["Decision ledger", "Outside the core business, compliance and risk decide each case fast, and the ledger keeps it."],
+      ["Decision ledger", "Outside the core business, compliance and risk decide each case fast. The ledger keeps it until a person decides it becomes a guardrail or stays a case."],
       ["Compliance and privacy", "Candidate data and the law, built into the design."],
       ["Access control", "People and agents see only what they need."],
       ["Safe sandboxes", "Bold ideas run in a safe sandbox environment dedicated to experimentation."],
@@ -405,7 +400,7 @@ const AREAS = [
     one: "What the company knows, in a form people and agents can use.",
     subs: [
       ["Sources", "Slack, Teams, Jira, email and documents."],
-      ["Data cleanup", "Baseline work before any initiative: stale, duplicate and wrong records get fixed."],
+      ["Data unification", "Baseline work before any initiative: one unification project fixes stale, duplicate and wrong records."],
       ["Trusted record", "One verified place and one owner for each fact."],
       ["Shared concepts", "Each business word means one thing everywhere."],
       ["Map for agents", "Where the truth lives, and how it connects."],
@@ -451,7 +446,7 @@ const AREAS = [
       ["Imagination", "People cannot ask for what they cannot picture.", "moves"]
     ],
     open: "Which friction is the strongest here? We know the list, but nobody has measured the order.",
-    links: [["Adoption frictions in the program", DECK + "#7"], ["Tallinn product sessions", ART + "CMfa781tSdmS1n5Ef81Unf", "team"], ["What I heard in Tallinn", ART + "G3giAPvizKNAaTHvg42Rrn", "invited"], ["Estonia visit: engineering and AI", ART + "WHPs448Aj3T9e5jSfiTkJM", "invited"], ["Notion survey: trust on important work", SURVEY + "#page=29", "outside"]] },
+    links: [["The nine adoption frictions", DECK + "#7"], ["Tallinn product sessions", ART + "CMfa781tSdmS1n5Ef81Unf", "team"], ["What I heard in Tallinn", ART + "G3giAPvizKNAaTHvg42Rrn", "invited"], ["Estonia visit: engineering and AI", ART + "WHPs448Aj3T9e5jSfiTkJM", "invited"], ["Notion survey: trust on important work", SURVEY + "#page=29", "outside"]] },
 
   { n: 15, layer: "adoption", name: "Early adopters and ambassadors",
     one: "Who is ahead, and who brings others along.",
@@ -470,7 +465,7 @@ const AREAS = [
     one: "How people learn by doing their real work.",
     subs: [
       ["Levels", "AI-enabled, AI-native, AI leader."],
-      ["Tracks per role", "Product, Design and Engineering first."],
+      ["Tracks per role", "Product and Engineering first."],
       ["Learning by doing", "A small first build, then real work."],
       ["Core skills", "Brief it well, judge the result, own the outcome."],
       ["Data protection", "Everyone learns to keep candidate data out of prompts and to test with synthetic data."],
@@ -497,12 +492,11 @@ const AREAS = [
   { n: 18, layer: "adoption", name: "Roles and organization",
     one: "How jobs, teams and ownership change.",
     subs: [
-      ["Core team", "Small and senior: a spine, not a body. Owner first, enabler later."],
+      ["Transformation core", "Small and senior: a spine, not a body. Owner first, enabler later.", "operating"],
       ["Two jobs", "It builds the approved path and coaches people to use it."],
       ["Work groups", "Three or four engineers and subject experts per initiative."],
       ["Changing roles", "From making the work to directing it."],
-      ["Managers", "From passing work along to coaching."],
-      ["New roles", "Data scientist, AI quality tester, core team."],
+      ["New roles", "Data scientist, AI quality tester, Transformation core."],
       ["Careers and hiring", "HR turns the change into career paths."]
     ],
     open: "Which new role comes first: a data scientist, or someone who tests AI quality?",
@@ -514,19 +508,19 @@ const LEVELS = [
   { tag: "Level 1", name: "AI-enabled", who: "R&D uses AI in daily work, and always checks the output.",
     do: [
       [1, "Agree the destination and the first wave."],
-      [2, "Assemble a small core team for the program, with supporters."],
+      [2, "Assemble the Transformation core: small and senior, with supporters."],
       [4, "Pick a few repeated workflows, each with a business case."],
       [5, "Measure how people do them today, error rate included."],
       [6, "Make licences and access work on the first try."],
       [10, "Publish one clear AI policy with go and no-go zones."],
       [10, "Open a decision ledger with compliance and risk, with a time limit for answers."],
-      [11, "Clean up the data before any initiative starts. It is baseline work."],
+      [11, "Run the data unification project before any initiative starts. It is baseline work."],
       [13, "Leaders use AI in their own work first."],
       [14, "Interview people per role and map what holds them back."],
       [15, "Name the first ambassadors."],
       [16, "Teach the basics inside protected time."]
     ],
-    roles: { Product: "Synthesise user research with AI.", Design: "Prototype standard AI features.", Engineering: "Explore, plan, code and commit with Claude Code." },
+    roles: { Product: "Synthesise user research and prototype standard AI features.", Engineering: "Explore, plan, code and commit with Claude Code." },
     goal: "People use AI daily on real tasks, and the first workflows have a human baseline to beat." },
   { tag: "Level 2", name: "AI-native", who: "R&D and Product redesign the workflow around AI.",
     do: [
@@ -539,10 +533,10 @@ const LEVELS = [
       [10, "Turn repeated ledger decisions into written guidelines."],
       [11, "Start the company AI wiki that people and agents read."],
       [15, "Recognise champions for people and for cases."],
-      [16, "Run separate tracks for Product, Design and Engineering."],
+      [16, "Run separate tracks for Product and Engineering."],
       [17, "Open the marketplace and a monthly Demo Day."]
     ],
-    roles: { Product: "Ship the smallest production-ready slice in days.", Design: "Go from idea to clickable prototype alone.", Engineering: "Direct several agents and own the outcome." },
+    roles: { Product: "Go from idea to clickable prototype alone, and ship the smallest slice in days.", Engineering: "Direct several agents and own the outcome." },
     goal: "Redesigned workflows beat the human baseline, and teams co-own the shared skills." },
   { tag: "Level 3", name: "AI leader", who: "People lead AI work beyond their own domain. Sales, HR and Finance join.",
     do: [
@@ -554,12 +548,22 @@ const LEVELS = [
       [15, "Ambassadors run workshops for their peers."],
       [18, "Write new roles and career paths with HR."]
     ],
-    roles: { Product: "Design systems that correct their own drift.", Design: "Shape agents and adaptive flows.", Engineering: "Release on evidence, with automatic rollback." },
-    goal: "Workflows still run after 90 days without the program team." }
+    roles: { Product: "Shape agents and adaptive flows, and systems that correct their own drift.", Engineering: "Release on evidence, with automatic rollback." },
+    goal: "Workflows still run after 90 days without the Transformation core." }
 ];
 
 /* Almost full-screen panels, opened from a sub-area */
 const PANELS = {
+  operating: { layer: "organization", label: "The operating model", title: "The operating model, in one place",
+    lede: "A small core, short cycles, and work groups that close when people keep using the result.",
+    cards: [
+      ["Transformation core", "Small and senior: a spine, not a body. Owner first, enabler later. Its members have protected time for the program."],
+      ["Two jobs", "One is to build the approved path: tools, access, harness and rules. The other is to change how people work. One team does both."],
+      ["One work group per initiative", "Three or four engineers and subject experts. The group forms for one initiative and closes with it."],
+      ["Six-week cycles", "Direction, the three levels and the slow rules stay fixed. The work is chosen again every six weeks, with a review each quarter."],
+      ["Closes at product-market fit", "A work group closes when people keep using the result week after week. Steady retention is the proof. Demo Day starts the next round."],
+      ["Decision ledger", "Outside the core business, compliance and risk decide each case fast. The ledger keeps it until a person decides it becomes a guardrail or stays a case."]
+    ] },
   governance: { layer: "tech", label: "What to set first", title: "Cases or governance first? Both, split by speed.",
     lede: "Slow rules come before the first real case. Fast rules come out of the cases.",
     lists: [
@@ -617,7 +621,6 @@ $("map").innerHTML = LAYERS.map(L => `
         <span class="name">${esc(a.name)}</span>
         <svg class="chev" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7l5 5 5-5"/></svg>
         <span class="one">${esc(a.one)}</span>
-        <span class="parts">${a.subs.map(([t]) => `<span>${esc(t)}</span>`).join(" ")}</span>
       </summary>
       <div class="body">
         <ul>${a.subs.map(([t, d, p]) => `<li><strong>${esc(t)}</strong> ${esc(d)}${p ? `<button type="button" class="peek" data-panel="${p}" aria-haspopup="dialog">${esc(PANELS[p].label)}</button>` : ""}</li>`).join("")}</ul>

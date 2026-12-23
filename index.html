@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI transformation eagle eye</title>
-<meta name="claude:search" content="A one-page map of the top-level areas of an AI transformation program. A sunrise with twelve numbered rays shows the areas in three layers: Business, Tech and Behaviour. Pick a ray or a row to open an area. Below, a colour-coded roadmap climbs three adoption levels, from AI-enabled to AI-native to AI leader. Also called an area map or transformation roadmap.">
+<meta name="claude:search" content="A one-page map of the top-level areas of an AI transformation program. A sunrise with numbered rays shows the areas in three layers: Business, Tech and Behaviour. Pick a ray or a row to open an area. Below, an animated eagle's wing opens through three adoption levels, from AI-enabled to AI-native to AI leader, with one coloured feather per roadmap step. Also called an area map or transformation roadmap.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..700&display=swap" rel="stylesheet">
 <style>
-/* Hours Design System. Idea: the map is a sunrise. Three layers, twelve rays; each ray opens its area below. */
+/* Hours Design System. Idea: the map is a sunrise. Three layers, one ray per area; each ray opens its area below. */
 :root {
   color-scheme: light dark;
   --coral: #F27059; --peach: #FFB088; --teal: #3DB8B0; --lavender: #9B8FD4;
@@ -146,23 +146,40 @@ summary:active { background: var(--wash); }
   .still .area::details-content { transition: none; }
 }
 
-/* Roadmap: the sun climbs one level at a time; rows line up across the three levels */
-.road { padding-block: 104px 96px; }
-.road h2 { font-weight: 300; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
-.road-lede { font-size: 17px; color: var(--ink-body); margin-top: 14px; text-wrap: balance; }
-.today { display: flex; gap: 6px 18px; align-items: baseline; margin-top: 28px; color: var(--ink-body); }
+/* Roadmap: an eagle's wing opens level by level; rows line up across the three levels */
+.stage { position: relative; margin-top: 88px; background: #0D1018; color: #fff; }
+.stage canvas { display: block; width: 100%; aspect-ratio: 1470 / 720; }
+.stage.over canvas { cursor: pointer; }
+.title { position: absolute; inset: 0 0 auto; pointer-events: none; }
+.title .in { padding-top: clamp(28px, 4vw, 56px); }
+.road-h { font-weight: 300; font-size: clamp(28px, 3.2vw, 46px); line-height: 1.08; letter-spacing: -.02em; max-width: 11em; text-wrap: balance; }
+.road-lede { font-size: 17px; color: var(--ink-body); text-wrap: balance; }
+.tip {
+  position: absolute; left: 0; top: 0; width: max-content; max-width: 290px; padding: 12px 16px 14px; border-radius: 14px; pointer-events: none;
+  background: #1E2A3A; color: #fff; font-size: 16px; line-height: 1.4; box-shadow: 0 10px 34px rgba(13,16,24,.4); opacity: 0; transition: opacity 125ms ease;
+}
+.over .tip { opacity: 1; }
+.tip small { display: flex; align-items: center; gap: 8px; font-size: 13px; color: rgba(255,255,255,.8); margin-bottom: 4px; }
+.tip i { width: 14px; height: 7px; border-radius: 14px 14px 0 0; background: var(--hue); }
+.deck { background: #0D1018; }
+.deck .in { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; padding-block: 16px; }
+.levels { display: flex; flex-wrap: wrap; gap: 8px; }
+.deck button { color: #fff; border-color: rgba(255,255,255,.26); padding: 0 18px; }
+.deck button[aria-pressed=true] { background: #FFF5EB; border-color: #FFF5EB; color: #1E2A3A; }
+.deck :focus-visible { outline-color: #FFB088; }
+#note { flex: 1 1 320px; font-size: 15px; line-height: 1.45; color: rgba(255,255,255,.84); text-wrap: pretty; }
+#note strong { font-weight: 600; color: #fff; margin-right: 4px; }
+.road { padding-block: 40px 96px; }
+.today { display: flex; gap: 6px 18px; align-items: baseline; margin-top: 18px; color: var(--ink-body); }
 .today strong { flex: none; font-weight: 600; font-size: 14px; padding: 5px 14px; border-radius: 99px; color: var(--ink); background: light-dark(rgba(30,42,58,.08), rgba(255,255,255,.12)); }
-.climb { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(6, auto); gap: 0 24px; margin-top: 40px; }
+.climb { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(6, auto); gap: 0 24px; margin-top: 32px; }
 .level { display: grid; grid-row: span 6; grid-template-rows: subgrid; filter: drop-shadow(0 6px 22px light-dark(rgba(30,42,58,.09), rgba(0,0,0,.25))); }
 .step {
-  position: relative; overflow: hidden; align-self: end; border-radius: 20px 20px 0 0; color: #fff; padding: 24px 28px 26px;
-  display: flex; flex-direction: column; justify-content: flex-end; min-height: var(--rise); background: var(--grain) 0 0 / 128px, var(--dawn);
+  border-radius: 20px 20px 0 0; color: #fff; padding: 24px 28px 26px; background: var(--grain) 0 0 / 128px, var(--dawn);
 }
-.step::before { content: ""; position: absolute; right: 28px; top: var(--sun); width: 72px; height: 72px; border-radius: 50%; background: linear-gradient(135deg, #FFDCC8, #FFB088 45%, #F27059); }
-.level:nth-child(1) { --rise: 208px; --sun: 172px; --dawn: linear-gradient(#1A2133, #222540 50%, #2D2444); }
-.level:nth-child(2) { --rise: 268px; --sun: 104px; --dawn: linear-gradient(#1A2133, #2D2444 40%, #5E3350); }
-.level:nth-child(3) { --rise: 328px; --sun: 32px; --dawn: linear-gradient(#2D2444, #6A3852 55%, #A34A4C); }
-.step > * { position: relative; }
+.level:nth-child(1) { --dawn: linear-gradient(100deg, #1A2133, #2D2444); }
+.level:nth-child(2) { --dawn: linear-gradient(100deg, #2D2444, #5E3350); }
+.level:nth-child(3) { --dawn: linear-gradient(100deg, #5E3350, #A34A4C); }
 .step small { font-size: 15px; font-weight: 600; }
 .step h3 { font-weight: 300; font-size: 32px; line-height: 1.15; letter-spacing: -.015em; margin-top: 2px; }
 .step p { font-size: 16px; line-height: 1.45; color: rgba(255,255,255,.88); margin-top: 8px; text-wrap: balance; }
@@ -172,6 +189,8 @@ summary:active { background: var(--wash); }
 .lane[data-layer] { background: linear-gradient(color-mix(in srgb, var(--hue) 9%, transparent) 0 0) var(--card); }
 .lane ul { list-style: none; display: grid; gap: 12px; }
 .lane li { display: grid; grid-template-columns: 28px 1fr; gap: 12px; font-size: 15px; line-height: 1.45; text-wrap: pretty; }
+.lane li[id] { margin: -6px -10px; padding: 6px 10px; border-radius: 12px; transition: background-color 160ms ease; }
+.lane li:is(.lit, .found) { background: color-mix(in srgb, var(--hue) 26%, transparent); }
 .lane a, .loop ol a {
   position: relative; width: 28px; height: 28px; margin-top: -3px; border-radius: 50%; display: grid; place-items: center; text-decoration: none;
   color: var(--ink); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; background: color-mix(in srgb, var(--hue) 34%, transparent);
@@ -189,6 +208,7 @@ summary:active { background: var(--wash); }
 @media (hover: hover) and (pointer: fine) {
   summary:hover { background: var(--wash); }
   button:hover { background: var(--wash); }
+  .deck button:not([aria-pressed=true]):hover { background: rgba(255,255,255,.1); }
   .lane a:hover { background: color-mix(in srgb, var(--hue) 62%, transparent); }
 }
 @media (max-width: 1000px) {
@@ -197,11 +217,14 @@ summary:active { background: var(--wash); }
   .say { padding-block: 48px 40px; }
   .sun { width: 100%; max-width: 640px; margin-inline: auto; }
   .map { grid-template-columns: minmax(0, 1fr); }
-  .road { padding-block: 72px 64px; }
+  .road { padding-block: 32px 64px; }
   .climb { display: block; }
   .level { display: block; margin-top: 32px; }
-  .step { min-height: 200px; }
-  .level:nth-child(1) { --sun: 164px; } .level:nth-child(2) { --sun: 84px; } .level:nth-child(3) { --sun: 24px; }
+}
+@media (max-width: 760px) {
+  .title { position: static; }
+  .title .in { padding-block: 40px 8px; }
+  .stage canvas { aspect-ratio: 1; }
 }
 @media (max-width: 560px) {
   .node { width: 23px; height: 23px; margin: -11.5px 0 0 -11.5px; font-size: 12px; }
@@ -235,13 +258,29 @@ summary:active { background: var(--wash); }
 
   <main class="map" id="map" aria-label="Areas of AI transformation by layer"></main>
 
-  <section class="road" id="roadmap" aria-labelledby="road-h">
-    <h2 id="road-h">The roadmap: three levels to climb</h2>
+</div>
+
+<section aria-labelledby="road-h" id="roadmap">
+  <div class="stage" id="stage">
+    <div class="title"><div class="in">
+      <h2 class="road-h" id="road-h">The roadmap: three levels to climb</h2>
+    </div></div>
+    <canvas id="wing" role="img" aria-label="An eagle's wing that opens in three stages, from AI-enabled to AI-native to AI leader. Each coloured feather is one roadmap step, and all steps are listed below."></canvas>
+    <div class="tip" id="tip" aria-hidden="true"></div>
+    <div class="deck"><div class="in">
+      <div class="levels" role="group" aria-label="Show a level">
+        <button type="button" data-l="0">Today</button><button type="button" data-l="1">AI-enabled</button><button type="button" data-l="2">AI-native</button><button type="button" data-l="3">AI leader</button>
+      </div>
+      <p id="note"></p>
+      <button type="button" id="replay">Play again</button>
+    </div></div>
+  </div>
+  <div class="in road">
     <p class="road-lede">Each level ships a small, working version of all three layers. We move up when its bar is met.</p>
     <p class="today"><strong>Today</strong> <span>Some tools are in use. There is no named owner, no clear AI policy and no agreed metric set yet.</span></p>
     <div class="climb" id="climb"></div>
-  </section>
-</div>
+  </div>
+</section>
 
 <script>
 {
@@ -570,6 +609,7 @@ $("map").innerHTML = LAYERS.map(L => `
   </section>`).join("");
 
 /* The roadmap */
+let nth = 0;   /* steps are numbered in reading order, and so are the feathers */
 $("climb").innerHTML = LEVELS.map(V => `
   <article class="level">
     <header class="step"><small>${V.tag}</small><h3>${esc(V.name)}</h3><p>${esc(V.who)}</p></header>
@@ -577,7 +617,7 @@ $("climb").innerHTML = LEVELS.map(V => `
     <section class="lane" data-layer="${L.key}">
       <h4><i></i>${esc(L.name)}</h4>
       <ul>${V.do.filter(([n]) => areaOf(n).layer === L.key).map(([n, t]) =>
-        `<li><a href="#area-${n}" aria-label="Area ${n}, ${esc(areaOf(n).name)}" title="${esc(areaOf(n).name)}">${n}</a><span>${esc(t)}</span></li>`).join("")}</ul>
+        `<li id="step-${nth++}"><a href="#area-${n}" aria-label="Area ${n}, ${esc(areaOf(n).name)}" title="${esc(areaOf(n).name)}">${n}</a><span>${esc(t)}</span></li>`).join("")}</ul>
     </section>`).join("")}
     <section class="lane roles"><h4>What it looks like per role</h4>
       <dl>${Object.entries(V.roles).map(([r, t]) => `<div><dt>${r}</dt><dd>${esc(t)}</dd></div>`).join("")}</dl></section>
@@ -655,6 +695,209 @@ btn.addEventListener("click", () => {
   requestAnimationFrame(() => requestAnimationFrame(() => $("map").classList.remove("still")));
 });
 all.forEach(d => d.addEventListener("toggle", sync));
+
+/* The wing: one flight feather per roadmap step, in roadmap order from shoulder to wing tip.
+   p is the level reached, from 0 (today) to 3 (AI leader). */
+{
+  const stage = $("stage"), cv = $("wing"), c = cv.getContext("2d"), tip = $("tip"), W0 = 1470, H0 = 720;
+  const HUES = ["#F27059", "#3DB8B0", "#9B8FD4"], PALE = ["#FFC3AE", "#B4EBE4", "#DAD2F7"], DARK = ["#7E2F35", "#17585F", "#473D7C"];
+  const RAD = Math.PI / 180;
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const smooth = t => { t = clamp(t); return t * t * (3 - 2 * t); };
+  const inOut = t => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+  const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const mix = (a, b, t) => { const x = rgb(a), y = rgb(b); return "#" + x.map((v, i) => Math.round(lerp(v, y[i], clamp(t))).toString(16).padStart(2, "0")).join(""); };
+  const grad = (x0, y0, x1, y1, stops) => { const g = c.createLinearGradient(x0, y0, x1, y1); stops.forEach(([o, k]) => g.addColorStop(o, k)); return g; };
+  const glow = (x, y, r, col, a) => { const [R, G, B] = rgb(col), g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(${R},${G},${B},${a})`); g.addColorStop(1, `rgba(${R},${G},${B},0)`); c.fillStyle = g; c.fillRect(x - r, y - r, 2 * r, 2 * r); };
+
+  const STEPS = LEVELS.flatMap((V, l) => V.do.map(([n, t], i) => ({ l, n, t, at: i / V.do.length, k: LAYERS.findIndex(L => L.key === areaOf(n).layer) })));
+  const N = STEPS.length, ARM = N - 10;   /* an eagle has ten feathers on the hand; the rest sit on the arm */
+  const fit = a => STEPS.map((_, i) => { const u = i < ARM ? i / (ARM - 1) * 11 : 12 + i - ARM, n = Math.floor(u); return lerp(a[n], a[Math.min(21, n + 1)], u - n); });
+  const SPREAD = fit([101, 100, 98, 96, 94, 91, 88, 85, 82, 79, 75, 71, 65, 58, 50, 42, 33, 24.5, 16, 7.5, -1, -9.5]);
+  const LONG = fit([196, 208, 218, 226, 232, 236, 240, 244, 248, 254, 262, 274, 292, 318, 346, 374, 402, 420, 428, 420, 394, 350]);
+  const shape = (L, w, finger, bend) => {
+    const q = (x, y) => [x * L, y * w - bend * x * x * L];
+    c.beginPath(); c.moveTo(0, -3);
+    if (finger) {
+      c.bezierCurveTo(...q(.25, -.5), ...q(.42, -.56), ...q(.56, -.36)); c.bezierCurveTo(...q(.7, -.24), ...q(.92, -.3), ...q(1, .02));
+      c.bezierCurveTo(...q(.94, .3), ...q(.74, .3), ...q(.6, .44)); c.bezierCurveTo(...q(.46, .74), ...q(.2, .6), 0, 4);
+    } else {
+      c.bezierCurveTo(...q(.3, -.5), ...q(.8, -.56), ...q(.95, -.34)); c.quadraticCurveTo(...q(1.01, -.1), ...q(.985, .24));
+      c.bezierCurveTo(...q(.9, .74), ...q(.3, .64), 0, 4);
+    }
+    c.closePath();
+  };
+  const quill = (L, bend, to = .97) => { c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(L * to / 2, 0, L * to, -bend * to * to * L); };
+
+  /* night to sunrise, one sky per level */
+  const SKY = [["#0D1018", "#141B2B", "#211E3A", "#33274A"], ["#0F1524", "#1F2140", "#4A2E4E", "#8E4354"], ["#141A30", "#33284E", "#7A3D54", "#D9654F"], ["#1A2140", "#4A3560", "#B4545A", "#F9A273"]];
+  const seeded = s => () => (s = s * 16807 % 2147483647) / 2147483647;
+  const r = seeded(7), WIND = Array.from({ length: 18 }, () => [r(), r(), r(), r()]), DOWN = Array.from({ length: 34 }, () => [r(), r(), r(), r()]);
+
+  let p = 0, tween = null, queue = [], hover = null, visible = false, started = false, dirty = true, last = 0, stroke = 0, push = 0, hits = [], view = 0;
+  const ang = Array(N).fill(null), vel = Array(N).fill(0), lift = Array(N).fill(0);
+
+  const draw = (t, dt) => {
+    const w = cv.clientWidth, h = cv.clientHeight, dpr = Math.min(devicePixelRatio || 1, 2);
+    if (!w) return;
+    if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+    const k = h / H0, wide = w / k; view = wide > W0 - 2 ? 0 : lerp(0, clamp(1230 - wide, 0), smooth((p - 1) / 2));
+    c.setTransform(dpr * k, 0, 0, dpr * k, -view * dpr * k, 0);
+
+    /* sky, then the sun that rises one level at a time */
+    const si = Math.min(2, Math.floor(p)), sf = p - si;
+    c.fillStyle = grad(0, 0, 0, H0, [0, .4, .76, 1].map((o, n) => [o, mix(SKY[si][n], SKY[si + 1][n], sf)])); c.fillRect(view, 0, wide, H0);
+    const sx = 1215, sy = lerp(880, 560, smooth(p / 3)), heat = smooth(p / 3);
+    glow(sx, sy, 640, "#FFB088", .12 + heat * .42);
+    c.fillStyle = grad(sx - 80, sy + 96, sx + 80, sy - 96, [[0, "#F27059"], [.5, "#FFB088"], [1, "#FFE9D6"]]); c.beginPath(); c.arc(sx, sy, 98, 0, 7); c.fill();
+    /* thin cloud in front of the sun */
+    for (let i = 0; i < 5; i++) {
+      const y = 560 + i * 36, x = 1160 + Math.sin(t * .05 + i * 2) * 60 + (i % 2 ? 90 : -60), a = (.1 + i * .035) * heat;
+      c.save(); c.translate(x, y); c.scale(1, .045); glow(0, 0, 420, i % 2 ? "#FFDCC8" : "#7A3D54", a * 1.7); c.restore();
+    }
+    /* wind and down */
+    c.lineCap = "round";
+    for (const [a, b, d, e] of WIND) {
+      const s = 60 + b * 120, x = view + wide + 200 - (t * (60 + d * 90) + a * 2000) % (wide + 560), y = 30 + e * 660;
+      c.strokeStyle = `rgba(255,255,255,${.04 + b * .07})`; c.lineWidth = 1.4; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + s, y - 8, x + s * 2, y); c.stroke();
+    }
+    for (const [a, b, d, e] of DOWN) {
+      const q = (a + t * (.012 + b * .02)) % 1; c.globalAlpha = Math.sin(q * Math.PI) * (.15 + .45 * heat) * e;
+      c.fillStyle = "#FFE2C6"; c.beginPath(); c.arc(480 + d * 1000 + Math.sin(t * .4 + a * 9) * 26, 740 - q * 760, 1 + b * 1.8, 0, 7); c.fill();
+    }
+    c.globalAlpha = 1;
+
+    /* the arm: shoulder S, wrist W, end of the hand H. stroke is the wing beat that marks a level */
+    const beat = Math.sin(t * .9), arm = smooth(p / 2.3), hand = smooth((p - .7) / 2.3);
+    const S = [0, beat * 2], W = [lerp(400, 692, arm), lerp(-212, -176, arm) + (beat * 7 + stroke * 20) * arm];
+    const ha = lerp(66, -4, hand) * RAD, E = [W[0] + Math.cos(ha) * 128, W[1] + Math.sin(ha) * 128 + (beat * 5 + stroke * 20) * hand];
+    const elbow = [W[0] * .42, W[1] * .42 - lerp(30, 40, arm) + stroke * 6];
+    const bone = u => {
+      if (u < .62) { const s = u / .62, b = 2 * s * (1 - s), d = s * s; return [b * elbow[0] + d * W[0], (1 - s) * (1 - s) * S[1] + b * elbow[1] + d * W[1]]; }
+      const s = (u - .62) / .38; return [lerp(W[0], E[0], s), lerp(W[1], E[1], s) - Math.sin(s * Math.PI) * 6];
+    };
+    const edge = u => { const s = (u - .53) / .2; if (s <= 0 || s >= 1) return bone(u); const A = bone(.53), B = bone(.73); return [0, 1].map(j => (1 - s) * (1 - s) * A[j] + 2 * s * (1 - s) * W[j] + s * s * B[j]); };
+    const root = i => i < ARM ? .13 + i / (ARM - 1) * .47 : .64 + (i - ARM) / 9 * .35;
+
+    /* every feather is on its own soft spring, so the tip follows the arm */
+    for (let i = 0; i < N; i++) {
+      const o = smooth((p - i / (N - 1) * 1.75) / 1.25), near = hover == null ? 0 : (i - hover) && Math.sign(hover - i) * 3.4 / Math.abs(i - hover) ** 1.3;
+      const goal = lerp(lerp(103, 84, i / (N - 1)), SPREAD[i], o) + Math.sin(t * .9 - i * .16) * lerp(.4, 1.7, i / N) - stroke * lerp(1, 9, i / N) * o + near * o;
+      if (ang[i] == null || !dt) { ang[i] = goal; vel[i] = 0; }
+      else { const stiff = lerp(120, 58, i / N), n = Math.ceil(dt / .009), q = dt / n; for (let z = 0; z < n; z++) { vel[i] += ((goal - ang[i]) * stiff - vel[i] * 1.5 * Math.sqrt(stiff)) * q; ang[i] += vel[i] * q; } }
+      const up = hover === i ? 1 : 0; lift[i] = dt ? lerp(lift[i], up, 1 - Math.exp(-dt * 18)) : up;
+    }
+    const tilt = lerp(1, -8.5, smooth(p / 3)) * RAD, size = 1.06, O = [-62, lerp(470, 530, smooth(p / 3))];
+    const world = ([x, y]) => [O[0] + size * (x * Math.cos(tilt) - y * Math.sin(tilt)), O[1] + size * (x * Math.sin(tilt) + y * Math.cos(tilt))];
+    c.save(); c.translate(...O); c.rotate(tilt); c.scale(size, size);
+
+    hits = [];
+    for (let i = N - 1; i >= 0; i--) {
+      const s = STEPS[i], [x, y] = edge(root(i)), L = LONG[i] * (1 + lift[i] * .05), finger = i > N - 7, wd = finger ? 50 : i < ARM ? 640 / ARM + 4 : 57, bend = finger ? .1 : i >= ARM ? .05 : -.03;
+      const run = clamp((p - s.l - s.at * .55) / .5), lit = smooth(run * 1.15);
+      c.save(); c.translate(x, y); c.rotate(ang[i] * RAD);
+      shape(L, wd, finger, bend); hits.push({ i, m: c.getTransform(), path: [L, wd, finger, bend] });
+      c.fillStyle = grad(0, 0, L, 0, [[0, mix("#1D1822", DARK[s.k], lit)], [.42, mix("#33262F", mix(DARK[s.k], HUES[s.k], .55), lit)], [.78, mix("#4A353B", HUES[s.k], lit)], [1, mix("#5E4343", PALE[s.k], lit * .85)]]);
+      c.fill(); c.lineWidth = 1.5; c.strokeStyle = "rgba(13,16,24,.5)"; c.stroke();
+      c.save(); c.clip();
+      c.fillStyle = "rgba(13,16,24,.2)"; c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(L * .5, 0, L, -bend * L); c.lineTo(L, wd); c.lineTo(0, wd); c.fill();
+      c.beginPath(); for (let b = 1; b < 40; b++) { const bx = b / 40 * L, by = -bend * (b / 40) ** 2 * L; c.moveTo(bx, by); c.lineTo(bx + 26, by - wd * .6); c.moveTo(bx, by); c.lineTo(bx + 30, by + wd * .8); }
+      c.lineWidth = .8; c.strokeStyle = `rgba(255,240,225,${.07 + lit * .1})`; c.stroke();
+      if (run > 0 && run < 1) glow(L * run, -bend * run * run * L, 100, "#FFF3E8", .85 * Math.sin(run * Math.PI));
+      if (lift[i] > .01) { c.fillStyle = `rgba(255,255,255,${.26 * lift[i]})`; c.fillRect(0, -wd, L, wd * 2); }
+      c.restore();
+      quill(L, bend); c.lineWidth = 2.1; c.strokeStyle = mix("#8A6A5E", "#FFF9F3", .25 + lit * .65); c.stroke();
+      c.restore();
+    }
+    /* coverts: four rows of small golden feathers, each row shorter and lighter */
+    [[27, .47, 40, "#33232B", "#8A5A48"], [28, .33, 36, "#4A2F33", "#B97850"], [30, .215, 31, "#6B4239", "#DB9C60"], [32, .125, 26, "#96603F", "#F6C88C"]].forEach(([n, f, wd, c0, c1], row) => {
+      for (let j = n - 1; j >= 0; j--) {
+        const u = j / (n - 1), fi = clamp((u - .08) / .92) * (N - 1), [x, y] = edge(clamp(u * .985 + .005)), lo = Math.floor(fi), hi = Math.min(N - 1, lo + 1), out = clamp((u - .75) * 4);
+        const L = lerp(LONG[lo], LONG[hi], fi - lo) * f * lerp(1, .72, out), light = .82 + .18 * Math.sin(j * 2.4 + row);
+        c.save(); c.translate(x, y); c.rotate(lerp(ang[lo], ang[hi], fi - lo) * RAD); shape(L, wd * lerp(1, .7, out), false, 0);
+        c.fillStyle = grad(0, 0, L, 0, [[0, c0], [.55, mix(c0, c1, .55 * light)], [1, mix(c0, c1, light)]]); c.fill(); c.lineWidth = 1.1; c.strokeStyle = "rgba(29,16,20,.42)"; c.stroke();
+        quill(L, 0, .9); c.lineWidth = 1; c.strokeStyle = "rgba(255,233,205,.3)"; c.stroke(); c.restore();
+      }
+    });
+    /* leading edge */
+    const line = (o, b) => { c.beginPath(); for (let u = 0; u <= b; u += .02) { const [x, y] = edge(u); u ? c.lineTo(x, y + o) : c.moveTo(x, y + o); } };
+    c.lineJoin = "round"; line(3, 1.001); c.strokeStyle = "#A8683F"; c.lineWidth = 16; c.stroke(); line(0, .97); c.strokeStyle = "#F0B878"; c.lineWidth = 10; c.stroke(); line(-3, .93); c.strokeStyle = "#FFE2B8"; c.lineWidth = 3; c.stroke();
+    c.restore();
+    /* the sun warms everything near it */
+    c.globalCompositeOperation = "soft-light"; glow(sx, sy, 900, "#FFD2A8", .55 * heat); c.globalCompositeOperation = "source-over";
+
+    /* level names climb above the wing: a fine line spans the feathers of the level, the name stands on it */
+    LEVELS.forEach((V, l) => {
+      const o = smooth((p - l - .5) / .5); if (!o) return;
+      const a = STEPS.findIndex(s => s.l === l), b = a + V.do.length - 1, pts = [];
+      for (let q = 0; q <= 20; q++) {
+        if (l < 2) { const u = lerp(root(a) - .01, root(b) - (l ? .02 : 0), q / 20), [x, y] = edge(u), [x2, y2] = edge(u + .01), d = Math.hypot(x2 - x, y2 - y); pts.push(world([x + (y2 - y) / d * 30, y - (x2 - x) / d * 30])); }
+        else { const [x, y] = edge(root(N - 1)), g = ang[N - 1] * RAD, d = lerp(30, LONG[N - 1] * .96, q / 20); pts.push(world([x + Math.cos(g) * d + Math.sin(g) * 34, y + Math.sin(g) * d - Math.cos(g) * 34])); }
+      }
+      c.beginPath(); pts.slice(0, Math.max(2, Math.round(o * 21))).forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y));
+      c.strokeStyle = `rgba(255,255,255,${.6 * o})`; c.lineWidth = 1.5; c.stroke();
+      c.save(); c.globalAlpha = o; c.fillStyle = "#fff"; c.textAlign = "right"; c.textBaseline = "alphabetic";
+      c.font = `400 ${Math.max(32, 17 / k)}px Figtree, system-ui, sans-serif`;
+      const room = view + 34 + c.measureText(V.name).width, m = pts.find(([x], i) => i > 11 && x > room) ?? pts[20];   /* never cut by the left edge */
+      c.fillText(V.name, m[0] + 6, m[1] - 16 + (1 - o) * 14); c.restore();
+    });
+  };
+
+  const buttons = [...stage.querySelectorAll("[data-l]")], note = $("note");
+  const say = () => {
+    const l = Math.round(tween ? tween.to : p);
+    buttons.forEach(b => b.setAttribute("aria-pressed", +b.dataset.l === l));
+    note.innerHTML = l ? `<strong>Reached when</strong> ${esc(LEVELS[l - 1].goal)}` : "<strong>Today</strong> No level reached yet.";
+  };
+  const to = (l, ms) => { if (calm.matches) { p = l; dirty = true; } else tween = { from: p, to: l, ms, t0: null }; say(); };
+  const play = () => { if (calm.matches) return to(3); p = 0; tween = null; queue = [[1, 2400, 500], [2, 2400, 700], [3, 2600, 700]]; queue.wait = null; say(); };
+  $("replay").addEventListener("click", play);
+  buttons.forEach(b => b.addEventListener("click", () => { queue = []; to(+b.dataset.l, 900 + 500 * Math.abs(b.dataset.l - p)); }));
+
+  const point = i => {
+    if (i === hover) return;
+    if (hover != null) $("step-" + hover)?.classList.remove("lit");
+    hover = i; dirty = true; stage.classList.toggle("over", i != null);
+    if (i != null) $("step-" + i)?.classList.add("lit");
+  };
+  const find = e => {
+    const b = cv.getBoundingClientRect(), q = cv.width / b.width, x = (e.clientX - b.left) * q, y = (e.clientY - b.top) * q; let f = null;
+    c.save(); for (const h of hits) { c.setTransform(h.m); shape(...h.path); if (c.isPointInPath(x, y)) f = h.i; } c.restore();
+    point(f);
+    if (f != null) {
+      const s = STEPS[f]; tip.dataset.layer = LAYERS[s.k].key;
+      tip.innerHTML = `<small><i></i>${LAYERS[s.k].name}, ${LEVELS[s.l].name}</small>${esc(s.t)}`;
+      tip.style.transform = `translate(${clamp(e.clientX - b.left + 18, 12, b.width - tip.offsetWidth - 12)}px, ${clamp(e.clientY - b.top - tip.offsetHeight - 14, 12, b.height)}px)`;
+    }
+  };
+  cv.addEventListener("pointermove", find);
+  cv.addEventListener("pointerleave", () => point(null));
+  cv.addEventListener("click", e => { find(e); if (hover == null) return; const li = $("step-" + hover); li.classList.add("found"); setTimeout(() => li.classList.remove("found"), 2600); li.scrollIntoView({ behavior: calm.matches ? "auto" : "smooth", block: "center" }); });
+  document.querySelectorAll(".lane li[id]").forEach(li => {
+    li.addEventListener("pointerenter", () => point(+li.id.slice(5))); li.addEventListener("pointerleave", () => point(null));
+  });
+
+  const frame = now => {
+    requestAnimationFrame(frame);
+    if (!visible) { last = now; return; }
+    const dt = Math.min(.05, (now - last) / 1000); last = now;
+    if (tween) {
+      tween.t0 ??= now; const q = clamp((now - tween.t0) / tween.ms); p = lerp(tween.from, tween.to, inOut(q));
+      if (q > .8 && !tween.hit && tween.to > tween.from) { tween.hit = true; push = 5.5; }
+      if (q === 1) { p = tween.to; tween = null; }
+    } else if (queue.length) { queue.wait ??= now; if (now - queue.wait > queue[0][2]) { const [l, ms] = queue.shift(); queue.wait = null; to(l, ms); } }
+    push += (-stroke * 26 - push * 6) * dt; stroke += push * dt;
+    if (calm.matches) { if (dirty) draw(2, 0); } else draw(now / 1000, dt);
+    dirty = false;
+  };
+  if (calm.matches) p = 3;
+  say();
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; dirty = true; if (e.intersectionRatio > .5 && !started) { started = true; if (!calm.matches) play(); } }, { threshold: [0, .55] }).observe(cv);
+  new ResizeObserver(() => { dirty = true; }).observe(cv);
+  document.fonts?.ready.then(() => { dirty = true; });
+  requestAnimationFrame(frame);
+}
 }
 </script>
 </body>

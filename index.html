@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI transformation eagle eye</title>
+<meta name="claude:search" content="A one-page map of the top-level areas of an AI transformation program. A sunrise with twelve numbered rays shows the areas in three layers: Business, Tech and Behaviour. Pick a ray or a row to open an area and see what it covers, one open question and the sources it was seen in. Also called an ontology overview or area map.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300..700&display=swap" rel="stylesheet">
+<style>
+/* Hours Design System. Idea: the map is a sunrise. Three layers, twelve rays; each ray opens its area below. */
+:root {
+  color-scheme: light dark;
+  --coral: #F27059; --peach: #FFB088; --teal: #3DB8B0; --lavender: #9B8FD4;
+  --navy: #1E2A3A; --navy-deep: #0D1018;
+  --page: light-dark(#F5F3F0, #131924);
+  --card: light-dark(#FFFFFF, #1E2A3A);
+  --cream: light-dark(#FFF5EB, #2A3548);
+  --ink: light-dark(#1E2A3A, #FFFFFF);
+  --ink-body: light-dark(rgba(30,42,58,.82), rgba(255,255,255,.8));
+  --ink-muted: light-dark(rgba(30,42,58,.7), rgba(255,255,255,.66));
+  --line: light-dark(rgba(30,42,58,.1), rgba(255,255,255,.12));
+  --wash: light-dark(rgba(30,42,58,.035), rgba(255,255,255,.05));
+  --focus: light-dark(#D95A3F, #FFB088);
+  --shadow: 0 4px 40px light-dark(rgba(30,42,58,.09), rgba(0,0,0,.2)), 0 1px 4px light-dark(rgba(30,42,58,.05), rgba(0,0,0,.15));
+  --ease: cubic-bezier(.22,.61,.36,1);
+  --grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  interpolate-size: allow-keywords;
+}
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+body {
+  margin: 0; background: var(--page); color: var(--ink);
+  font: 400 16px/1.55 Figtree, system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased; overflow-x: clip;
+}
+h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+.in { max-width: 1240px; margin-inline: auto; padding-inline: clamp(20px, 4vw, 40px); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+
+/* Sunrise */
+.sky {
+  position: relative; overflow: hidden; color: #fff;
+  background: var(--grain) 0 0 / 128px,
+    linear-gradient(180deg, #0D1018 0%, #1A2133 24%, #2D2444 48%, #4A2E4E 66%, #7A3D54 80%, #D9654F 93%, #F58D6C 100%);
+}
+.sky .in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: end; }
+.say { align-self: center; padding-block: 72px 104px; }
+.eyebrow { text-wrap: balance; font-size: 13px; font-weight: 500; color: rgba(255,255,255,.72); }
+h1 { font-weight: 300; font-size: clamp(38px, 4.8vw, 60px); line-height: 1.05; letter-spacing: -.02em; margin-top: 20px; text-wrap: balance; }
+.lede { font-size: 17px; line-height: 1.6; color: rgba(255,255,255,.84); max-width: 50ch; margin-top: 22px; }
+.principles { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 30px; }
+.principles li { padding: 7px 15px; border-radius: 99px; font-size: 14px; font-weight: 500; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2); }
+.principles .label { flex-basis: 100%; padding: 0; border: 0; background: none; font-weight: 400; color: rgba(255,255,255,.72); }
+
+.sun { position: relative; aspect-ratio: 720 / 372; container-type: inline-size; }
+.sun svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.sun text { font-weight: 500; font-size: 19px; fill: #fff; text-anchor: middle; }
+.ray { stroke-width: 3; stroke-linecap: round; opacity: .55; transition: opacity 200ms ease; }
+.ray.on { opacity: 1; }
+.disc { animation: rise 900ms var(--ease) backwards; }
+.node {
+  position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%;
+  display: grid; place-items: center; text-decoration: none;
+  color: var(--navy); background: color-mix(in srgb, var(--hue) 38%, #fff);
+  font-weight: 600; font-size: 16px; font-variant-numeric: tabular-nums;
+  transition: transform 180ms var(--ease), background-color 180ms ease;
+  animation: arrive 420ms var(--ease) backwards; animation-delay: calc(var(--i) * 35ms + 150ms);
+}
+.node.on { background: #fff; transform: scale(1.14); }
+.node:active { transform: scale(.97); }
+.node:focus-visible { outline-color: #fff; }
+.core {
+  position: absolute; left: 50%; bottom: 5%; width: 31%; transform: translateX(-50%);
+  text-align: center; font-size: clamp(15px, 3cqi, 21px); line-height: 1.18; font-weight: 600; pointer-events: none; text-wrap: balance;
+}
+@keyframes rise { from { transform: translateY(50%); opacity: 0; } }
+@keyframes arrive { from { transform: scale(.9); opacity: 0; } }
+
+/* Map */
+.bar { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; padding-block: 40px 28px; }
+.bar p { color: var(--ink-muted); font-size: 15px; }
+button {
+  font: 600 15px/1 Figtree, system-ui, sans-serif; color: var(--ink); background: transparent;
+  border: 1px solid light-dark(rgba(30,42,58,.22), rgba(255,255,255,.28)); border-radius: 99px; min-height: 44px; padding: 0 22px; cursor: pointer;
+  transition: transform 140ms var(--ease), background-color 140ms ease;
+}
+button:active { transform: scale(.97); }
+.map { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: start; }
+.layer { background: var(--card); border-radius: 20px; box-shadow: var(--shadow); padding: 30px 12px 12px; }
+[data-layer=business] { --hue: var(--coral); }
+[data-layer=tech] { --hue: var(--teal); }
+[data-layer=behaviour] { --hue: var(--lavender); }
+.head { padding: 0 16px 20px; }
+.head i { display: block; width: 36px; height: 18px; border-radius: 36px 36px 0 0; background: var(--hue); }
+.head h2 { font-weight: 300; font-size: 32px; line-height: 1.15; letter-spacing: -.015em; margin-top: 14px; }
+.head p { color: var(--ink-muted); font-size: 15px; margin-top: 4px; }
+
+.area { border-top: 1px solid var(--line); scroll-margin-top: 20px; }
+summary {
+  list-style: none; cursor: pointer; display: grid; grid-template-columns: 32px 1fr 18px; gap: 3px 14px;
+  padding: 16px; border-radius: 14px; transition: background-color 160ms ease;
+}
+summary::-webkit-details-marker { display: none; }
+summary:active { background: var(--wash); }
+.num {
+  grid-row: 1 / 3; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
+  font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums;
+  background: color-mix(in srgb, var(--hue) 24%, transparent); transition: background-color 180ms ease;
+}
+.name { font-weight: 600; font-size: 17px; line-height: 1.3; }
+.one { grid-column: 2; text-wrap: balance; color: var(--ink-muted); font-size: 15px; line-height: 1.45; }
+.chev { grid-column: 3; grid-row: 1; margin-top: 3px; width: 18px; height: 18px; fill: none; stroke: var(--ink-muted); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; transition: transform 200ms var(--ease); }
+[open] > summary .chev { transform: rotate(180deg); }
+[open] > summary .num { background: color-mix(in srgb, var(--hue) 55%, transparent); }
+.thin { display: inline-block; margin-left: 2px; padding: 1px 10px; border-radius: 99px; font-size: 13px; font-weight: 500; white-space: nowrap; color: light-dark(#85500F, #FFCB94); background: rgba(242,158,76,.18); }
+.body { padding: 4px 16px 24px; display: grid; gap: 20px; font-size: 15px; color: var(--ink-body); }
+.body h3 { font-size: 13px; font-weight: 600; color: var(--ink-muted); margin-bottom: 8px; }
+.body ul { list-style: none; display: grid; gap: 9px; }
+.body li { position: relative; padding-left: 18px; }
+.body li::before { content: ""; position: absolute; left: 0; top: .52em; width: 8px; height: 4px; border-radius: 8px 8px 0 0; background: var(--hue); }
+.ask { background: var(--cream); border-radius: 14px; padding: 16px 18px; }
+.ask p { color: var(--ink); font-size: 16px; line-height: 1.5; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips span { font-size: 13px; font-weight: 500; padding: 3px 11px; border-radius: 99px; background: light-dark(rgba(30,42,58,.06), rgba(255,255,255,.1)); }
+@supports selector(::details-content) {
+  .area::details-content { block-size: 0; opacity: 0; overflow: clip; transition: block-size 200ms var(--ease), opacity 160ms ease, content-visibility 200ms allow-discrete; }
+  .area[open]::details-content { block-size: auto; opacity: 1; transition-duration: 280ms, 280ms, 280ms; }
+  .still .area::details-content { transition: none; }
+}
+
+/* Edges and sources */
+.band { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px clamp(32px, 6vw, 88px); padding-block: 88px 56px; }
+.band h2 { font-weight: 300; font-size: 28px; line-height: 1.2; letter-spacing: -.01em; margin-bottom: 20px; text-wrap: balance; }
+.band ul { list-style: none; border-top: 1px solid var(--line); }
+.band li { padding-block: 16px; border-bottom: 1px solid var(--line); color: var(--ink-body); }
+.band strong { font-weight: 600; color: var(--ink); }
+.band .muted { color: var(--ink-muted); font-size: 15px; margin-top: 16px; }
+.src li { display: grid; grid-template-columns: 96px 1fr; gap: 16px; }
+footer { color: var(--ink-muted); font-size: 14px; padding-bottom: 48px; }
+
+@media (hover: hover) and (pointer: fine) {
+  summary:hover { background: var(--wash); }
+  button:hover { background: var(--wash); }
+}
+@media (max-width: 1000px) {
+  .sky .in, .band { grid-template-columns: minmax(0, 1fr); }
+  .sky .in { gap: 0; }
+  .say { padding-block: 48px 40px; }
+  .sun { width: 100%; max-width: 640px; margin-inline: auto; }
+  .map { grid-template-columns: minmax(0, 1fr); }
+  .band { padding-top: 64px; row-gap: 56px; }
+}
+@media (max-width: 560px) {
+  .node { width: 28px; height: 28px; margin: -14px 0 0 -14px; font-size: 14px; }
+  .sun { margin-inline: -8px; width: auto; }
+  .sun text { font-size: 28px; }
+  .core { font-size: 13px; width: 34%; bottom: 4%; }
+  .layer { padding-inline: 4px; }
+  .src li { grid-template-columns: 1fr; gap: 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, .area::details-content { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<header class="sky">
+  <div class="in">
+    <div class="say">
+      <div class="eyebrow">HireRight and Recombo · Step 1 of the ontology · 22 Dec 2026</div>
+      <h1>AI transformation eagle eye</h1>
+      <p class="lede">The transformation has 12 top-level areas. They sit in the three layers Company OS already uses: Business, Tech and Behaviour. Open an area to see what it covers, its one open question and where it was seen.</p>
+      <ul class="principles" aria-label="Principles from Company OS">
+        <li class="label">Principles from Company OS:</li>
+        <li>Business before technology</li>
+        <li>Value before governance</li>
+      </ul>
+    </div>
+    <nav class="sun" id="sun" aria-label="Jump to an area"></nav>
+  </div>
+</header>
+
+<div class="in">
+  <div class="bar">
+    <p>Numbers are only handles, so an area can be named quickly in chat. They do not rank the areas.</p>
+    <button id="toggle-all" type="button">Open all areas</button>
+  </div>
+
+  <main class="map" id="map" aria-label="Areas of AI transformation by layer"></main>
+
+  <section class="band" aria-label="Edges and sources">
+    <div>
+      <h2>Next to this map, not inside it</h2>
+      <ul>
+        <li><strong>AI in the products.</strong> Cash App, AI Calling, Invoice ingestion, 360+ and Control Tower as a product. Dejan lists this as a separate stream of your role.</li>
+        <li><strong>Product strategy with Ryan.</strong> Pricing, new business lines and value for customers.</li>
+      </ul>
+      <p class="muted">Both feed the map with use cases and proof, and neither is an area of the internal transformation.</p>
+    </div>
+    <div>
+      <h2>What this map was built from</h2>
+      <ul class="src">
+        <li><strong>Granola:</strong> <span>about 20 meetings. Dejan speaks at length in one of them, Harness #2.</span></li>
+        <li><strong>Notion:</strong> <span>the AI Transformation and Updates sections with every child page, plus Company OS, AI early adopters, Program and Anthropic context.</span></li>
+        <li><strong>Slack:</strong> <span>the notes canvas, Dejan's deck on applying intelligence and the Claude licence thread.</span></li>
+        <li><strong>Sites:</strong> <span>the AI Leadership Program deck, the self-healing page and the marketplace page.</span></li>
+      </ul>
+      <p class="muted">Not readable: one untitled database inside Company OS, and the video on the self-healing page (only its title and description).</p>
+    </div>
+  </section>
+
+  <footer>Private working map. Each area will get its next layer in later steps.</footer>
+</div>
+
+<script>
+{
+const LAYERS = [
+  { key: "business", name: "Business", ask: "Why we do it and where" },
+  { key: "tech", name: "Tech", ask: "What people build on" },
+  { key: "behaviour", name: "Behaviour", ask: "How people change the way they work" }
+];
+
+const AREAS = [
+  { n: 1, layer: "business", name: "Strategy and roadmap",
+    one: "Where we are going and what comes next.",
+    covers: [
+      "North star: Dejan's \"no human touch\" for software delivery, and later a self-healing product and organisation (sense, synthesise, ship, validate).",
+      "Principles: business before technology, value before governance.",
+      "AI adoption roadmap: where we stand on the maturity scale, and the next step.",
+      "Operating loop of the program: Learn, Align, Deploy, Run.",
+      "Rollout order: R&D first, then Product, then Sales, HR and Finance. Belgrade, Tallinn, UK, US."
+    ],
+    open: "Does AI transformation get a named owner and a crew? You and Dejan are still discussing it.",
+    seen: ["Granola", "Notion", "Slack notes", "Dejan's deck", "Program deck"] },
+
+  { n: 2, layer: "business", name: "Use cases and workflows",
+    one: "Which work AI takes on, and how that work is redesigned.",
+    covers: [
+      "Triage per workflow: plain durable workflow first, then AI steps, then agentic. Automated, augmented or agentic.",
+      "Prioritisation: time to value, OPEX or revenue, ease of adoption, reuse across the org.",
+      "A business case and a named business owner for every initiative.",
+      "Workflows per function: pre-delivery Jira flow, requirements audit, PM agents.",
+      "Lifecycle: candidate, build, drift alarm, sunset review."
+    ],
+    open: "Where does the human stay? \"No human touch\" sits against the human-in-the-loop defaults in today's skills.",
+    seen: ["Granola", "Notion", "Slack notes", "Dejan's deck", "Program deck"] },
+
+  { n: 3, layer: "business", name: "Value and measurement",
+    one: "Proof that it pays off, and what it costs.",
+    covers: [
+      "A baseline before anything is automated, including the human error rate.",
+      "Three layers of measurement: behaviour, data, business outcome.",
+      "Usage tied to value: spend per department, tags per AI call, projected token exhaust date.",
+      "Cost per run and cost per decision, so an agent that gives no value is switched off.",
+      "The 90-day survival bar: a workflow still runs without the program team."
+    ],
+    open: "No metric set is agreed yet. Dejan asks for measured outcomes, and the harness metrics are still undefined.",
+    seen: ["Granola", "Notion", "Slack notes", "Dejan's deck", "Program deck"] },
+
+  { n: 4, layer: "tech", name: "Tools and licences",
+    one: "What people get to work with.",
+    covers: [
+      "Claude licences: Team plan today, Enterprise proposed for Engineering, EDM, Product and QA.",
+      "Seats on request, so the request itself is the first signal of intent.",
+      "Connectors and access: Atlassian, Microsoft 365, Okta.",
+      "Other tools next to Claude: Copilot, Rovo, Cursor. Company proxy and fallback models.",
+      "A setup that works on the first try, and the relationship with Anthropic."
+    ],
+    open: "When does Enterprise happen? Dejan expects nothing before year end, and \"2027 with 170 more licences\" is an idea.",
+    seen: ["Granola", "Notion", "Slack notes", "Dejan's deck"] },
+
+  { n: 5, layer: "tech", name: "Guardrails and governance",
+    one: "What is allowed, and how we show it.",
+    covers: [
+      "Company AI policy: go and no-go zones, data classification, risk against autonomy.",
+      "Compliance and security: FCRA, InfoSec review, ISO 42001 certification.",
+      "Control Tower: telemetry, access control, audit trail, spend.",
+      "Agent ID card: owner, permissions, eval set, cost, kill switch.",
+      "A compliance-cleared prompt library, and a classifier that watches policy adherence."
+    ],
+    open: "No AI policy has been communicated. Some people in Tallinn believe AI is prohibited.",
+    seen: ["Granola", "Notion", "Slack notes", "Dejan's deck", "Program deck"] },
+
+  { n: 6, layer: "tech", name: "Company harness",
+    one: "Shared skills, context and checks that everyone builds on.",
+    covers: [
+      "Skills, context files and eval gates, taken only from work that repeated two or three times.",
+      "Agentic delivery flow: spec, plan, code, test, pull request, with a judge at each step.",
+      "A golden standard per repo, so the judge has a quality baseline.",
+      "Shared sessions and a sandbox per session.",
+      "A product side of the harness, informed by the Tallinn PMs."
+    ],
+    open: "Local-first or cloud-first? And do skills live in Git or in Confluence?",
+    seen: ["Granola", "Notion", "Slack notes", "Dejan's deck", "Program deck"] },
+
+  { n: 7, layer: "tech", name: "AI knowledge",
+    one: "Company knowledge in a form people and agents can use.",
+    covers: [
+      "A company AI wiki that is kept alive by ingest, query and lint.",
+      "Tribal knowledge captured from people, old code and recorded interviews.",
+      "\"HireRight brain\": Slack, Teams, Jira and email organised into concepts. Dejan's second priority.",
+      "Specs and decisions as the source of truth that agents read.",
+      "Golden sets that grow from real cases."
+    ],
+    open: "Your note says \"one of them could be AI Knowledge\". Is it its own area, or the context part of the harness?",
+    seen: ["Granola", "Notion", "Dejan's deck", "Program deck"] },
+
+  { n: 8, layer: "behaviour", name: "Adoption and frictions",
+    one: "Why people do or do not change how they work.",
+    covers: [
+      "The friction map: identity threat, verification tax, no time, fear of compliance, and more.",
+      "The listening tour, surveys and the Tallinn PM findings.",
+      "Rollout treated as a product launch: segments, a happy path, healthy activity.",
+      "Incentives and protected time, 10 to 15 percent.",
+      "The pre-mortem: workflows that do not connect end to end, do not last, or are not adopted."
+    ],
+    open: "Top-down or bottom-up? And what happens with the roughly 15 percent who resist?",
+    seen: ["Granola", "Notion", "Program deck"] },
+
+  { n: 9, layer: "behaviour", name: "Early adopters and ambassadors",
+    one: "Who is ahead, and who carries it to others.",
+    covers: [
+      "Early adopter interviews: Nikola's harness, Branimir's Playwright pipeline, Dimitrije's spec-driven framework.",
+      "Ambassador ID: about 25 ambassadors, one for every eight people.",
+      "Champion recognition, for people and for cases, as part of the program.",
+      "Heavy token users seen as possible champions whose work gets scaled.",
+      "Opinion leaders: whose view people check before they try a tool."
+    ],
+    open: "How do we recognise an AI champion? The criteria are not written, and Oleg's interview is still empty.",
+    seen: ["Granola", "Notion", "Slack notes"] },
+
+  { n: 10, layer: "behaviour", name: "Education and enablement",
+    one: "How people learn to work with AI.",
+    covers: [
+      "Order: R&D education first, then company-wide.",
+      "Tracks per discipline: Product, Design, Engineering.",
+      "Levels: L1 AI-enabled, L2 AI-native, L3 AI leader.",
+      "Formats: product course, workshops, hackathon, one-on-ones, learning inside real work.",
+      "Certification, an LMS and a learning plan."
+    ],
+    open: "How much weight does education get? In October Dejan called it a small fragment, and for Ryan it is central.",
+    seen: ["Granola", "Notion", "Slack notes", "Dejan's deck", "Program deck"] },
+
+  { n: 11, layer: "behaviour", name: "Community and marketplace",
+    one: "How good work gets shared and reused.",
+    covers: [
+      "Marketplace of agents, automations and skills: people search before they build.",
+      "The sharing deal: the builder gets maintained connections, a home, test sets, credit and a data rule.",
+      "The builder gives one named owner, a test set and a copy others can change.",
+      "Repeated usage is the bar for the public marketplace, and unused items get cleaned out.",
+      "Rituals: Demo Day, Town Hall, peer workshops, the newsletter, #agentic-engineering."
+    ],
+    open: "Do entry standards add friction for builders? Your own note on Company OS asks this.",
+    seen: ["Granola", "Notion", "Slack notes", "Dejan's deck", "Program deck"] },
+
+  { n: 12, layer: "behaviour", name: "Roles and organisation", thin: true,
+    one: "How jobs, ownership and teams change.",
+    covers: [
+      "Roles that fade and roles that emerge, such as Harness Engineer and AI Product Manager.",
+      "Competency model and career paths, built with HR.",
+      "Higher expectations of product people: own research, prototypes, fewer handovers.",
+      "Ownership: a named owner per automation and per skill.",
+      "Recombo inside HireRight: today it is often treated as a vendor."
+    ],
+    open: "Who owns this with HR? The evidence is thin so far and comes mostly from the program deck.",
+    seen: ["Granola", "Notion", "Dejan's deck", "Program deck"] }
+];
+
+const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const $ = id => document.getElementById(id);
+
+/* The list */
+$("map").innerHTML = LAYERS.map(L => `
+  <section class="layer" data-layer="${L.key}">
+    <div class="head"><i></i><h2>${esc(L.name)}</h2><p>${esc(L.ask)}</p></div>
+    ${AREAS.filter(a => a.layer === L.key).map(a => `
+    <details class="area" id="area-${a.n}" data-n="${a.n}">
+      <summary>
+        <span class="num">${a.n}</span>
+        <span class="name">${esc(a.name)}${a.thin ? ' <span class="thin">thin evidence</span>' : ""}</span>
+        <svg class="chev" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 7l5 5 5-5"/></svg>
+        <span class="one">${esc(a.one)}</span>
+      </summary>
+      <div class="body">
+        <div><h3>What it covers</h3><ul>${a.covers.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div>
+        <div class="ask"><h3>Open question</h3><p>${esc(a.open)}</p></div>
+        <div><h3>Seen in</h3><div class="chips">${a.seen.map(t => `<span>${esc(t)}</span>`).join("")}</div></div>
+      </div>
+    </details>`).join("")}
+  </section>`).join("");
+
+/* The sunrise: rays spread evenly over the half circle, with a wider gap between layers */
+const CX = 360, CY = 372, GAP = 0.6, EDGE = 7;
+const step = (180 - 2 * EDGE) / (AREAS.length - 1 + GAP * (LAYERS.length - 1));
+const at = (deg, r) => [CX - r * Math.cos(deg * Math.PI / 180), CY - r * Math.sin(deg * Math.PI / 180)];
+const HUE = { business: "#FFDCC8", tech: "#3DB8B0", behaviour: "#B8AEE6" };
+const angle = AREAS.map((a, i) => EDGE + step * (i + GAP * LAYERS.findIndex(L => L.key === a.layer)));
+const rays = AREAS.map((a, i) => {
+  const [x1, y1] = at(angle[i], 152), [x2, y2] = at(angle[i], 262);
+  return `<line class="ray" data-n="${a.n}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${HUE[a.layer]}"/>`;
+}).join("");
+const names = LAYERS.map(L => {
+  const own = angle.filter((_, i) => AREAS[i].layer === L.key);
+  const mid = (own[0] + own[own.length - 1]) / 2;
+  return `<text><textPath href="#rim" startOffset="${mid / 1.8}%">${esc(L.name)}</textPath></text>`;
+}).join("");
+$("sun").innerHTML = `
+  <svg viewBox="0 0 720 372" aria-hidden="true">
+    <defs>
+      <linearGradient id="g" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#E9634D"/><stop offset=".55" stop-color="#C85C8E"/><stop offset="1" stop-color="#9B8FD4"/></linearGradient>
+      <path id="rim" d="M${CX - 326} ${CY}A326 326 0 0 1 ${CX + 326} ${CY}"/>
+    </defs>
+    <path class="disc" d="M${CX - 134} ${CY}a134 134 0 0 1 268 0z" fill="url(#g)"/>
+    ${rays}${names}
+  </svg>
+  ${AREAS.map((a, i) => {
+    const [x, y] = at(angle[i], 288);
+    return `<a class="node" data-layer="${a.layer}" data-n="${a.n}" href="#area-${a.n}" aria-label="${a.n}, ${esc(a.name)}" style="left:${x / 7.2}%;top:${y / 3.72}%;--i:${i}">${a.n}</a>`;
+  }).join("")}
+  <div class="core" id="core" aria-hidden="true"></div>`;
+
+/* Point at a ray or a row: the ray lights up and the sun says its name */
+const light = n => {
+  document.querySelectorAll(".ray, .node").forEach(e => e.classList.toggle("on", e.dataset.n === n));
+  const a = AREAS.find(x => String(x.n) === n);
+  $("core").textContent = a ? a.name : AREAS.length + " areas";
+};
+light();
+document.querySelectorAll(".node, .area").forEach(e => {
+  e.addEventListener("pointerenter", ev => { if (ev.pointerType === "mouse") light(e.dataset.n); });
+  e.addEventListener("pointerleave", () => light());
+  e.addEventListener("focusin", () => light(e.dataset.n));
+  e.addEventListener("focusout", () => light());
+});
+
+const all = [...document.querySelectorAll(".area")];
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+const go = (id, smooth) => {
+  const d = $(id);
+  if (!d || !d.matches(".area")) return;
+  d.open = true;
+  d.scrollIntoView({ behavior: smooth && !calm.matches ? "smooth" : "auto", block: "start" });
+  d.querySelector("summary").focus({ preventScroll: true });
+};
+$("sun").addEventListener("click", e => {
+  const n = e.target.closest(".node");
+  if (!n) return;
+  e.preventDefault();
+  go("area-" + n.dataset.n, e.detail > 0);
+});
+if (location.hash) go(location.hash.slice(1));
+
+const btn = $("toggle-all");
+const sync = () => { btn.textContent = all.every(d => d.open) ? "Close all areas" : "Open all areas"; };
+btn.addEventListener("click", () => {
+  const open = !all.every(d => d.open);
+  $("map").classList.add("still");
+  all.forEach(d => { d.open = open; });
+  sync();
+  requestAnimationFrame(() => requestAnimationFrame(() => $("map").classList.remove("still")));
+});
+all.forEach(d => d.addEventListener("toggle", sync));
+}
+</script>
+</body>
+</html>

@@ -155,8 +155,8 @@ html:has(.panel[open]) { overflow: hidden; }
 .road { padding-block: 104px 96px; }
 .road h2 { font-weight: 300; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
 .road-lede { font-size: 17px; color: var(--ink-body); margin-top: 16px; text-wrap: balance; }
-.climb { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(6, auto); gap: 0 24px; margin-top: 56px; }
-.level { display: grid; grid-row: span 6; grid-template-rows: subgrid; filter: drop-shadow(0 6px 22px light-dark(rgba(30,42,58,.09), rgba(0,0,0,.25))); }
+.climb { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(7, auto); gap: 0 24px; margin-top: 56px; }
+.level { display: grid; grid-row: span 7; grid-template-rows: subgrid; filter: drop-shadow(0 6px 22px light-dark(rgba(30,42,58,.09), rgba(0,0,0,.25))); }
 .step {
   position: relative; overflow: hidden; align-self: end; border-radius: 20px 20px 0 0; color: #fff; padding: 32px 32px 34px;
   display: flex; flex-direction: column; justify-content: flex-end; min-height: var(--rise); background: var(--grain) 0 0 / 128px, var(--dawn);
@@ -171,6 +171,10 @@ html:has(.panel[open]) { overflow: hidden; }
 .step p { font-size: 16px; line-height: 1.45; color: rgba(255,255,255,.88); margin-top: 8px; text-wrap: balance; }
 .lane { position: relative; background: var(--card); padding: 36px 32px; border-bottom: 1px solid var(--line); }
 .roles h4 { margin: 0 0 20px; font-size: 15px; font-weight: 600; }
+.kickoff { padding-block: 28px; }
+.kickoff h4 { margin: 0 0 8px; font-size: 15px; font-weight: 600; }
+.kickoff p { font-size: 16px; line-height: 1.5; text-wrap: pretty; }
+.kickoff a { color: var(--ink); font-weight: 500; text-decoration-color: var(--ink-muted); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .quiet { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .lane[data-layer] { background: linear-gradient(color-mix(in srgb, var(--hue) 9%, transparent) 0 0) var(--card); }
 .lane ul { list-style: none; display: grid; gap: 24px; }
@@ -385,7 +389,7 @@ const AREAS = [
     one: "The control tower: what is allowed, who may do it, and how we show it.",
     subs: [
       ["Policies", "Go and no-go zones, built into the tools and not only written down.", "governance"],
-      ["Decision ledger", "Outside the core business, compliance and risk decide each case fast. The ledger keeps it until a person decides it becomes a guardrail or stays a case."],
+      ["Decision ledger", "The people part of the guardrails, next to written rules and limits in the tools. Compliance, privacy and risk decide each open case. When a case repeats, a person decides if it becomes a guardrail."],
       ["Compliance and privacy", "Candidate data and the law, built into the design."],
       ["Access control", "People and agents see only what they need."],
       ["Safe sandboxes", "Bold ideas run in a safe sandbox environment dedicated to experimentation."],
@@ -399,8 +403,8 @@ const AREAS = [
   { n: 11, layer: "tech", name: "Data and knowledge",
     one: "What the company knows, in a form people and agents can use.",
     subs: [
-      ["Sources", "Slack, Teams, Jira, email and documents."],
-      ["Data unification", "Baseline work at the start of each phase and each task: stale, duplicate and wrong records get fixed first."],
+      ["Sources", "Slack, Teams, Jira, email and documents. An untrusted source is flagged or kept away from agents."],
+      ["Data unification", "The kickoff of every initiative, at every level and in every segment: stale, duplicate and wrong records get fixed first."],
       ["Trusted record", "One verified place and one owner for each fact."],
       ["Shared concepts", "Each business word means one thing everywhere."],
       ["Map for agents", "Where the truth lives, and how it connects."],
@@ -514,7 +518,7 @@ const LEVELS = [
       [6, "Make licences and access work on the first try."],
       [10, "Publish one clear AI policy with go and no-go zones."],
       [10, "Open a decision ledger with compliance and risk, with a time limit for answers."],
-      [11, "Unify the data at the start of each phase and each task, before the work begins. It is baseline work."],
+      [11, "Run the first unification project in the selected area, with its experts and engineers."],
       [13, "Leaders use AI in their own work first."],
       [14, "Interview people per role and map what holds them back."],
       [15, "Name the first ambassadors."],
@@ -562,7 +566,7 @@ const PANELS = {
       ["One work group per initiative", "Three or four engineers and subject experts. The group forms for one initiative and closes with it."],
       ["Six-week cycles", "Direction, the three levels and the slow rules stay fixed. The work is chosen again every six weeks, with a review each quarter."],
       ["Closes at product-market fit", "A work group closes when people keep using the result week after week. Steady retention is the proof. Demo Day starts the next round."],
-      ["Decision ledger", "Outside the core business, compliance and risk decide each case fast. The ledger keeps it until a person decides it becomes a guardrail or stays a case."]
+      ["Decision ledger", "The people part of the guardrails, next to written rules and limits in the tools. Compliance, privacy and risk decide each open case. When a case repeats, a person decides if it becomes a guardrail."]
     ] },
   governance: { layer: "tech", label: "What to set first", title: "Cases or governance first? Both, split by speed.",
     lede: "Slow rules come before the first real case. Fast rules come out of the cases.",
@@ -635,6 +639,8 @@ let nth = 0;   /* steps are numbered in reading order, and so are the feathers *
 $("climb").innerHTML = LEVELS.map(V => `
   <article class="level">
     <header class="step"><small>${V.tag}</small><h3>${esc(V.name)}</h3><p>${esc(V.who)}</p></header>
+    <section class="lane kickoff"><h4>Kickoff of every initiative</h4>
+      <p><a href="#area-11">Unify its data</a> and <a href="#area-5">track its baseline</a> before the work starts.</p></section>
     ${LAYERS.map(L => `
     <section class="lane" data-layer="${L.key}">
       <h4 class="quiet">${esc(L.name)}</h4>

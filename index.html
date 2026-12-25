@@ -136,6 +136,7 @@ html:has(.panel[open]) { overflow: hidden; }
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
 .cards section { padding-block: 26px 30px; }
 .cards p { margin-top: 8px; font-size: 17px; line-height: 1.45; color: rgba(255,255,255,.88); text-wrap: pretty; }
+.cards p.src { margin-top: 12px; font-size: 14px; color: rgba(255,255,255,.6); }
 .panel h3 { font-size: 18px; font-weight: 600; line-height: 1.35; }
 .pair ul { list-style: none; display: grid; gap: 9px; margin-top: 14px; font-size: 16px; line-height: 1.4; color: rgba(255,255,255,.88); }
 .pair li { position: relative; padding-left: 24px; }
@@ -334,7 +335,7 @@ const AREAS = [
       ["Survival", "Still running after 90 days without the Transformation crew."]
     ],
     open: "Which few numbers do we agree on before anything scales?",
-    links: [["How success is measured", DECK + "#20"], ["Conference lessons: adoption is not impact", "https://dusan-kolenovic.github.io/conference-summaries/"], ["TELUS: 13,000 AI solutions, 47 that carry the value", "https://claude.com/customers/telus", "outside"]] },
+    links: [["How success is measured", DECK + "#20"], ["Analytics dashboard, with sample data", ART + "2HP8YRACaLhZX9ipSSUY2a", "private"], ["Conference lessons: adoption is not impact", "https://dusan-kolenovic.github.io/conference-summaries/"], ["TELUS: 13,000 AI solutions, 47 that carry the value", "https://claude.com/customers/telus", "outside"]] },
 
   { n: 6, layer: "tech", name: "Tools and models",
     one: "What people work with, and how easily we can change it.",
@@ -499,7 +500,7 @@ const AREAS = [
     one: "How jobs, teams and ownership change.",
     subs: [
       ["Transformation crew", "Small and senior: a spine, not a body. Owner first, enabler later.", "operating"],
-      ["Two jobs", "One is to build the approved path: tools, access, harness and rules. The other is to coach people in their real work."],
+      ["Two jobs", "Build guardrails, harnesses and workflows. Coach people on AI adoption."],
       ["Work groups", "Three or four engineers and subject experts per initiative."],
       ["Changing roles", "From making the work to directing it."],
       ["New roles", "Data scientist, AI quality tester, Transformation crew."],
@@ -564,7 +565,7 @@ const PANELS = {
     lede: "A small core, short cycles, and work groups that close when people keep using the result.",
     cards: [
       ["Transformation crew", "Small and senior: a spine, not a body. Owner first, enabler later. Its members have protected time for the program."],
-      ["Two jobs", "One is to build the approved path: tools, access, harness and rules. The other is to coach people in their real work. One team does both."],
+      ["Two jobs", "Build guardrails, harnesses and workflows. Coach people on AI adoption. One team does both."],
       ["One work group per initiative", "Three or four engineers and subject experts. The group forms for one initiative and closes with it."],
       ["Six-week cycles", "Direction, the three levels and the slow rules stay fixed. The work is chosen again every six weeks, with a review each quarter."],
       ["Closes at product-market fit", "A work group closes when people keep using the result week after week. Steady retention is the proof. Demo Day starts the next round."],
@@ -590,9 +591,9 @@ const PANELS = {
       ["Identity threat", "Experts protect hard-won identity. Shallow AI use is the symptom."],
       ["Automation bias", "In a regulated space, trusting the model too much is its own risk."],
       ["Accountability gaps", "Who owns a decision a non-deterministic system helped make?"],
-      ["\"I'm already busy\"", "If it feels like extra work on top of the job, the program dies quietly."],
-      ["Data privacy and security", "A regulated context needs extra care and cannot be left to guesswork."],
-      ["\"It got it wrong once\"", "AI makes one visible mistake and is labelled unreliable."],
+      ["\"I'm already busy\"", "If it feels like extra work on top of the job, the program dies quietly.", "55% of decision makers say they invest faster than employees can learn. Notion survey, 6,118 people"],
+      ["Data privacy and security", "A regulated context needs extra care and cannot be left to guesswork.", "50% of decision makers report unapproved tools, or do not know what is in use. Notion survey"],
+      ["\"It got it wrong once\"", "AI makes one visible mistake and is labelled unreliable.", "71% of users would use AI more if they trusted it on important work. Notion survey"],
       ["The blank canvas", "People get access and do not know what to ask."],
       ["Over-engineering the harness", "Building the factory replaces changing the work."]
     ] },
@@ -659,7 +660,7 @@ const panel = $("panel");
 const fill = P => `<header><div><h2 id="panel-h">${esc(P.title)}</h2><p>${esc(P.lede)}</p></div><button type="button" class="shut" aria-label="Close"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg></button></header>` +
   (P.lists ? `<div class="pair">${P.lists.map(([h, l]) => `<section><h3>${esc(h)}</h3><ul>${l.map(t => `<li>${esc(t)}</li>`).join("")}</ul></section>`).join("")}</div>
     <div class="notes">${P.notes.map(([h, t]) => `<section><h3>${esc(h)}</h3><p>${esc(t)}</p></section>`).join("")}</div>` : "") +
-  (P.cards ? `<div class="cards">${P.cards.map(([h, t]) => `<section><h3>${esc(h)}</h3><p>${esc(t)}</p></section>`).join("")}</div>` : "") +
+  (P.cards ? `<div class="cards">${P.cards.map(([h, t, s]) => `<section><h3>${esc(h)}</h3><p>${esc(t)}</p>${s ? `<p class="src">${esc(s)}</p>` : ""}</section>`).join("")}</div>` : "") +
   (P.rows ? `<table><thead><tr>${P.head.map(h => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${P.rows.map(([a, b, d]) => `<tr><th scope="row">${esc(a)}</th><td>${esc(b)}</td><td>${esc(d)}</td></tr>`).join("")}</tbody></table>` : "");
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-panel]");

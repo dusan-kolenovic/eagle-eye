@@ -173,7 +173,9 @@ html:has(.panel[open]) { overflow: hidden; }
 .step h3 { font-weight: 300; font-size: 32px; line-height: 1.15; letter-spacing: -.015em; margin-top: 2px; }
 .step p { font-size: 16px; line-height: 1.45; color: rgba(255,255,255,.88); margin-top: 8px; text-wrap: balance; }
 .lane { position: relative; background: var(--card); padding: 36px 32px; border-bottom: 1px solid var(--line); }
-.lane .get { margin-top: 24px; padding-top: 18px; border-top: 1px solid color-mix(in srgb, var(--hue) 40%, transparent); font-size: 16px; line-height: 1.5; font-weight: 600; text-wrap: pretty; }
+.lane:has(.get) { display: flex; flex-direction: column; }   /* the "You get" lines start at one height across the three levels */
+.lane:has(.get) ul { margin-bottom: 28px; }
+.lane .get { margin-top: auto; min-height: calc(4.5em + 19px); padding-top: 18px; border-top: 1px solid color-mix(in srgb, var(--hue) 40%, transparent); font-size: 16px; line-height: 1.5; font-weight: 500; color: var(--ink); text-wrap: pretty; }
 .roles h4 { margin: 0 0 20px; font-size: 15px; font-weight: 600; }
 .kickoff { padding-block: 28px; }
 .kickoff h4 { margin: 0 0 8px; font-size: 15px; font-weight: 600; }
@@ -197,8 +199,8 @@ html:has(.panel[open]) { overflow: hidden; }
 .roles dt { font-weight: 600; }
 .roles dd { margin-top: 4px; color: var(--ink-body); }
 .goal { background: var(--cream); border-radius: 0 0 20px 20px; padding: 32px 32px 38px; }
-.goal h4 { margin: 0 0 8px; font-size: 15px; font-weight: 600; color: var(--ink-muted); }
-.goal p { font-size: 19px; line-height: 1.45; font-weight: 500; text-wrap: pretty; }
+.goal h4 { margin: 0 0 10px; font-size: 16px; font-weight: 600; color: var(--ink); }
+.goal p { font-size: 22px; line-height: 1.36; letter-spacing: -.01em; font-weight: 500; text-wrap: pretty; }
 
 @media (hover: hover) and (pointer: fine) {
   summary:hover { background: var(--wash); }
@@ -212,6 +214,7 @@ html:has(.panel[open]) { overflow: hidden; }
   .road { padding-block: 72px 64px; }
   .climb { display: block; }
   .level { display: block; margin-top: 32px; }
+  .lane .get { min-height: 0; }
   .step { min-height: 200px; }
   .level:nth-child(1) { --sun: 164px; } .level:nth-child(2) { --sun: 84px; } .level:nth-child(3) { --sun: 24px; }
 }

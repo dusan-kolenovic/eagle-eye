@@ -173,6 +173,7 @@ html:has(.panel[open]) { overflow: hidden; }
 .step h3 { font-weight: 300; font-size: 32px; line-height: 1.15; letter-spacing: -.015em; margin-top: 2px; }
 .step p { font-size: 16px; line-height: 1.45; color: rgba(255,255,255,.88); margin-top: 8px; text-wrap: balance; }
 .lane { position: relative; background: var(--card); padding: 36px 32px; border-bottom: 1px solid var(--line); }
+.lane .get { margin-top: 24px; padding-top: 18px; border-top: 1px solid color-mix(in srgb, var(--hue) 40%, transparent); font-size: 16px; line-height: 1.5; font-weight: 600; text-wrap: pretty; }
 .roles h4 { margin: 0 0 20px; font-size: 15px; font-weight: 600; }
 .kickoff { padding-block: 28px; }
 .kickoff h4 { margin: 0 0 8px; font-size: 15px; font-weight: 600; }
@@ -514,7 +515,8 @@ const AREAS = [
     links: [["How roles evolve", DECK + "#16"], ["Airbnb: adopt first, redesign the company later", "https://youtu.be/eURcW5_uS60?t=766", "outside"]] }
 ];
 
-/* Roadmap: do = [area number, what we do, optional link]. An area's layer sets its colour. */
+/* Roadmap: do = [area number, what we do, optional link]. An area's layer sets its colour.
+   get = what each segment gives at that level; outcome = the one result of the level. */
 const LEVELS = [
   { tag: "Level 1", name: "AI-enabled", who: "R&D uses AI in daily work, and always checks the output.",
     do: [
@@ -532,7 +534,10 @@ const LEVELS = [
       [16, "Teach the basics inside protected time."]
     ],
     roles: { Product: "Synthesise user research and prototype standard AI features.", Engineering: "Explore, plan, code and commit with Claude Code." },
-    goal: "People use AI daily on real tasks, and the first workflows have a human baseline to beat." },
+    get: { organization: "You get a crew in place, a few chosen workflows, and a number to beat for each.",
+      tech: "You get tools that work on the first try, one clear policy, and unified data in the first area.",
+      adoption: "You get leaders who use AI themselves, first ambassadors by name, and a map of what holds people back." },
+    outcome: "R&D uses AI every day on real tasks, inside clear rules, and the first workflows are chosen, measured and ready to redesign." },
   { tag: "Level 2", name: "AI-native", who: "R&D and Product redesign the workflow around AI.",
     do: [
       [4, "Decide step by step what is plain, what is AI and what stays human."],
@@ -548,7 +553,10 @@ const LEVELS = [
       [17, "Open the marketplace and a monthly Demo Day."]
     ],
     roles: { Product: "Go from idea to clickable prototype alone, and ship the smallest slice in days.", Engineering: "Direct several agents and own the outcome." },
-    goal: "Redesigned workflows beat the human baseline, and teams co-own the shared skills." },
+    get: { organization: "You get a before and after for each workflow: error rate and cost per run.",
+      tech: "You get one workflow that runs by itself, a shared harness, and a company wiki for people and agents.",
+      adoption: "You get a marketplace to copy from, a monthly Demo Day, and training made for your role." },
+    outcome: "The first redesigned workflows beat the human baseline on error rate and cost, and other teams reuse what works." },
   { tag: "Level 3", name: "AI leader", who: "People lead AI work beyond their own domain. Sales, HR and Finance join.",
     do: [
       [2, "Review every workflow each quarter: alive or dead."],
@@ -560,7 +568,10 @@ const LEVELS = [
       [18, "Write new roles and career paths with HR."]
     ],
     roles: { Product: "Shape agents and adaptive flows, and systems that correct their own drift.", Engineering: "Release on evidence, with automatic rollback." },
-    goal: "Workflows still run after 90 days without the Transformation crew." }
+    get: { organization: "You get the playbook at work in Sales, HR and Finance, and a quarterly list of what is alive and what is dead.",
+      tech: "You get a harness that the delivery teams run, and an observer that finds problems and starts the fix.",
+      adoption: "You get ambassadors who teach their peers, and new roles and career paths written with HR." },
+    outcome: "Teams across the company run their own AI workflows, and those still run after 90 days without the Transformation crew." }
 ];
 
 /* Almost full-screen panels, opened from a sub-area */
@@ -571,7 +582,7 @@ const PANELS = {
       ["Transformation crew", "Small and senior: a spine, not a body. Owner first, enabler later. Its members have protected time for the program."],
       ["Two jobs", "Build guardrails, harnesses and workflows. Coach people on AI adoption. One team does both."],
       ["One work group per initiative", "Three or four engineers and subject experts. The group forms for one initiative and closes with it."],
-      ["Kickoff of every initiative", "Unify its data and track its baseline before the work starts. One page states the problem, the design and the check."],
+      ["Kickoff of every initiative", "Unify its data, track its baseline and define its outcome before the work starts. One page states the problem, the design and the check."],
       ["Delivery flow", "Every piece of work takes the same path: research the problem, write the spec, plan, build, check the result and observe it in use."],
       ["Six-week cycles", "Direction, the three levels and the slow rules stay fixed. The work is chosen again every six weeks, with a review each quarter."],
       ["Closes at product-market fit", "A work group closes when people keep using the solution week after week, because steady retention is the proof of adoption."],
@@ -650,16 +661,17 @@ $("climb").innerHTML = LEVELS.map(V => `
   <article class="level">
     <header class="step"><small>${V.tag}</small><h3>${esc(V.name)}</h3><p>${esc(V.who)}</p></header>
     <section class="lane kickoff"><h4>Kickoff of every initiative</h4>
-      <p><a href="#area-11">Unify its data</a> and <a href="#area-5">track its baseline</a> before the work starts.</p></section>
+      <p><a href="#area-11">Unify its data</a>, <a href="#area-5">track its baseline</a> and <a href="#area-5">define its outcome</a> before the work starts.</p></section>
     ${LAYERS.map(L => `
     <section class="lane" data-layer="${L.key}">
       <h4 class="quiet">${esc(L.name)}</h4>
       <ul>${V.do.filter(([n]) => areaOf(n).layer === L.key).map(([n, t, see]) =>
         `<li id="step-${nth++}"><a href="#area-${n}" aria-label="Area ${n}, ${esc(areaOf(n).name)}" title="${esc(areaOf(n).name)}">${n}</a><span>${esc(t)}${see ? ` <a href="${see[1]}" ${OUT}>${see[0]}</a>` : ""}</span></li>`).join("")}</ul>
+      <p class="get">${esc(V.get[L.key])}</p>
     </section>`).join("")}
     <section class="lane roles"><h4>What it looks like per role</h4>
       <dl>${Object.entries(V.roles).map(([r, t]) => `<div><dt>${r}</dt><dd>${esc(t)}</dd></div>`).join("")}</dl></section>
-    <section class="goal"><h4>Level reached when</h4><p>${esc(V.goal)}</p></section>
+    <section class="goal"><h4>Outcome</h4><p>${esc(V.outcome)}</p></section>
   </article>`).join("");
 
 /* The panels: a native dialog keeps the focus inside, closes on Esc and returns the focus */

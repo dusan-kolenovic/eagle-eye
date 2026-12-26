@@ -135,7 +135,7 @@ html:has(.panel[open]) { overflow: hidden; }
 .pair section, .cards section { background: #394253; border-radius: 20px; padding: 22px 28px 24px; }
 .cards { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
 .cards section { grid-column: span 4; }
-.cards.four section:nth-child(-n+4) { grid-column: span 3; }   /* 7 or 10 cards: a first row of four, so no card stands alone */
+.cards.four section:nth-child(-n+4), .cards.fours section { grid-column: span 3; }   /* 7 or 10 cards: a first row of four; 8 cards: two rows of four */
 .cards section { padding-block: 22px 24px; }
 .cards p { margin-top: 8px; font-size: 17px; line-height: 1.45; color: rgba(255,255,255,.88); text-wrap: pretty; }
 .cards p.src { margin-top: 12px; font-size: 14px; color: rgba(255,255,255,.6); }
@@ -214,7 +214,7 @@ html:has(.panel[open]) { overflow: hidden; }
   .step { min-height: 200px; }
   .level:nth-child(1) { --sun: 164px; } .level:nth-child(2) { --sun: 84px; } .level:nth-child(3) { --sun: 24px; }
 }
-@media (min-width: 761px) and (max-width: 1100px) { .cards section, .cards.four section:nth-child(-n+4) { grid-column: span 6; } .cards section:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+@media (min-width: 761px) and (max-width: 1100px) { .cards section, .cards.four section:nth-child(-n+4), .cards.fours section { grid-column: span 6; } .cards section:last-child:nth-child(odd) { grid-column: 1 / -1; } }
 @media (max-width: 760px) {
   .strip { height: auto; min-height: 76px; margin-top: 0; }
   #tip { grid-template-columns: 1fr; padding-block: 14px; }
@@ -223,7 +223,7 @@ html:has(.panel[open]) { overflow: hidden; }
   .stage canvas { height: auto; aspect-ratio: 1; }
   .panel { width: calc(100% - 24px); max-height: calc(100dvh - 24px); }
   .pair, .notes, .cards { grid-template-columns: minmax(0, 1fr); }
-  .cards section, .cards.four section:nth-child(-n+4) { grid-column: auto; }
+  .cards section, .cards.four section:nth-child(-n+4), .cards.fours section { grid-column: auto; }
   .notes { padding-inline: 0; }
   .panel thead { position: absolute; clip-path: inset(50%); }
   .panel tr { display: block; padding-block: 16px; border-top: 1px solid rgba(255,255,255,.14); }
@@ -667,7 +667,7 @@ const panel = $("panel");
 const fill = P => `<header><div><h2 id="panel-h">${esc(P.title)}</h2><p>${esc(P.lede)}</p></div><button type="button" class="shut" aria-label="Close"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg></button></header>` +
   (P.lists ? `<div class="pair">${P.lists.map(([h, l]) => `<section><h3>${esc(h)}</h3><ul>${l.map(t => `<li>${esc(t)}</li>`).join("")}</ul></section>`).join("")}</div>
     <div class="notes">${P.notes.map(([h, t]) => `<section><h3>${esc(h)}</h3><p>${esc(t)}</p></section>`).join("")}</div>` : "") +
-  (P.cards ? `<div class="cards${P.cards.length % 3 === 1 ? " four" : ""}">${P.cards.map(([h, t, s]) => `<section><h3>${esc(h)}</h3><p>${esc(t)}</p>${s ? `<p class="src">${esc(s)}</p>` : ""}</section>`).join("")}</div>` : "") +
+  (P.cards ? `<div class="cards${P.cards.length % 4 === 0 ? " fours" : P.cards.length % 3 === 1 ? " four" : ""}">${P.cards.map(([h, t, s]) => `<section><h3>${esc(h)}</h3><p>${esc(t)}</p>${s ? `<p class="src">${esc(s)}</p>` : ""}</section>`).join("")}</div>` : "") +
   (P.rows ? `<table><thead><tr>${P.head.map(h => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${P.rows.map(([a, b, d]) => `<tr><th scope="row">${esc(a)}</th><td>${esc(b)}</td><td>${esc(d)}</td></tr>`).join("")}</tbody></table>` : "");
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-panel]");

@@ -282,7 +282,7 @@ const AREAS = [
       ["Pace", "As fast as people can absorb it."]
     ],
     open: "When do we move from saving cost to creating new value?",
-    links: [["The AI transformation program", DECK + "#1"], ["Anthropic: planning shrank from six months to one, then long roadmaps stopped", "https://borischerny.com/ai/2026/12/21/software-singularity.html", "outside"], ["Anthropic: product management on the AI exponential", "https://claude.com/blog/product-management-on-the-ai-exponential", "outside"], ["Notion survey: AI money moves faster than learning", SURVEY + "#page=12", "outside"]] },
+    links: [["The AI transformation program", DECK + "#1"], ["Anthropic: planning shrank from six months to one, then long roadmaps stopped", "https://borischerny.com/ai/2026/12/21/software-singularity.html", "outside"], ["Notion survey: AI money moves faster than learning", SURVEY + "#page=12", "outside"]] },
 
   { n: 2, layer: "organization", name: "Ownership and decisions",
     one: "Who decides, who pays and who can stop it.",
@@ -335,7 +335,7 @@ const AREAS = [
       ["Survival", "Still running after 90 days without the Transformation crew."]
     ],
     open: "Which few numbers do we agree on before anything scales?",
-    links: [["How success is measured", DECK + "#20"], ["Analytics dashboard, with sample data", ART + "2HP8YRACaLhZX9ipSSUY2a", "private"], ["Conference lessons: adoption is not impact", "https://dusan-kolenovic.github.io/conference-summaries/"], ["TELUS: 13,000 AI solutions, 47 that carry the value", "https://claude.com/customers/telus", "outside"]] },
+    links: [["How success is measured", DECK + "#20"], ["Analytics dashboard, with sample data", ART + "2HP8YRACaLhZX9ipSSUY2a"], ["Conference lessons: adoption is not impact", "https://dusan-kolenovic.github.io/conference-summaries/"], ["TELUS: 13,000 AI solutions, 47 that carry the value", "https://claude.com/customers/telus", "outside"]] },
 
   { n: 6, layer: "tech", name: "Tools and models",
     one: "What people work with, and how easily we can change it.",
@@ -453,7 +453,7 @@ const AREAS = [
       ["Imagination", "People cannot ask for what they cannot picture.", "moves"]
     ],
     open: "Which friction is the strongest here? We know the list, but nobody has measured the order.",
-    links: [["The nine adoption frictions", DECK + "#7"], ["Tallinn product sessions", ART + "CMfa781tSdmS1n5Ef81Unf", "team"], ["What I heard in Tallinn", ART + "G3giAPvizKNAaTHvg42Rrn", "invited"], ["Estonia visit: engineering and AI", ART + "WHPs448Aj3T9e5jSfiTkJM", "invited"], ["Notion survey: trust on important work", SURVEY + "#page=29", "outside"]] },
+    links: [["The ten adoption frictions", DECK + "#7"], ["Tallinn product sessions", ART + "CMfa781tSdmS1n5Ef81Unf", "team"], ["What I heard in Tallinn", ART + "G3giAPvizKNAaTHvg42Rrn", "invited"], ["Estonia visit: engineering and AI", ART + "WHPs448Aj3T9e5jSfiTkJM", "invited"], ["Notion survey: trust on important work", SURVEY + "#page=29", "outside"]] },
 
   { n: 15, layer: "adoption", name: "Early adopters and ambassadors",
     one: "Who is ahead, and who brings others along.",
@@ -472,7 +472,7 @@ const AREAS = [
     one: "How people learn by doing their real work.",
     subs: [
       ["Levels", "AI-enabled, AI-native, AI leader."],
-      ["Tracks per role", "Product and Engineering first."],
+      ["Tracks per role", "Engineering and Product first."],
       ["Learning by doing", "A small first build, then real work."],
       ["Core skills", "Brief it well, judge the result, own the outcome."],
       ["Data protection", "Everyone learns to keep candidate data out of prompts and to test with synthetic data."],
@@ -567,8 +567,9 @@ const PANELS = {
       ["Transformation crew", "Small and senior: a spine, not a body. Owner first, enabler later. Its members have protected time for the program."],
       ["Two jobs", "Build guardrails, harnesses and workflows. Coach people on AI adoption. One team does both."],
       ["One work group per initiative", "Three or four engineers and subject experts. The group forms for one initiative and closes with it."],
+      ["Kickoff of every initiative", "Unify its data and track its baseline before the work starts. One page states the problem, the design and the check."],
       ["Six-week cycles", "Direction, the three levels and the slow rules stay fixed. The work is chosen again every six weeks, with a review each quarter."],
-      ["Closes at product-market fit", "A work group closes when people keep using the result week after week. Steady retention is the proof. Demo Day starts the next round."],
+      ["Closes at product-market fit", "A work group closes when people keep using the result week after week. Steady retention is the proof. Demo Day starts a new cycle of iterations."],
       ["Decision ledger", "A highly efficient Compliance team decides case by case, for the Transformation crew or anyone else. Its harness picks up repeated decisions and proposes them as written guardrails and rules enforced in the tools."]
     ] },
   governance: { layer: "tech", label: "What to set first", title: "Cases or governance first? Both, split by speed.",
@@ -584,15 +585,16 @@ const PANELS = {
       ["Bold ideas get a sandbox", "They run in a safe sandbox environment dedicated to experimentation, where a mistake reaches nobody."]
     ] },
   /* same words as slide 7 of the program deck: change both together */
-  frictions: { layer: "adoption", label: "The nine frictions", title: "Nine known adoption frictions",
+  frictions: { layer: "adoption", label: "The ten frictions", title: "Ten known adoption frictions",
     lede: "What holds people back, and how it shows.",
     cards: [
-      ["Status quo bias", "Fear of replacement is loud. The risk of inertia is quiet, and bigger."],
+      ["\"The old way was working\"", "Fear of replacement is loud. The risk of inertia is quiet, and bigger."],
+      ["Change fatigue", "Many changes started and few finished. AI can look like one more initiative that fades."],
       ["Identity threat", "Experts protect hard-won identity. Shallow AI use is the symptom."],
       ["Automation bias", "In a regulated space, trusting the model too much is its own risk."],
       ["Accountability gaps", "Who owns a decision a non-deterministic system helped make?"],
       ["\"I'm already busy\"", "If it feels like extra work on top of the job, the program dies quietly.", "55% of decision makers say they invest faster than employees can learn. Notion survey, 6,118 people"],
-      ["Data privacy and security", "A regulated context needs extra care and cannot be left to guesswork.", "50% of decision makers report unapproved tools, or do not know what is in use. Notion survey"],
+      ["Risk-driven inertia", "A regulated context needs extra care and cannot be left to guesswork.", "50% of decision makers report unapproved tools, or do not know what is in use. Notion survey"],
       ["\"It got it wrong once\"", "AI makes one visible mistake and is labelled unreliable.", "71% of users would use AI more if they trusted it on important work. Notion survey"],
       ["The blank canvas", "People get access and do not know what to ask."],
       ["Over-engineering the harness", "Building the factory replaces changing the work."]

@@ -729,6 +729,20 @@ if (location.hash) go(location.hash.slice(1));
   };
   const quill = (L, bend, to = .97) => { c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(L * to / 2, 0, L * to, -bend * to * to * L); };
 
+  /* a gold plate: two facets that meet on a ridge, a lit rim and a rivet. shine is 0 to 1 */
+  const plate = (L, w, c0, c1, shine, rivet) => {
+    const T = [[0, -.4], [.86, -.52], [1, -.2], [1, 0], [1, .2], [.86, .52], [0, .4]].map(([x, y]) => [x * L, y * w]);
+    const path = a => { c.beginPath(); a.forEach((q, n) => n ? c.lineTo(...q) : c.moveTo(...q)); c.closePath(); };
+    const hi = mix(c1, "#FFF6E2", .35 + shine * .6), lo = mix(c0, "#1A1418", .15);
+    c.save(); c.translate(2.5, 3.5); path(T); c.fillStyle = "rgba(20,10,14,.4)"; c.fill(); c.restore();
+    path([T[0], T[1], T[2], T[3], [0, 0]]); c.fillStyle = grad(0, 0, L, 0, [[0, lo], [.5, mix(c0, c1, .75 + shine * .3)], [.78, mix(c1, hi, .4 + shine * .6)], [.8, mix(c1, hi, .1)], [1, hi]]); c.fill();
+    path([[0, 0], T[3], T[4], T[5], T[6]]); c.fillStyle = grad(0, 0, L, 0, [[0, lo], [.6, mix(c0, c1, .35 + shine * .5)], [.8, mix(c0, c1, .62 + shine * .4)], [1, mix(c1, hi, .2 + shine * .5)]]); c.fill();
+    const rim = clamp(.5 + shine * .5), ridge = clamp(.3 + shine * .5);
+    c.beginPath(); c.moveTo(...T[1]); T.slice(2, 6).forEach(q => c.lineTo(...q)); c.lineWidth = 1.4; c.strokeStyle = `rgba(255,240,208,${rim})`; c.stroke();
+    c.beginPath(); c.moveTo(L * .2, 0); c.lineTo(L * .98, 0); c.lineWidth = .9; c.strokeStyle = `rgba(255,240,208,${ridge})`; c.stroke();
+    if (rivet) { c.fillStyle = "rgba(30,16,18,.65)"; c.beginPath(); c.arc(L * .7, -w * .24, 1.9, 0, 7); c.fill(); c.fillStyle = "rgba(255,240,215,.8)"; c.beginPath(); c.arc(L * .7 - .4, -w * .24 - .5, .8, 0, 7); c.fill(); }
+  };
+
   /* night to sunrise, one sky per level */
   const SKY = [["#0D1018", "#141B2B", "#211E3A", "#33274A"], ["#0F1524", "#1F2140", "#4A2E4E", "#8E4354"], ["#141A30", "#33284E", "#7A3D54", "#D9654F"], ["#1A2140", "#4A3560", "#B4545A", "#F9A273"]];
   const seeded = s => () => (s = s * 16807 % 2147483647) / 2147483647;
@@ -787,6 +801,14 @@ if (location.hash) go(location.hash.slice(1));
     const world = ([x, y]) => [O[0] + size * (x * Math.cos(tilt) - y * Math.sin(tilt)), O[1] + size * (x * Math.sin(tilt) + y * Math.cos(tilt))];
     c.save(); c.translate(...O); c.rotate(tilt); c.scale(size, size);
 
+    /* brown shoulder feathers close the wing against the body; they stand for no step */
+    for (let j = 0; j < 8; j++) {
+      const [x, y] = edge(lerp(0, .118, j / 7)), L = lerp(262, 200, j / 7) * lerp(.8, 1, arm), light = .84 + .16 * Math.sin(j * 2.1);
+      c.save(); c.translate(x, y); c.rotate((lerp(121, 102, j / 7) + Math.sin(t * .9 + j * .2) * .4) * RAD); shape(L, 40, false, 0);
+      c.fillStyle = grad(0, 0, L, 0, [[0, "#2E1F27"], [.55, mix("#2E1F27", "#93614B", .55 * light)], [1, mix("#2E1F27", "#93614B", light)]]); c.fill(); c.lineWidth = 1.1; c.strokeStyle = "rgba(29,16,20,.42)"; c.stroke();
+      quill(L, 0, .9); c.lineWidth = 1; c.strokeStyle = "rgba(255,233,205,.3)"; c.stroke(); c.restore();
+    }
+
     hits = [];
     for (let i = N - 1; i >= 0; i--) {
       const s = STEPS[i], [x, y] = edge(root(i)), L = LONG[i] * (1 + lift[i] * .05), finger = i > N - 7, wd = finger ? 50 : i < ARM ? 640 / ARM + 4 : 57, bend = finger ? .1 : i >= ARM ? .05 : -.03;
@@ -805,19 +827,20 @@ if (location.hash) go(location.hash.slice(1));
       quill(L, bend); c.lineWidth = 2.1; c.strokeStyle = mix("#8A6A5E", "#FFF9F3", .25 + lit * .65); c.stroke();
       c.restore();
     }
-    /* coverts: four rows of small golden feathers, each row shorter and lighter */
-    [[27, .47, 40, "#33232B", "#8A5A48"], [28, .33, 36, "#4A2F33", "#B97850"], [30, .215, 31, "#6B4239", "#DB9C60"], [32, .125, 26, "#96603F", "#F6C88C"]].forEach(([n, f, wd, c0, c1], row) => {
+    /* golden armour: four rows of plates, each row shorter and lighter. A wave of light runs from the shoulder to the tip */
+    const sweep = (t * .3) % 1.9 - .25;
+    [[27, .47, 40, "#3A2422", "#A8703C"], [28, .33, 36, "#4F301F", "#CE8F45"], [30, .215, 31, "#6E4322", "#E8AE58"], [32, .125, 26, "#8F5A28", "#FFD28A"]].forEach(([n, f, wd, c0, c1], row) => {
       for (let j = n - 1; j >= 0; j--) {
         const u = j / (n - 1), fi = clamp((u - .08) / .92) * (N - 1), [x, y] = edge(clamp(u * .985 + .005)), lo = Math.floor(fi), hi = Math.min(N - 1, lo + 1), out = clamp((u - .75) * 4);
-        const L = lerp(LONG[lo], LONG[hi], fi - lo) * f * lerp(1, .72, out), light = .82 + .18 * Math.sin(j * 2.4 + row);
-        c.save(); c.translate(x, y); c.rotate(lerp(ang[lo], ang[hi], fi - lo) * RAD); shape(L, wd * lerp(1, .7, out), false, 0);
-        c.fillStyle = grad(0, 0, L, 0, [[0, c0], [.55, mix(c0, c1, .55 * light)], [1, mix(c0, c1, light)]]); c.fill(); c.lineWidth = 1.1; c.strokeStyle = "rgba(29,16,20,.42)"; c.stroke();
-        quill(L, 0, .9); c.lineWidth = 1; c.strokeStyle = "rgba(255,233,205,.3)"; c.stroke(); c.restore();
+        const L = lerp(LONG[lo], LONG[hi], fi - lo) * f * lerp(1, .72, out) * 1.04;
+        c.save(); c.translate(x, y); c.rotate(lerp(ang[lo], ang[hi], fi - lo) * RAD);
+        plate(L, wd * lerp(1, .7, out) * 1.06, c0, c1, Math.exp(-(((u - row * .025 - sweep) / .09) ** 2)) + .144 * Math.sin(j * 2.4 + row), row < 3); c.restore();
       }
     });
-    /* leading edge */
-    const line = (o, b) => { c.beginPath(); for (let u = 0; u <= b; u += .02) { const [x, y] = edge(u); u ? c.lineTo(x, y + o) : c.moveTo(x, y + o); } };
-    c.lineJoin = "round"; line(3, 1.001); c.strokeStyle = "#A8683F"; c.lineWidth = 16; c.stroke(); line(0, .97); c.strokeStyle = "#F0B878"; c.lineWidth = 10; c.stroke(); line(-3, .93); c.strokeStyle = "#FFE2B8"; c.lineWidth = 3; c.stroke();
+    /* leading edge: a gold tube in segments */
+    const line = (o, w, k) => { c.beginPath(); for (let u = 0; u <= .97; u += .01) { const [x, y] = edge(u); u ? c.lineTo(x, y + o) : c.moveTo(x, y + o); } c.lineWidth = w; c.strokeStyle = k; c.stroke(); };
+    c.lineJoin = "round"; line(0, 15, "#5A3420"); line(0, 12, "#A8703C"); line(0, 9, "#E8AE58"); line(-3, 3, "#FFF0D0");
+    for (let u = .07; u < .96; u += .075) { const [x, y] = edge(u), [X, Y] = edge(u + .01), a = Math.atan2(Y - y, X - x) + 1.35; c.beginPath(); c.moveTo(x - Math.cos(a) * 8, y - Math.sin(a) * 8); c.lineTo(x + Math.cos(a) * 9, y + Math.sin(a) * 9); c.lineWidth = 2; c.strokeStyle = "rgba(58,36,34,.75)"; c.stroke(); }
     c.restore();
     /* the sun warms everything near it */
     c.globalCompositeOperation = "soft-light"; glow(sx, sy, 900, "#FFD2A8", .55 * heat); c.globalCompositeOperation = "source-over";

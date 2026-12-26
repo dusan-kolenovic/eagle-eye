@@ -23,7 +23,8 @@
   --line: light-dark(rgba(30,42,58,.1), rgba(255,255,255,.12));
   --wash: light-dark(rgba(30,42,58,.035), rgba(255,255,255,.05));
   --focus: light-dark(#D95A3F, #FFB088);
-  --shadow: 0 4px 40px light-dark(rgba(30,42,58,.09), rgba(0,0,0,.2)), 0 1px 4px light-dark(rgba(30,42,58,.05), rgba(0,0,0,.15));
+  /* one light, from above: a tight contact shadow, a soft middle and a wide far one. In dark mode the top edge catches the light */
+  --shadow: 0 1px 2px light-dark(rgba(30,42,58,.06), rgba(0,0,0,.3)), 0 6px 14px -4px light-dark(rgba(30,42,58,.07), rgba(0,0,0,.25)), 0 28px 56px -20px light-dark(rgba(30,42,58,.2), rgba(0,0,0,.5)), inset 0 1px 0 light-dark(rgba(255,255,255,0), rgba(255,255,255,.07));
   --ease: cubic-bezier(.22,.61,.36,1);
   --grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
   interpolate-size: allow-keywords;
@@ -39,12 +40,15 @@ body {
 h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
 .in { max-width: 1340px; margin-inline: auto; padding-inline: clamp(20px, 4vw, 40px); }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+::selection { background: #FFB088; color: #1E2A3A; }
 
 /* The wing */
 .stage { position: relative; background: #0D1018; color: #fff; }
 /* the picture and the strip fill the browser window exactly */
 .stage canvas { display: block; width: 100%; height: clamp(520px, 100svh, 62vw); }
 .stage.over canvas { cursor: pointer; }
+/* fine grain keeps the sky smooth, without colour bands */
+.stage::after { content: ""; position: absolute; inset: 0 0 76px; background: var(--grain) 0 0 / 128px; pointer-events: none; }
 .title { position: absolute; inset: 0 0 auto; pointer-events: none; }
 .title .in { padding-top: clamp(28px, 3.4vw, 52px); }
 h1 { font-weight: 300; font-size: clamp(34px, 5.5vw, 84px); line-height: 1.05; letter-spacing: -.02em; }
@@ -69,7 +73,7 @@ h1 { font-weight: 300; font-size: clamp(34px, 5.5vw, 84px); line-height: 1.05; l
 
 .area { border-top: 1px solid var(--line); scroll-margin-top: 20px; }
 summary {
-  list-style: none; cursor: pointer; display: grid; grid-template-columns: 32px 1fr 18px; gap: 3px 14px;
+  list-style: none; cursor: pointer; -webkit-tap-highlight-color: transparent; display: grid; grid-template-columns: 32px 1fr 18px; gap: 3px 14px;
   padding: 18px 16px; border-radius: 14px; transition: background-color 160ms ease;
 }
 summary::-webkit-details-marker { display: none; }
@@ -93,7 +97,7 @@ summary:active { background: var(--wash); }
 .body li::before { content: ""; position: absolute; left: 0; top: .52em; width: 8px; height: 4px; border-radius: 8px 8px 0 0; background: var(--hue); }
 .ask { background: var(--cream); border-radius: 14px; padding: 16px 18px; }
 .ask p { color: var(--ink); font-size: 16px; line-height: 1.5; }
-.more span { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--hue) 70%, transparent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.more span { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--hue) 70%, transparent); text-decoration-thickness: 2px; text-underline-offset: 3px; transition: text-decoration-color 160ms ease, text-decoration-thickness 160ms ease; }
 .more a { color: var(--ink); }
 .body .more { gap: 0; }
 .body .more li { padding: 0; }
@@ -110,14 +114,16 @@ summary:active { background: var(--wash); }
 /* Panels: almost the full screen, dark, over a blurred page */
 .peek {
   display: block; position: relative; margin: 8px 0 5px; padding: 7px 14px; border: 0; border-radius: 999px; cursor: pointer;
-  font: 600 14px/1.4 Figtree, system-ui, sans-serif; color: var(--ink); background: color-mix(in srgb, var(--hue) 26%, transparent); transition: background-color 160ms ease, transform 140ms var(--ease);
+  font: 600 14px/1.4 Figtree, system-ui, sans-serif; color: var(--ink); background: color-mix(in srgb, var(--hue) 26%, transparent); box-shadow: 0 1px 2px light-dark(rgba(30,42,58,.12), rgba(0,0,0,.3));
+  transition: background-color 160ms ease, box-shadow 160ms ease, transform 140ms var(--ease);
 }
 .peek::after { content: ""; position: absolute; inset: -5px 0; }
 .peek:active, .shut:active { transform: scale(.97); }
 html:has(.panel[open]) { overflow: hidden; }
 .panel {
   width: min(1240px, 100% - 48px); max-width: none; max-height: calc(100dvh - 48px); margin: auto; padding: 0; border: 0; border-radius: 28px; overflow: auto; overscroll-behavior: contain;
-  background: #2E3647; color: #fff; box-shadow: 0 30px 80px rgba(0,0,0,.35); opacity: 0; transform: translateY(10px) scale(.985);
+  background: #2E3647; color: #fff; scrollbar-color: rgba(255,255,255,.28) transparent;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.1), 0 2px 6px rgba(9,12,18,.3), 0 24px 48px -12px rgba(9,12,18,.45), 0 60px 120px -30px rgba(9,12,18,.6); opacity: 0; transform: translateY(10px) scale(.985);
   transition: opacity 180ms ease, transform 180ms var(--ease), overlay 180ms allow-discrete, display 180ms allow-discrete;
 }
 .panel::backdrop { background: rgba(15,20,30,.55); backdrop-filter: blur(6px); opacity: 0; transition: opacity 180ms ease, overlay 180ms allow-discrete, display 180ms allow-discrete; }
@@ -132,7 +138,10 @@ html:has(.panel[open]) { overflow: hidden; }
 .shut svg { width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 1.75; stroke-linecap: round; }
 .panel :focus-visible { outline-color: #FFB088; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 26px; }
-.pair section, .cards section { background: #394253; border-radius: 20px; padding: 22px 28px 24px; }
+.pair section, .cards section { background: #394253; border-radius: 20px; padding: 22px 28px 24px; box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 1px 2px rgba(9,12,18,.2), 0 10px 20px -12px rgba(9,12,18,.45); }
+/* the cards settle in one after the other, all within half a second */
+.panel[open] :is(.pair, .cards) section { animation: settle 320ms var(--ease) backwards; animation-delay: calc(60ms + 22ms * var(--n, 0)); }
+@keyframes settle { from { opacity: 0; transform: translateY(8px); } }
 .cards { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
 .cards section { grid-column: span 4; }
 .cards.four section:nth-child(-n+4), .cards.fours section { grid-column: span 3; }   /* 7 or 10 cards: a first row of four; 8 cards: two rows of four */
@@ -159,12 +168,17 @@ html:has(.panel[open]) { overflow: hidden; }
 .road h2 { font-weight: 300; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
 .road-lede { font-size: 17px; color: var(--ink-body); margin-top: 16px; text-wrap: balance; }
 .climb { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(7, auto); gap: 0 24px; margin-top: 56px; }
-.level { display: grid; grid-row: span 7; grid-template-rows: subgrid; filter: drop-shadow(0 6px 22px light-dark(rgba(30,42,58,.09), rgba(0,0,0,.25))); }
+.level { display: grid; grid-row: span 7; grid-template-rows: subgrid; filter: drop-shadow(0 1px 1px light-dark(rgba(30,42,58,.07), rgba(0,0,0,.3))) drop-shadow(0 18px 24px light-dark(rgba(30,42,58,.11), rgba(0,0,0,.3))); }
 .step {
   position: relative; overflow: hidden; align-self: end; border-radius: 20px 20px 0 0; color: #fff; padding: 32px 32px 34px;
-  display: flex; flex-direction: column; justify-content: flex-end; min-height: var(--rise); background: var(--grain) 0 0 / 128px, var(--dawn);
+  display: flex; flex-direction: column; justify-content: flex-end; min-height: var(--rise); background: var(--grain) 0 0 / 128px, var(--dawn); box-shadow: inset 0 1px 0 rgba(255,255,255,.14);
 }
-.step::before { content: ""; position: absolute; right: 32px; top: var(--sun); width: 72px; height: 72px; border-radius: 50%; background: linear-gradient(135deg, #FFDCC8, #FFB088 45%, #F27059); }
+.step::before { content: ""; position: absolute; right: 32px; top: var(--sun); width: 72px; height: 72px; border-radius: 50%; background: linear-gradient(135deg, #FFE9D6, #FFB088 48%, #F27059); box-shadow: 0 0 56px 6px rgba(255,176,136,.34); }
+/* each sun rises to its place once, when the roadmap comes into view */
+.climb.wait .step::before { transform: translateY(calc(var(--rise) - var(--sun) + 40px)); }
+.climb:not(.wait) .step::before { transition: transform 1100ms cubic-bezier(.16,1,.3,1); }
+.climb:not(.wait) .level:nth-child(2) .step::before { transition-delay: 140ms; }
+.climb:not(.wait) .level:nth-child(3) .step::before { transition-delay: 280ms; }
 .level:nth-child(1) { --rise: 208px; --sun: 172px; --dawn: linear-gradient(#1A2133, #222540 50%, #2D2444); }
 .level:nth-child(2) { --rise: 268px; --sun: 104px; --dawn: linear-gradient(#1A2133, #2D2444 40%, #5E3350); }
 .level:nth-child(3) { --rise: 328px; --sun: 32px; --dawn: linear-gradient(#2D2444, #6A3852 55%, #A34A4C); }
@@ -184,6 +198,7 @@ html:has(.panel[open]) { overflow: hidden; }
 .lane li[id] { margin: -8px -12px; padding: 8px 12px; border-radius: 12px; transition: background-color 160ms ease; }
 .lane span a { color: var(--ink); font-weight: 500; text-decoration-color: var(--hue); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .lane li:is(.lit, .found) { background: color-mix(in srgb, var(--hue) 26%, transparent); }
+.lane li:is(.lit, .found) > a { background: color-mix(in srgb, var(--hue) 70%, transparent); }
 .lane li > a {
   position: relative; width: 28px; height: 28px; margin-top: -2px; border-radius: 50%; display: grid; place-items: center; text-decoration: none;
   color: var(--ink); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; background: color-mix(in srgb, var(--hue) 34%, transparent);
@@ -201,7 +216,12 @@ html:has(.panel[open]) { overflow: hidden; }
 @media (hover: hover) and (pointer: fine) {
   summary:hover { background: var(--wash); }
 
-  .peek:hover { background: color-mix(in srgb, var(--hue) 45%, transparent); }
+  summary:hover .num { background: color-mix(in srgb, var(--hue) 42%, transparent); }
+  [open] > summary:hover .num { background: color-mix(in srgb, var(--hue) 62%, transparent); }
+  .area:not([open]) > summary:hover .chev { transform: translateY(3px); }
+  .more a:hover span { text-decoration-color: var(--hue); text-decoration-thickness: 3px; }
+  .peek:hover { background: color-mix(in srgb, var(--hue) 45%, transparent); box-shadow: 0 1px 2px light-dark(rgba(30,42,58,.12), rgba(0,0,0,.3)), 0 8px 16px -6px color-mix(in srgb, var(--hue) 60%, transparent); transform: translateY(-1px); }
+  .peek:active { transform: scale(.97); }
   .shut:hover { background: rgba(255,255,255,.18); }
   .lane li > a:hover { background: color-mix(in srgb, var(--hue) 62%, transparent); }
 }
@@ -233,7 +253,9 @@ html:has(.panel[open]) { overflow: hidden; }
   .lane, .goal, .step { padding-inline: 22px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, .panel::backdrop, .area::details-content { animation: none !important; transition: none !important; }
+  /* less movement, not less feedback: colours still fade, nothing travels */
+  *, *::before, .panel::backdrop, .area::details-content { animation: none !important; transition-property: background-color, text-decoration-color, box-shadow !important; }
+  .peek:hover, .area:not([open]) > summary:hover .chev { transform: none; }
 }
 </style>
 </head>
@@ -665,12 +687,21 @@ $("climb").innerHTML = LEVELS.map(V => `
     <section class="goal"><h4>Outcome</h4><p>${esc(V.outcome)}</p></section>
   </article>`).join("");
 
+/* The suns wait below their level until the roadmap is on screen. Without this script they are simply in place */
+{
+  const climb = $("climb");
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches && climb.getBoundingClientRect().top > innerHeight) {
+    climb.classList.add("wait");
+    new IntersectionObserver((es, io) => { if (es.some(e => e.isIntersecting)) { climb.classList.remove("wait"); io.disconnect(); } }, { rootMargin: "0px 0px -30% 0px" }).observe(climb);
+  }
+}
+
 /* The panels: a native dialog keeps the focus inside, closes on Esc and returns the focus */
 const panel = $("panel");
 const fill = P => `<header><div><h2 id="panel-h">${esc(P.title)}</h2><p>${esc(P.lede)}</p></div><button type="button" class="shut" aria-label="Close"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14"/></svg></button></header>` +
-  (P.lists ? `<div class="pair">${P.lists.map(([h, l]) => `<section><h3>${esc(h)}</h3><ul>${l.map(t => `<li>${esc(t)}</li>`).join("")}</ul></section>`).join("")}</div>
+  (P.lists ? `<div class="pair">${P.lists.map(([h, l], n) => `<section style="--n:${n * 2}"><h3>${esc(h)}</h3><ul>${l.map(t => `<li>${esc(t)}</li>`).join("")}</ul></section>`).join("")}</div>
     <div class="notes">${P.notes.map(([h, t]) => `<section><h3>${esc(h)}</h3><p>${esc(t)}</p></section>`).join("")}</div>` : "") +
-  (P.cards ? `<div class="cards${P.cards.length % 4 === 0 ? " fours" : P.cards.length % 3 === 1 ? " four" : ""}">${P.cards.map(([h, t, s]) => `<section><h3>${esc(h)}</h3><p>${esc(t)}</p>${s ? `<p class="src">${esc(s)}</p>` : ""}</section>`).join("")}</div>` : "") +
+  (P.cards ? `<div class="cards${P.cards.length % 4 === 0 ? " fours" : P.cards.length % 3 === 1 ? " four" : ""}">${P.cards.map(([h, t, s], n) => `<section style="--n:${n}"><h3>${esc(h)}</h3><p>${esc(t)}</p>${s ? `<p class="src">${esc(s)}</p>` : ""}</section>`).join("")}</div>` : "") +
   (P.rows ? `<table><thead><tr>${P.head.map(h => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${P.rows.map(([a, b, d]) => `<tr><th scope="row">${esc(a)}</th><td>${esc(b)}</td><td>${esc(d)}</td></tr>`).join("")}</tbody></table>` : "");
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-panel]");
@@ -748,7 +779,7 @@ if (location.hash) go(location.hash.slice(1));
   const seeded = s => () => (s = s * 16807 % 2147483647) / 2147483647;
   const r = seeded(7), DOWN = Array.from({ length: 34 }, () => [r(), r(), r(), r()]);
 
-  let p = 0, tween = null, queue = [], hover = null, visible = false, started = false, dirty = true, last = 0, stroke = 0, push = 0, hits = [], view = 0;
+  let p = 0, tween = null, queue = [], hover = null, visible = false, started = false, dirty = true, last = 0, stroke = 0, push = 0, hits = [], view = 0, flash = 0;
   const ang = Array(N).fill(null), vel = Array(N).fill(0), lift = Array(N).fill(0);
 
   const draw = (t, dt) => {
@@ -806,6 +837,7 @@ if (location.hash) go(location.hash.slice(1));
       const [x, y] = edge(lerp(0, .118, j / 7)), L = lerp(262, 200, j / 7) * lerp(.8, 1, arm), light = .84 + .16 * Math.sin(j * 2.1);
       c.save(); c.translate(x, y); c.rotate((lerp(121, 102, j / 7) + Math.sin(t * .9 + j * .2) * .4) * RAD); shape(L, 40, false, 0);
       c.fillStyle = grad(0, 0, L, 0, [[0, "#2E1F27"], [.55, mix("#2E1F27", "#93614B", .55 * light)], [1, mix("#2E1F27", "#93614B", light)]]); c.fill(); c.lineWidth = 1.1; c.strokeStyle = "rgba(29,16,20,.42)"; c.stroke();
+      c.fillStyle = grad(80, 0, 165, 0, [[0, "rgba(24,12,20,.5)"], [1, "rgba(24,12,20,0)"]]); c.fill();
       quill(L, 0, .9); c.lineWidth = 1; c.strokeStyle = "rgba(255,233,205,.3)"; c.stroke(); c.restore();
     }
 
@@ -815,26 +847,33 @@ if (location.hash) go(location.hash.slice(1));
       const run = clamp((p - s.l - s.at * .55) / .5), lit = smooth(run * 1.15);
       c.save(); c.translate(x, y); c.rotate(ang[i] * RAD);
       shape(L, wd, finger, bend); hits.push({ i, m: c.getTransform(), path: [L, wd, finger, bend] });
+      /* a feather under the pointer rises, so its shadow falls further away */
+      if (lift[i] > .01) { c.save(); c.translate(-5 * lift[i], 9 * lift[i]); c.fillStyle = `rgba(13,16,24,${.28 * lift[i]})`; c.fill(); c.restore(); shape(L, wd, finger, bend); }
       c.fillStyle = grad(0, 0, L, 0, [[0, mix("#1D1822", DARK[s.k], lit)], [.42, mix("#33262F", mix(DARK[s.k], HUES[s.k], .55), lit)], [.78, mix("#4A353B", HUES[s.k], lit)], [1, mix("#5E4343", PALE[s.k], lit * .85)]]);
       c.fill(); c.lineWidth = 1.5; c.strokeStyle = "rgba(13,16,24,.5)"; c.stroke();
       c.save(); c.clip();
       c.fillStyle = "rgba(13,16,24,.2)"; c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(L * .5, 0, L, -bend * L); c.lineTo(L, wd); c.lineTo(0, wd); c.fill();
       c.beginPath(); for (let b = 1; b < 40; b++) { const bx = b / 40 * L, by = -bend * (b / 40) ** 2 * L; c.moveTo(bx, by); c.lineTo(bx + 26, by - wd * .6); c.moveTo(bx, by); c.lineTo(bx + 30, by + wd * .8); }
       c.lineWidth = .8; c.strokeStyle = `rgba(255,240,225,${.07 + lit * .1})`; c.stroke();
+      /* two soft shadows: the next feather lies on this one, and the armour lies on both */
+      c.fillStyle = grad(0, wd * .04, 0, wd * .5, [[0, "rgba(13,16,24,0)"], [1, `rgba(13,16,24,${finger ? .12 : .34})`]]); c.fillRect(0, 0, L, wd);
+      const cover = L * .47 * lerp(1.04, .8, clamp((i / (N - 1) - .75) * 4)); c.fillStyle = grad(cover - 12, 0, cover + 58, 0, [[0, "rgba(24,12,20,.62)"], [.35, "rgba(24,12,20,.34)"], [1, "rgba(24,12,20,0)"]]); c.fillRect(0, -wd, cover + 58, wd * 2);
       if (run > 0 && run < 1) glow(L * run, -bend * run * run * L, 100, "#FFF3E8", .85 * Math.sin(run * Math.PI));
       if (lift[i] > .01) { c.fillStyle = `rgba(255,255,255,${.26 * lift[i]})`; c.fillRect(0, -wd, L, wd * 2); }
       c.restore();
       quill(L, bend); c.lineWidth = 2.1; c.strokeStyle = mix("#8A6A5E", "#FFF9F3", .25 + lit * .65); c.stroke();
       c.restore();
     }
-    /* golden armour: four rows of plates, each row shorter and lighter. A wave of light runs from the shoulder to the tip */
-    const sweep = (t * .3) % 1.9 - .25;
+    /* golden armour: four rows of plates, each row shorter and lighter. Each level reached sends one wave of light
+       from the shoulder to the tip; after that a slower one passes now and then */
+    if (t - flash > 11) flash = t;
+    const sweep = dt ? (t - flash) * (p < 3 || queue.length ? .62 : .34) - .22 : 9;
     [[27, .47, 40, "#3A2422", "#A8703C"], [28, .33, 36, "#4F301F", "#CE8F45"], [30, .215, 31, "#6E4322", "#E8AE58"], [32, .125, 26, "#8F5A28", "#FFD28A"]].forEach(([n, f, wd, c0, c1], row) => {
       for (let j = n - 1; j >= 0; j--) {
         const u = j / (n - 1), fi = clamp((u - .08) / .92) * (N - 1), [x, y] = edge(clamp(u * .985 + .005)), lo = Math.floor(fi), hi = Math.min(N - 1, lo + 1), out = clamp((u - .75) * 4);
         const L = lerp(LONG[lo], LONG[hi], fi - lo) * f * lerp(1, .72, out) * 1.04;
         c.save(); c.translate(x, y); c.rotate(lerp(ang[lo], ang[hi], fi - lo) * RAD);
-        plate(L, wd * lerp(1, .7, out) * 1.06, c0, c1, Math.exp(-(((u - row * .025 - sweep) / .09) ** 2)) + .144 * Math.sin(j * 2.4 + row), row < 3); c.restore();
+        plate(L, wd * lerp(1, .7, out) * 1.06, c0, c1, Math.exp(-(((u - row * .025 - sweep) / .1) ** 2)) * .9 + .144 * Math.sin(j * 2.4 + row) + .22 * heat * u * u + .5 * lerp(lift[lo], lift[hi], fi - lo), row < 3); c.restore();
       }
     });
     /* leading edge: a gold tube in segments */
@@ -851,10 +890,13 @@ if (location.hash) go(location.hash.slice(1));
   const play = () => { p = 0; queue = [[1, 1800, 250], [2, 1700, 250], [3, 1900, 250]]; queue.wait = null; };
 
   /* the readout: a hint, or the step of the feather under the pointer */
+  let told = 0;   /* sliding across feathers swaps the text at once; only the first one fades in */
   const tell = i => {
     const s = STEPS[i];
     tip.innerHTML = s ? `<b data-layer="${LAYERS[s.k].key}"><i></i>${LAYERS[s.k].name}</b><p>${esc(s.t)}</p>` : `<p class="hint">Point at a feather to see its step.</p>`;
-    if (!calm.matches) tip.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 220, easing: "cubic-bezier(.22,.61,.36,1)" });
+    const now = performance.now();
+    if (!calm.matches && now - told > 350) tip.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 220, easing: "cubic-bezier(.22,.61,.36,1)" });
+    told = now;
   };
   const point = i => {
     if (i === hover) return;
@@ -881,7 +923,7 @@ if (location.hash) go(location.hash.slice(1));
     const dt = Math.min(.05, (now - last) / 1000); last = now;
     if (tween) {
       tween.t0 ??= now; const q = clamp((now - tween.t0) / tween.ms); p = lerp(tween.from, tween.to, inOut(q));
-      if (q > .8 && !tween.hit && tween.to > tween.from) { tween.hit = true; push = 5.5; }
+      if (q > .8 && !tween.hit && tween.to > tween.from) { tween.hit = true; push = 5.5; flash = now / 1000; }
       if (q === 1) { p = tween.to; tween = null; }
     } else if (queue.length) { queue.wait ??= now; if (now - queue.wait > queue[0][2]) { const [l, ms] = queue.shift(); queue.wait = null; to(l, ms); } }
     push += (-stroke * 26 - push * 6) * dt; stroke += push * dt;

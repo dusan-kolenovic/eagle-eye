@@ -342,7 +342,7 @@ const AREAS = [
       ["Opportunity map", "Repeated work and bottlenecks, listed per role."],
       ["Selection", "Time to value, ease of adoption, strategic fit, reuse."],
       ["Work redesign", "Change the whole chain, not one step."],
-      ["Mode per step", "Plain automation, AI with a person, or an agent."],
+      ["Mode per step", "Plain automation first. Then AI with a person. An agent only where both fall short."],
       ["Risk check", "Ask how it could fail before we build it."]
     ],
     open: "How do people imagine more than a faster version of today's work?",
@@ -365,7 +365,7 @@ const AREAS = [
   { n: 6, layer: "tech", name: "Tools and models",
     one: "What people work with, and how easily we can change it.",
     subs: [
-      ["Approved tools", "A short list that people can trust and find."],
+      ["Approved tools", "A short list that people can trust and find, with one place to ask for more and a date for the answer."],
       ["Models", "The right one for each task, and easy to swap."],
       ["Access and licences", "It works on the first try."],
       ["Connections", "Shared links to Jira, Slack, code and older systems."],
@@ -419,12 +419,14 @@ const AREAS = [
       ["Policies", "Go and no-go zones, built into the tools and not only written down.", "governance"],
       ["Decision ledger", "A highly efficient Compliance team decides case by case, for the Transformation crew or anyone else. Its harness picks up repeated decisions and proposes them as written guardrails and rules enforced in the tools."],
       ["AI system register", "Every AI system on one list, with its data, its risks and its owner."],
-      ["Compliance and privacy", "FCRA, the new state AI laws and candidate data, built into the design."],
-      ["Access control", "People and agents see only what they need."],
+      ["Certification", "An outside audit confirms how we manage AI."],
+      ["Compliance and privacy", "FCRA, other privacy laws, the new state AI laws and candidate data, built into the design."],
+      ["Access control", "People and agents see only what they need. New extensions and settings are checked first."],
       ["Safe sandboxes", "Bold ideas run in a safe sandbox environment dedicated to experimentation."],
       ["Autonomy levels", "Inform, investigate, mitigate, recover."],
-      ["Agent ID", "Goal, owner, permissions and cost of each agent."],
-      ["Telemetry and audit trail", "Every run leaves a record."]
+      ["ID card", "The same one for every agent and workflow: owner, version, data, permissions, and what it touches."],
+      ["Telemetry and audit trail", "Every run leaves a record, kept as long as a dispute may need it."],
+      ["Raise a concern", "Anyone can report an AI problem, also without a name, and nobody is blamed."]
     ],
     open: "Which rules do we set before the first case, and which do the cases write?",
     links: [["The four steps of autonomy", DECK + "#25"], ["FCRA and AI: where we stand", ART + "BWhYapKg4Rd4LRWRkdmxBt", "private"], ["FTC: what FCRA asks of background check companies", "https://www.ftc.gov/business-guidance/resources/what-employment-background-screening-companies-need-know-about-fair-credit-reporting-act"], ["Stripe: hard barriers over trust in the model", "https://youtu.be/S_lzYIvtEaQ?t=265", "outside"]] },
@@ -502,7 +504,7 @@ const AREAS = [
       ["Learning by doing", "A small first build, then real work."],
       ["Core skills", "Brief it well, judge the result, own the outcome."],
       ["Data protection", "Everyone learns to keep candidate data out of prompts and to test with synthetic data."],
-      ["Coaching", "People from the last wave help the next one."],
+      ["Coaching", "People from the last wave help the next one. Work in pairs keeps our own skills alive."],
       ["Continuous learning", "Tools keep changing, so learning does not end."]
     ],
     open: "How much of the program is education, and how much is changing the work itself?",
@@ -543,6 +545,7 @@ const LEVELS = [
     do: [
       [1, "Agree the destination and the first wave."],
       [2, "Assemble the Transformation crew: small and senior, with supporters."],
+      [4, "Mark which work is a topic for AI, and which is not.", ["See what fits AI", ART + "Dd37Zk5af7bqWp1pPcqrjM#ch-4"]],
       [4, "Pick a few repeated workflows, each with a business case."],
       [5, "Measure how people do them today, error rate included."],
       [6, "Make licences and access work on the first try."],
@@ -565,7 +568,7 @@ const LEVELS = [
       [7, "Make the first workflow durable, with human gates."],
       [8, "Build the harness from work that repeated two or three times."],
       [9, "Give every workflow an evaluation set."],
-      [10, "Give every agent an ID with a named owner."],
+      [10, "Give every agent and workflow an ID card with a named owner."],
       [10, "Turn repeated ledger decisions into guardrails, enforced in the tools."],
       [11, "Start the company AI wiki that people and agents read."],
       [15, "Recognise champions for people and for cases."],

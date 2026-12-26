@@ -177,7 +177,6 @@ html:has(.panel[open]) { overflow: hidden; }
 .kickoff { padding-block: 28px; }
 .kickoff h4 { margin: 0 0 8px; font-size: 15px; font-weight: 600; }
 .kickoff p { font-size: 16px; line-height: 1.5; text-wrap: pretty; }
-.kickoff a { color: var(--ink); font-weight: 500; text-decoration-color: var(--ink-muted); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .quiet { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .lane[data-layer] { background: linear-gradient(color-mix(in srgb, var(--hue) 9%, transparent) 0 0) var(--card); }
 .lane ul { list-style: none; display: grid; gap: 24px; }
@@ -561,7 +560,7 @@ const LEVELS = [
       [18, "Write new roles and career paths with HR."]
     ],
     roles: { Product: "Shape agents and adaptive flows, and systems that correct their own drift.", Engineering: "Release on evidence, with automatic rollback." },
-    outcome: "Teams across the company run their own AI workflows, and those still run after 90 days without the Transformation crew." }
+    outcome: "Teams across the company build their own AI workflows, and those still run after 90 days without the Transformation crew." }
 ];
 
 /* Almost full-screen panels, opened from a sub-area */
@@ -651,7 +650,7 @@ $("climb").innerHTML = LEVELS.map(V => `
   <article class="level">
     <header class="step"><small>${V.tag}</small><h3>${esc(V.name)}</h3><p>${esc(V.who)}</p></header>
     <section class="lane kickoff"><h4>Kickoff of every initiative</h4>
-      <p><a href="#area-11">Unify its data</a>, <a href="#area-5">track its baseline</a> and <a href="#area-5">define its outcome</a> before the work starts.</p></section>
+      <p>Unify its data, track its baseline and define its outcome before the work starts.</p></section>
     ${LAYERS.map(L => `
     <section class="lane" data-layer="${L.key}">
       <h4 class="quiet">${esc(L.name)}</h4>
